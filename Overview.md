@@ -1,0 +1,1 @@
+The QBO Application Programming Interface (API) is implemented as a REST-like interface.
