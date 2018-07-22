@@ -10,6 +10,7 @@
 - Accounting
 - Contacts
 - Documents
+- Import
 - Messages
 - Processes
 - Scoring
