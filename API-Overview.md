@@ -100,7 +100,9 @@ FROM Loan
 WHERE DATEDIFF(DAYS, LastPaymentDate, GETDATE()) >= 90
 ```
 
-> When dealing with SQL statements, new QBO developers often ask 'why queue a data operation like `Contact/Geocode` or `Foreclosure/Save` when SQL can just manipulate the data directly?'. If all the method signature is doing is data manipulation, the queuing infrastructure does not add much value. Many QBO method signatures offer functionality that is in part implemented in the application tier, and cannot be replicated in SQL. In the examples above, `Contact/Geocode` makes API calls to a mapping provider, and `Foreclosure/Save` may invoke a rule matrix to determine what workflow to launch for a given foreclosure.
+> When dealing with SQL statements, new QBO developers often ask 'why queue a data operation like `Contact/Geocode` or `Foreclosure/Save` when SQL can just manipulate the data directly?'. 
+> If all the method signature is doing is data manipulation, the queuing infrastructure does not add much value. Many QBO method signatures offer functionality that is in part implemented in the application tier, and cannot be replicated in SQL. 
+> In the examples above, `Contact/Geocode` makes API calls to a mapping provider, and `Foreclosure/Save` may invoke a rule matrix to determine what workflow to launch for a given foreclosure.
 
 
 
@@ -110,7 +112,6 @@ WHERE DATEDIFF(DAYS, LastPaymentDate, GETDATE()) >= 90
 Developers who prefer learning with real-world example can use [Fiddler](https://www.telerik.com/fiddler) to inspect the API calls made as one navigates through the QBO user interface. In the image below, Fiddler is used to inspect what happens when saving a Message:
 
 [[https://github.com/quandis/qbo3-Documentation/blob/master/images/Fiddler.MessageSave.png|Fiddler]]
-[[https://github.com/username/repository/blob/master/img/octocat.png|alt=octocat]]
 
 ## Saving data ##
 
