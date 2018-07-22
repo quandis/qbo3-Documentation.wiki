@@ -1,9 +1,7 @@
-# QBO3 API Documentation
-
-## Overview
+# Overview
 This document contains technical documentation for integration with Quandis Data Objects (QBO). It contains transmission protocols, general usage, sample code and use cases to integrate with QBO.
 
-### Security
+## Security
 The primary security model utilized by QBO is BASIC Authentication using HTTPS.  QBO uses RESTful API where each table in the QBO database has a matching URL endpoint that can be utilized.  Example of URL endpoint:
 
 * Contact records can be referenced via /Contact/Contact.ashx
@@ -13,7 +11,7 @@ The primary security model utilized by QBO is BASIC Authentication using HTTPS. 
 
 General pattern: /{Module}/{Table}.ashx
 
-### Endpoint
+## Endpoint
 Each endpoint supports the following basic operations:
 
 | Operation | Description |
@@ -26,9 +24,9 @@ Each endpoint supports the following basic operations:
 | Save | Insert or Update table data |
 
 
-## Modules
+# Modules
 
-### Contact
+## Contact
 
 | Operation | Endpoint | Response Type |
 | --- | --- | -- |
