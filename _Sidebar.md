@@ -8,7 +8,7 @@
 **API**
 - [Overview](https://github.com/quandis/qbo3-Documentation/wiki/api-overview)
 - Accounting
-- Contacts
+- [Contacts](https://github.com/quandis/qbo3-Documentation/wiki/API-Contacts)
 - Documents
 - Import
 - Messages
