@@ -6,7 +6,7 @@
 - Developers
 ***
 **API**
-- [Overview](https://github.com/quandis/qbo3-Documentation/wiki/api/overview)
+- [Overview](https://github.com/quandis/qbo3-Documentation/wiki/api-overview)
 - Accounting
 - Contacts
 - Documents
