@@ -29,7 +29,7 @@ The Import module includes several classes to manage the importing of data, incl
 The `BatchEngine` handles everyone's favorite method of data exchange: the spreadsheet. Any QBO method signature can be invoked using a spreadsheet, simply by defining the appropriate column names.
 If you name the first two columns as `ClassName` and `Operation`, the remaining columns simply need to match the QBO class properties (column names).
 
-Example 1: Create Contact records
+**Example 1:** Create Contact records
 
 |ClassName|Operation|FirstName|LastName|
 |--|--|--|--|
@@ -37,7 +37,7 @@ Example 1: Create Contact records
 |Contact|Save|Bobby|Beamer|
 |Contact|Save|Charlie|Crowder|
 
-Example 2: Launch an underwriting workflow for loans 12345, 23456, and 34567:
+**Example 2:** Launch an underwriting workflow for loans 12345, 23456, and 34567:
 
 |ClassName|Operation|Template|Loan|
 |--|--|--|--|
@@ -45,7 +45,7 @@ Example 2: Launch an underwriting workflow for loans 12345, 23456, and 34567:
 |Decision|Save|Underwriting|23456|
 |Decision|Save|Underwriting|34567|
 
-Example 3: Create welcome documents for new employees:
+**Example 3:** Create welcome documents for new employees:
 
 |ClassName|Operation|Template|Object|ObjectID|
 |--|--|--|--|--|
@@ -68,28 +68,30 @@ Spreadsheets with non-QBO column names can be mapped to QBO column names. Assume
 |First|Middle|Last|Address|City|State|Zip|
 |--|--|--|--|--|--|--|
 |Danny||Davidson|123 Main St.|Anywhere|CA|90210|
+|Eric|Edward|Ericson|234 Center St.|Anywhere|CA|90210|
 
 A power user can create an `ImportFileTemplate` including the following:
 
-- Name: My Custom Contact Import
-- Import Engine: BatchEngine
-- Parameters: ClassName=Contact&Operation=Save
-- Add 4 ImportFileMap rows:
-  - First => FirstName
-  - Middle => MiddleName
-  - Last => LastName
-  - Zip => PostalCode
+- Name: `My Custom Contact Import`
+- Import Engine: `BatchEngine`
+- Parameters: `ClassName=Contact&Operation=Save`
+- Add four `ImportFileMap` rows:
+  - `First => FirstName`
+  - `Middle => MiddleName`
+  - `Last => LastName`
+  - `Zip => PostalCode`
 
 Once created, the following method signature will start watching an FTP site, and process matching spreadsheets against this template:
 
-`ImportFile/Watch?Template=My Custom Contact Import&FileObject=SomeClientFtpSite&Path=/outbound/*.xslx`
-
-
-
+```
+ImportFile/Watch?Template=My Custom Contact Import&FileObject=SomeClientFtpSite&Path=/outbound/*.xslx
+```
 
 ### XmlEngine
 
-The XmlEngine processes heterogenerous method signatures. The XML 
+The XmlEngine processes heterogeneous method signatures. For example:
+
+
 
 ## Batch Apply
 
