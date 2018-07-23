@@ -10,7 +10,7 @@
 - Accounting
 - [Contacts](https://github.com/quandis/qbo3-Documentation/wiki/API-Contacts)
 - Documents
-- Import
+- [Import](https://github.com/quandis/qbo3-Documentation/wiki/API-Import)
 - Messages
 - Processes
 - Scoring
