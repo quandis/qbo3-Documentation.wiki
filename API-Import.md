@@ -19,7 +19,7 @@ The Import module comprises the following classes:
 
 The Import module includes several classes to manage the importing of data, including:
 
-- **BatchEngine**: processes spreadsheets (typically Excel or CSV), assuming each row comprises a method signature.
+- **Batch Engine**: processes spreadsheets (typically Excel or CSV), assuming each row comprises a method signature.
 - **XmlEngine**: processes XML documents, assuming nodes match QBO class and properties match class properties.
 - **SqlBulkEngine**: bulk copies spreadsheet data into SQL server, and (optionally) executes a post-import statement to transform and load the data into QBO tables.
 - **TaskEngine**: creates a task template based on a spreadsheet's columns, and creates a task for each row in the spreadsheet.
