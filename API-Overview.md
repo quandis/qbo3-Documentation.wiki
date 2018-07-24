@@ -181,6 +181,55 @@ namespace qbo.Sample
 
 ```
 
+## Response formats
+
+QBO supports formatting data as XHTML, XML, or JSON. By default, most method signatures invoked via the web tier respond with XHTML format to support the out-of-the-box QBO UI. For example, `/Contact/Organization.ashx/Search?State=CA` will return XHTML to render search results for all Organization records in California.
+
+```
+/Contact/Organization.ashx/Search?State=CA&Output=Xml -- get XML output
+/Contact/Organization.ashx/Search?State=CA&Output=Json -- get JSON output
+/Report/Excel.ashx/Organization/Search?State=CA -- get Excel output
+```
+
+> Note: any method signature that returns a Dataset or DataReader can be formatted as Excel by calling:
+> `/Report/Excel.ashx/{ClassName}/{Operation}/{Parameters}`
+> Method signatures that return XmlReaders cannot be exported to Excel by default, but can be using custom Document or Scoring templates.
+
+## Summary
+
+Getting access to all data related to a single object in QBO 3 is easy: just call the Summary() method (e.g. Loan.ashx/Summary?ID=1). The Summary method will return an XmlReader over all the data related to the object in question, including ancestors, descendants, and foreign key objects. To build this result, there are a few components:
+
+* Summary method: called ObjectData with the default parameters defined in the Summary statement
+* Summary statement: this contains 'default' parameters to be used by the Summary method
+* ObjectData method: this takes the output of ObjectTree, and builds a SQL statement concatenating the SelectXml statements for every related object
+* ObjectTree statement: this uses a Common Table Expression to generate a list of rows that are a pointer to each record related to a target object
+
+### Tailoring Summary results
+
+It is possible for the Summary statement to return too much information. By default, all ancestors and children are included in Summary results. If an object has hundreds or thousands of children, and those children are rarely needed in the Summary statement, they can be excluded. To tailor summary results, pass one or more of the following parameters:
+
+* AncestorDepth (int): determines how many generations of ancestors will be returned. Enter 0 to return no ancestors, 1 to return the immediate parent, etc.
+* DescendantDepth (int): determines how many generations of descendants will be returned. Enter 0 for no descendants, 1 for children, 2 for grandchildren, etc.
+* Ancestors (string):  a space-delimited string of ancestors to be included (if NULL, all ancestors will be included)
+* Descendants (string): a space-delimited string of descendants to be included (if NULL, all descendants will be included)
+* ForeignKeys (string): a space-delimited string of foreign key columns to include in the output (if NULL, no foreign keys will be included)
+* MaxCount (int): determines the maximum number of child records of a given table and generation to include
+
+> Note: when specifying the Ancestors and Descendants parameters, ensure you prefix and suffix the value with a space. E.g: `"Decision DecisionStep Message Process Ledger"` will ignore Decision and Ledger because they don't have a space on both sides `" Decision DecisionStep Message Process Ledger "` will work as intended
+
+Examples:
+
+```
+// this will not include Property
+Loan.ashx/Summary?ID=1&AncestorDepth=0 
+// this will include children but not grand children (e.g. Decision but not DecisionStep)
+Loan.ashx/Summary?ID=1&DescendantDepth=1 
+// this would exclude Attachments and Messages
+Loan.ashx/Summary?ID=1&Descendants= Decision DecisionStep Process Ledger LedgerItem 
+```
+
+Such parameters can be made default parameters by creating a Summary Statement from Design > Configuration > Installed Modules > {Module} > Statements, and adding one or more of the parameters above to the statement.
+
 ## Fiddler is your friend ##
 
 Developers who prefer learning with real-world example can use [Fiddler](https://www.telerik.com/fiddler) to inspect the API calls made as one navigates through the QBO user interface. In the image below, Fiddler is used to inspect what happens when saving a Message:
