@@ -1,4 +1,4 @@
-QBO installations include a robust **queuing infrastructure** that wraps and extends existing industry-standing queuing technologies such as SQL Service Broker, AWS Simple Queue Service, Azure’s Storage Queues, or RabbitMQ.
+QBO installations include a robust **queuing infrastructure** that wraps and extends existing industry-standing queuing technologies such as [SQL Service Broker](https://msdn.microsoft.com/en-us/library/bb522893.aspx), AWS [Simple Queue Service](https://aws.amazon.com/sqs/), Azure’s [Storage Queues](https://azure.microsoft.com/en-us/services/storage/queues/), or [RabbitMQ](https://www.rabbitmq.com/).
 
 When we designed QBO, using some sort of message queuing to enable a scale-out architecture was an obvious requirement. We had no desire to invent our own messaging infrastructure – there are plenty of proven products to leverage. Today, we use several of them simultaneously, depending on the use cases.
 
