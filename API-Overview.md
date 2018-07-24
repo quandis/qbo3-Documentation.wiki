@@ -104,8 +104,82 @@ WHERE DATEDIFF(DAYS, LastPaymentDate, GETDATE()) >= 90
 > If all the method signature is doing is data manipulation, the queuing infrastructure does not add much value. Many QBO method signatures offer functionality that is in part implemented in the application tier, and cannot be replicated in SQL. 
 > In the examples above, `Contact/Geocode` makes API calls to a mapping provider, and `Foreclosure/Save` may invoke a rule matrix to determine what workflow to launch for a given foreclosure.
 
+## Authentication
 
+To access QBO via automation, developers can leverage QBO's mixed authentication. This allows the developer's software to access QBO functionality without the need to explicitly call `Security/Login.ashx`. The mixed authentication works as follows:
 
+* If there is an X-ApiKey HTTP header present, the server will authenticate against a SecurityAccess row
+* If there is no User-Agent HTTP header, basic authentication will be used
+* If there is an HTTP header matching any one of the headers specified in `qbo.Security.Properties.Settings.BasicAuthenticationHeaders`, basic authentication will be used
+* If the HTTP User-Agent header contains any of the user agents strings specified in `qbo.Security.Properties.Settings.BasicAuthenticationUserAgents`, basic authentication will be used
+* Otherwise, forms authentication will be used
+
+By default, the configuration settings are set to:
+
+* BasicAuthenticationHeaders: SOAPAction
+* BasicAuthenticationUserAgents: Gecko/ /21.0
+
+These may be extended via the UI from Design > Configuration > Modules > Person > Settings. Note that multiple headers and user agents may be specified with a semi-colon delimited list:
+
+* BasicAuthenticationHeaders: SOAPAction;MyCustomHeader
+* BasicAuthenticationUserAgents: Gecko/ /21.0;curl
+
+### X-ApiKey authentication code sample
+
+From Design > User Accounts > {User}, the Keys tab will allow administrators to create, activate and deactivate custom ApiKeys, and limit their access to specific IP addresses and date ranges. Once created, an ApiKey can be used from code:
+
+```
+public void LoginWithApiKey()
+{
+	// Perform a PersonSearch.
+	var request = HttpWebRequest.Create("https://demo.quandis.net/Security/Person.ashx/Search?DisplaySize=5");
+	request.Headers.Add("X-ApiKey", "mySampleApiKey");
+	request.Method = "GET";
+	using (var response = request.GetResponse())
+	{
+		// do something with the response
+		// note the response will include Set-Cookie headers for ASP.NET_SessionID and qbo.Security
+	}
+}
+```
+
+### Basic authentication code sample
+
+Basic authentication may be used as follows:
+
+```
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Text;
+using System.Threading.Tasks;
+using System.Web;
+
+namespace qbo.Sample
+{
+	class Program
+	{
+		static void Main(string[] args)
+		{
+			string url = "https://demo.quandis.net/Contact/Organization.ashx/Save?Organization=Amce Tool Corp.";
+			var request = WebRequest.Create(url);
+			var cache = new CredentialCache();
+			cache.Add(new Uri("https://demo.quandis.net"), "Basic", new NetworkCredential("myUser", "myPwd"));
+			request.Credentials = cache;
+			request.PreAuthenticate = true;
+			using (WebResponse response = request.GetResponse())
+			{
+				// do something with the response, if you want
+			}
+			Console.WriteLine("\n\nPress enter to exit");
+			Console.ReadLine();
+		}
+	}
+}
+
+```
 
 ## Fiddler is your friend ##
 
