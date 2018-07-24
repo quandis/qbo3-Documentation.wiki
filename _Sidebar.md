@@ -16,6 +16,7 @@
 - [Scoring](https://github.com/quandis/qbo3-Documentation/wiki/api-scoring)
 - [Tasks](https://github.com/quandis/qbo3-Documentation/wiki/api-tasks)
 - [Workflow](https://github.com/quandis/qbo3-Documentation/wiki/api-workflow)
+- [Rules](https://github.com/quandis/qbo3-Documentation/wiki/rules-api)
 - [Queuing](https://github.com/quandis/qbo3-Documentation/wiki/api-queuing)
 ***
 **Mortgage API**
