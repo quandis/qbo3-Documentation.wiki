@@ -8,11 +8,12 @@
 **API**
 - [Overview](https://github.com/quandis/qbo3-Documentation/wiki/api-overview)
 - Accounting
-- [Contacts](https://github.com/quandis/qbo3-Documentation/wiki/API-Contacts)
+- [Contacts](https://github.com/quandis/qbo3-Documentation/wiki/api-contacts)
 - Documents
-- [Import](https://github.com/quandis/qbo3-Documentation/wiki/API-Import)
+- [Import](https://github.com/quandis/qbo3-Documentation/wiki/api-import)
 - Messages
 - Processes
 - Scoring
 - Tasks
 - Workflow
+- [Queuing](https://github.com/quandis/qbo3-Documentation/wiki/api-queuing)
