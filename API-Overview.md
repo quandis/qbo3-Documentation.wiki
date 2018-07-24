@@ -221,11 +221,11 @@ Examples:
 
 ```
 // this will not include Property
-Loan.ashx/Summary?ID=1&AncestorDepth=0 
+/Mortgage/Loan.ashx/Summary?ID=1&AncestorDepth=0 
 // this will include children but not grand children (e.g. Decision but not DecisionStep)
-Loan.ashx/Summary?ID=1&DescendantDepth=1 
+/Mortgage/Loan.ashx/Summary?ID=1&DescendantDepth=1 
 // this would exclude Attachments and Messages
-Loan.ashx/Summary?ID=1&Descendants= Decision DecisionStep Process Ledger LedgerItem 
+/Mortgage/Loan.ashx/Summary?ID=1&Descendants= Decision DecisionStep Process Ledger LedgerItem 
 ```
 
 Such parameters can be made default parameters by creating a Summary Statement from Design > Configuration > Installed Modules > {Module} > Statements, and adding one or more of the parameters above to the statement.
