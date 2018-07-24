@@ -30,8 +30,9 @@ A task as a web form (a checklist, perhaps?) that must be completed by one or mo
 
 ### Add a task
 
+Add a task to Organization where the OrganizationID=27. The response will include the newly created ImportFormID.
+
 ```
--- Add a task to Organization where the OrganizationID=27. The response will include the newly created ImportFormID.
 /Decision/ImportForm.ashx/Save?Object=Organization&ObjectID=27&Template=Task A
 ```
 
