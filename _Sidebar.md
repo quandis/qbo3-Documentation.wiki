@@ -12,7 +12,7 @@
 - [Documents](https://github.com/quandis/qbo3-Documentation/wiki/api-documents)
 - [Import](https://github.com/quandis/qbo3-Documentation/wiki/api-import)
 - [Messages](https://github.com/quandis/qbo3-Documentation/wiki/api-messages)
-- [Processes](https://github.com/quandis/qbo3-Documentation/wiki/api-processes)
+- [Processes](https://github.com/quandis/qbo3-Documentation/wiki/process-api)
 - [Scoring](https://github.com/quandis/qbo3-Documentation/wiki/api-scoring)
 - [Tasks](https://github.com/quandis/qbo3-Documentation/wiki/api-tasks)
 - [Workflow](https://github.com/quandis/qbo3-Documentation/wiki/workflow-api)
