@@ -56,11 +56,11 @@ Add a task to Organization where the OrganizationID=27. The response will includ
 
 The `TaskEngine` IImportEngine will create task templates and tasks on demand. For example, importing a spreadsheet using the `TaskEngine` like this:
 
-|Template|FieldA|DateB|
-|--|--|--|
-|My Sample Task|Here|1/1/2001|
-|My Sample Task|There|2/1/2001|
-|My Sample Task|Everywhere|3/1/2001|
+|Template|Loan|FieldA|DateB|
+|--|--|--|--|
+|My Sample Task|12345|Here|1/1/2001|
+|My Sample Task|23456|There|2/1/2001|
+|My Sample Task|34567|Everywhere|3/1/2001|
 
 Will result in:
 
@@ -68,6 +68,7 @@ Will result in:
 * Creation of two questions (`ImportFormQuestion`'):
   * FieldA: string
   * DateB: datetime
+* Ensuring 3 loans (12345, 23456, and 34567) exist (they will be created if needed)
 * Creation of 3 tasks
 * Creation of a `SmartWorklistTemplate` (also named 'My Sample Task')
 * Creation of a `SmartWorklist` (current worklist of `My Sample Task` items)
