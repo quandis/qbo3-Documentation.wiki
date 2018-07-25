@@ -10,7 +10,7 @@
 - [Accounting](https://github.com/quandis/qbo3-Documentation/wiki/api-accounting)
 - [Contacts](https://github.com/quandis/qbo3-Documentation/wiki/api-contacts)
 - [Documents](https://github.com/quandis/qbo3-Documentation/wiki/api-documents)
-- [Import](https://github.com/quandis/qbo3-Documentation/wiki/api-import)
+- [Import](https://github.com/quandis/qbo3-Documentation/wiki/import-api)
 - [Messages](https://github.com/quandis/qbo3-Documentation/wiki/api-messages)
 - [Processes](https://github.com/quandis/qbo3-Documentation/wiki/process-api)
 - [Scoring](https://github.com/quandis/qbo3-Documentation/wiki/api-scoring)
