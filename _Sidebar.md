@@ -8,7 +8,7 @@
 **Generic API**
 - [Overview](https://github.com/quandis/qbo3-Documentation/wiki/api-overview)
 - [Accounting](https://github.com/quandis/qbo3-Documentation/wiki/api-accounting)
-- [Contacts](https://github.com/quandis/qbo3-Documentation/wiki/api-contacts)
+- [Contacts](https://github.com/quandis/qbo3-Documentation/wiki/contacts-api)
 - [Documents](https://github.com/quandis/qbo3-Documentation/wiki/api-documents)
 - [Import](https://github.com/quandis/qbo3-Documentation/wiki/import-api)
 - [Messages](https://github.com/quandis/qbo3-Documentation/wiki/api-messages)
