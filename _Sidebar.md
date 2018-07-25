@@ -15,7 +15,7 @@
 - [Processes](https://github.com/quandis/qbo3-Documentation/wiki/api-processes)
 - [Scoring](https://github.com/quandis/qbo3-Documentation/wiki/api-scoring)
 - [Tasks](https://github.com/quandis/qbo3-Documentation/wiki/api-tasks)
-- [Workflow](https://github.com/quandis/qbo3-Documentation/wiki/api-workflow)
+- [Workflow](https://github.com/quandis/qbo3-Documentation/wiki/workflow-api)
 - [Rules](https://github.com/quandis/qbo3-Documentation/wiki/rules-api)
 - [Queuing](https://github.com/quandis/qbo3-Documentation/wiki/api-queuing)
 ***
