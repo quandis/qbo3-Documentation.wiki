@@ -1,0 +1,136 @@
+The Matrix modules provides an inference-based rules engine. Rather than maintain a bunch of if/then or case statements in a procedural programming language, set up a Matrix to provide weighted recommendations.
+
+## Example
+
+A client with several dozen service offerings tiers pricing by State, Client, Investor, and loan Balance range. In the table below, **Product**, **State**, **Client**, **Investor** and **Balance** are 'inputs' (`Dimensions`), while **Cost** and **Price** are 'outputs' (`Measures`):
+
+|State|Client|Investor|Balance|Cost|Price|
+|--|--|--|--|--|--|
+|  |  |  |  |50|100|
+|CA|  |  |  |60|120|
+|  |Wells Fargo|  |  |50|90|
+|  |Wells Fargo|Goldman|  |50|95|
+|  |  |  |>500K|50|110|
+|TX|  |  |<100K|45|100|
+
+The cost of a BPO is:
+
+* 45 in TX if the UPB < 100K, else
+* 60 in CA, else
+* 50 in all other cases
+
+Pricing is more complicated:
+
+* 5 for Wells Fargo loans with Goldman as the investor, else
+* 0 for Wells Fargo loans, else
+* 110 for balances over 500K, else
+* 120 for CA, else
+* 100 in all other cases
+
+Part of the challenge is determining which row wins if there are 'ties'.  For example, should a BPO done in CA for Wells Fargo be priced at $90 or $120.  The answer can be configured by applying weights to dimensions.  For example, dimensional weights in this example are:
+
+* State: 5
+* Client: 10
+* Investor: 3
+* Balance: 1
+
+|Row|State|Client|Investor|Balance|Cost|Price|
+|--|--|--|--|--|--|--|
+|1|  |  |  |  |50|100|
+|2|CA|  |  |  |60|120|
+|3|  |Wells Fargo|  |  |50|90|
+|4|  |Wells Fargo|Goldman|  |55|95|
+|5|  |  |  |>500K|50|110|
+|6|TX|  |  |<100K|45|100|
+
+> Note that row 3 has a weight of 10, beating row 2 with a weight of 5, and row 2 beats row 1 with a weight of 0.   Rows 4 and 5 are not eligible, since they require criteria that the subject BPO does not contain.
+
+## API
+
+A rules matrix is intended to be configured and maintained by a business unit, but it is almost always consumed by API calls: either from other QBO modules, or from third party applications.
+
+When calling `Matrix/Lookup`, you may pass zero or more inputs. The results returned will be the best weighted match given the inputs you passed. 
+
+```
+POST: /Application/Matrix.ashx/Lookup?ID=1&State=CA
+Response:
+{
+"MatrixCollection": {
+"MatrixItem": [
+{
+  "RowNumber": "1",
+  "FactCount": "1",
+  "MatchCount": "1",
+  "Weight": "5",
+  "MisMatchCount": "0",
+  "Cost": "60.00",
+  "Price": "120.00",
+  ...
+},
+{ ... }
+] }
+```
+
+In this example above, we chose to pass just 1 input (State=CA), ignoring Client, Investor, and Balance. The best matching row was the CA row, with a cost of $60 and a price of $120. Regarding the data returned:
+
+* **MatchCount**: of all the inputs submitted, how many matched the row data?
+* **MisMatchCount**: of all the inputs submitted, how many **conflicted** with row data?
+* **Weight**: sum of the weight of matches inputs
+* **FactCount**: how many inputs were defined for the row?
+
+Generally speaking, a consuming API should accept the first node returned, as long as it's MisMatchCount=0. If the best-matched row contains mismatches, that means your inputs did not successfully match ANY row in the matrix.
+
+The sort order of the returned data is Weight, MatchCount.
+
+### Creating a matrix via API
+
+If you wish to create a matrix via API calls (as opposed to consuming matrix rules via API calls like the example above), consider the following examples.
+
+```
+-- Create a Matrix
+POST /Application/Matrix.ashx/Save?Matrix=Pricing&Output=Json
+Response: {"MatrixID":1,"Matrix":"Pricing"}
+
+-- Create outputs
+POST: /Application/MatrixMeasure.ashx/Save?MatrixID=1&MatrixMeasure=Cost&ValueType=2&Value=50&Output=Json
+Response: {"MatrixMeasureID":1,"MatrixMeasure":"Pricing","ValueType":2,"ValueMoney":50}
+POST: /Application/MatrixMeasure.ashx/Save?MatrixID=1&MatrixMeasure=Price&ValueType=2&Value=100&ParentMeasureID=1&Output=Json
+Response: {"MatrixMeasureID":2,"MatrixMeasure":"Pricing","ValueType":2,"ValueMoney":100}
+```
+
+> Note: a Matrix must have at least one output column (`MatrixMeasure`). You may add more, but 'extra' columns must be bound to a primary output via `ParentMeasureID`. Think of the primary output as a row identifier; when adding additional outputs, you must specify which row they're associated with.
+
+The `MatrixMeasure.ValueType` is enumerated as:
+
+1. String
+2. Money 
+3. Float 
+4. Boolean
+5. Int
+6. Object/ID
+
+```
+-- Create input columns
+POST: /Application/MatrixDimension.ashx/Save?MatrixID=1&MatrixDimension=State&ValueType=10&Output=Json
+Response: {"MatrixDimensionID":1,"MatrixDimension":"State","ValueType":10}
+POST: /Application/MatrixDimension.ashx/Save?MatrixID=1&MatrixDimension=Client&ValueType=1&Output=Json
+Response: {"MatrixDimensionID":2,"MatrixDimension":"Client","ValueType":1}
+POST: /Application/MatrixDimension.ashx/Save?MatrixID=1&MatrixDimension=Investor&ValueType=1&Output=Json
+Response: {"MatrixDimensionID":3,"MatrixDimension":"Investor","ValueType":1}
+POST: /Application/MatrixDimension.ashx/Save?MatrixID=1&MatrixDimension=Client&ValueType=4&Output=Json
+Response: {"MatrixDimensionID":2,"MatrixDimension":"Balance","ValueType":4}
+```
+
+The `MatrixDimension.ValueType` is enumerated as:
+
+0. String
+1. Int
+2. Int range
+3. Money
+4. Money range
+5. Date
+6. Date range 
+7. Float, 
+8. Float range, 
+9. Boolean, 
+10. List
