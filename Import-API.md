@@ -273,11 +273,11 @@ ImportFile/Apply?ClassName=Loan&Operation=SmartSearch&SmartSearch=123123&Signatu
 
 does the following:
 
-* Executes Loan/SmartSearch?SmartSearch=123123
-* For each row returned, builds a method signature from Decision/Save?Object=Loan&ObjectID={LoanID}&Template=Hello World
-  * this will replace {LoanID} with the LoanID column returned by Loan/SmartSearch
-  * if the Hello World workflow already exists for a loan returned by the operation, normal repeatability rules apply
-  * any column from Loan/SmartSearch may be used in this method signature
+* Executes `Loan/SmartSearch?SmartSearch=123123`
+* For each row returned, builds a method signature from` Decision/Save?Object=Loan&ObjectID={LoanID}&Template=Hello World`
+  * this will replace `{LoanID}` with the LoanID column returned by `Loan/SmartSearch`
+  * if the `Hello World` workflow already exists for a loan returned by the operation, normal repeatability rules apply
+  * any column from `Loan/SmartSearch` may be used in this method signature
 
 A more complex example is:
 
@@ -287,7 +287,7 @@ ImportFile/Apply?ClassName=Contact&Operation=Search&State=MA&Signature=Message/S
 
 does the following:
 
-* Executes Contact/Search?State=MA
+* Executes `Contact/Search?State=MA`
 * For each row returned, builds a method signature from `Message/Send?ToAddress={Email}&Subject=Hello {FirstName}&BodyText=Welcome to QBO, {Suffix} {LastName}!`
   * this will replace `{Email}`, `{FirstName}`, `{Suffix}` and `{LastName}` with the matching column returned by `Contact/Search`
 
@@ -313,15 +313,15 @@ If you are not typing the Signature query string directly, but use javascript to
 </form>
 ```
 
-When parsing this data to pass to the server, the browser / javascript will recognize that the value being passed for the Signature parameter includes ampersands, and will automatically substitute & with %26 for you. See `Templates/Application/GenericTemplate.Popup.xslt` for an example.
+When parsing this data to pass to the server, the browser / javascript will recognize that the value being passed for the `Signature` parameter includes ampersands, and will automatically substitute & with %26 for you. See `Templates/Application/GenericTemplate.Popup.xslt` for an example.
 
 #### Audit Trail: `ImportFile/Batch`
 
 If you wish to include an audit trail with your use case, you can call `ImportFile/Batch` instead of `ImportFile/Apply`. `ImportFile/Batch` will:
 
-* Create an ImportFile record,
-* Create ImportFileQueue records for each row returned by the query, and
-* Queue ImportFile/Import
+* Create an `ImportFile` record,
+* Create `ImportFileQueue` records for each row returned by the query, and
+* Queue `ImportFile/Import`
 
 This allows you to have an audit trail (in the form of `ImportFileQueue` rows), and breaks the activity into smaller chunks (each row's method signature is queued as a separate job).
 
