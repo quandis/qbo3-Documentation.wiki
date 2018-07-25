@@ -188,16 +188,16 @@ When configuring a statement, several SQL substitution patterns are available:
 
 Assume a client provides a text file containing the following columns, and a power user has defined a destination mapping in the associated `ImportFileMap` rows:
 
-* Property_Address: maps to Property.Address
-* Property_City: maps to Property.City
-* Account_Number: maps to Loan.Loan
-* Account_Balance: maps to Loan.UPBAmount
-* Borrower1_First: maps to Contact.FirstName
-* Borrower1_Last: maps to Contact.LastName
-* Borrower2_First: maps to Contact.FirstName
-* Borrower2_Last: maps to Contact.LastName
-* Borrower3_First: maps to Contact.FirstName
-* Borrower3_Last: maps to Contact.LastName
+* `Property_Address`: maps to `Property.Address`
+* `Property_City`: maps to `Property.City`
+* `Account_Number`: maps to `Loan.Loan`
+* `Account_Balance`: maps to `Loan.UPBAmount`
+* `Borrower1_First`: maps to `Contact.FirstName`
+* `Borrower1_Last`: maps to `Contact.LastName`
+* `Borrower2_First`: maps to `Contact.FirstName`
+* `Borrower2_Last`: maps to `Contact.LastName`
+* `Borrower3_First`: maps to `Contact.FirstName`
+* `Borrower3_Last`: maps to `Contact.LastName`
 
 The following statement:
 
@@ -221,10 +221,10 @@ INSERT INTO Borrower (FirstName, LastName, Sequence) SELECT Borrower3_First, Bor
 
 In the future, if the text file is extended to include:
 
-* Account_Status: maps to Loan.Status
-* Property_Zip: maps to Property.PostalCode
-* Borrower4_*: maps to (same contact mappings)
-* Borrower5_*: maps to (same contact mappings)
+* `Account_Status`: maps to `Loan.Status`
+* `Property_Zip`: maps to `Property.PostalCode`
+* `Borrower4_*`: maps to (same contact mappings)
+* `Borrower5_*`: maps to (same contact mappings)
 
 no changes to the statement will need to be made.
 
