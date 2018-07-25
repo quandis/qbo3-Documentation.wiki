@@ -143,13 +143,14 @@ Example: nested relationships
 
 In this example:
 
-* PropertyID is a foreign key on the Loan table; QBO recognizes the `<Property>` node as representing a foreign key
-* ServicerID is a foreign key; QBO recognizes `<Servicer>` element as representing `Organization.Organization`
-* Messages is a child class to all QBO classes; QBO will import 2 `Message` rows from this example, bound to the `Loan`
+* `PropertyID` is a foreign key on the Loan table; QBO recognizes the `<Property>` node as representing a foreign key
+* `ServicerID` is a foreign key; QBO recognizes `<Servicer>` element as representing `Organization.Organization`
+* `Messages` is a child class to all QBO classes; QBO will import 2 `Message` rows from this example, bound to the `Loan`
 
 ### SQL Bulk Engine
 
 The `SqlBulkEngine` allows a power user to easily map text file data into multiple tables. It works as follows:
+
 * Creates (or updates) a staging table to match the columns present in a text file
 * Bulk copies text data to a staging table
 * Executes a statement to process data staging table
@@ -157,32 +158,32 @@ The `SqlBulkEngine` allows a power user to easily map text file data into multip
 
 There a several options (placed in `ImportFileTemplate.Parameters`) one can use to configure the `SqlBulkEngine`, including:
 
-* Truncate: (optional, defaults to false) if true, the staging table will be truncated
-* TableName: (optional, defaults to file name) name of the staging table to bulk copy data into
-* TargetTableName: (optional, defaults to null) name of a target table to ensure each text data column exists in
-* HeaderRow: (optional, defaults to true) whether the text file contains a header row
-* Delimiter: (optional, defaults to ',') the delimited used in the text file
-* CharSet: (optional, defaults to 'OEM') character set used by the text file
-* InferSchema: (optional, defaults to 'NoMapping')
-* NoMapping: Import File Map rows are created if there are none
-* Always: Import File Map rows are always created (if not present)
-* Never: Import File Map rows are never created automatically
+* `Truncate`: (optional, defaults to false) if true, the staging table will be truncated
+* `TableName`: (optional, defaults to file name) name of the staging table to bulk copy data into
+* `TargetTableName`: (optional, defaults to null) name of a target table to ensure each text data column exists in
+* `HeaderRow`: (optional, defaults to true) whether the text file contains a header row
+* `Delimiter`: (optional, defaults to ',') the delimited used in the text file
+* `CharSet`: (optional, defaults to 'OEM') character set used by the text file
+* `InferSchema`: (optional, defaults to 'NoMapping')
+* `NoMapping`: Import File Map rows are created if there are none
+* `Always`: Import File Map rows are always created (if not present)
+* `Never`: Import File Map rows are never created automatically
 
 #### Statement Processing
 
 When configuring a statement, several SQL substitution patterns are available:
 
-* {Import.StagingTable} => name of the staging table
-* {Import.TargetTable} => name of the target table
-* {Import.AllColumns} => emit a list of staging table columns
-* {Import.Select.*} => emit select clause for columns that have a destination beginning with *
+* `{Import.StagingTable}` => name of the staging table
+* `{Import.TargetTable}` => name of the target table
+* `{Import.AllColumns}` => emit a list of staging table columns
+* `{Import.Select.*}` => emit select clause for columns that have a destination beginning with *
   * this emits the staging table column names
-* {Import.Insert.*} => emit insert clause for columns that have a destination beginning with *
+* `{Import.Insert.*}` => emit insert clause for columns that have a destination beginning with *
   * this emits the destination table column names
-* {Import.Update.*} => emit update clause for columns that have a destination beginning with *
+* `{Import.Update.*}` => emit update clause for columns that have a destination beginning with *
   * this emits {DestinationColumn} = {StagingColumn}
-* {Import.Foreach.*}...{Import.Endeach.*} => for i=0..10, repeat clause for columns that have a destination beginning with *, and the source contains i
-  * {Import.X} => i (iteration) during a for each loop
+* `{Import.Foreach.*}...{Import.Endeach.*}` => for i=0..10, repeat clause for columns that have a destination beginning with *, and the source contains i
+  * `{Import.X}` => i (iteration) during a for each loop
   * this is currently limited to a maximum of 10 iterations
 
 Assume a client provides a text file containing the following columns, and a power user has defined a destination mapping in the associated `ImportFileMap` rows:
