@@ -20,5 +20,5 @@
 - [Queuing](https://github.com/quandis/qbo3-Documentation/wiki/api-queuing)
 ***
 **Mortgage API**
-- [Overview](https://github.com/quandis/qbo3-Documentation/wiki/api-mortgage-overview)
-- [Loans](https://github.com/quandis/qbo3-Documentation/wiki/api-mortgage-loans)
+- [Overview](https://github.com/quandis/qbo3-Documentation/wiki/mortgage-api-overview)
+- [Loans](https://github.com/quandis/qbo3-Documentation/wiki/loan-api)
