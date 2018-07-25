@@ -52,6 +52,27 @@ Add a task to Organization where the OrganizationID=27. The response will includ
 
 > Note that any form parameters not recognized by QBO will be automatically saved to the `ImportForm.XmlData` column as part of an XML fragment.
 
+### Create tasks from spreadsheets
+
+The `TaskEngine` IImportEngine will create task templates and tasks on demand. For example, importing a spreadsheet using the `TaskEngine` like this:
+
+|Template|FieldA|DateB|
+|--|--|--|
+|My Sample Task|Here|1/1/2001|
+|My Sample Task|There|2/1/2001|
+|My Sample Task|Everywhere|3/1/2001|
+
+Will result in:
+
+* Creation of a template (`ImportFormTemplate`) named 'My Sample Task'
+* Creation of two questions (`ImportFormQuestion`'):
+  * FieldA: string
+  * DateB: datetime
+* Creation of 3 tasks
+* Creation of a `SmartWorklistTemplate` (also named 'My Sample Task')
+* Creation of a `SmartWorklist` (current worklist of `My Sample Task` items)
+* Creation of 3 `SmartWorklistMember` rows: 1 for each task created
+
 ## Smart Worklists
 
 Every form you create will automatically have a Smart Worklist created in conjunction with it (though not all Smart Worklists need to be forms-based).
