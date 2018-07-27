@@ -335,7 +335,27 @@ Loan/Save?Agency=Freddie Mac&AgencyLoanID=001122334455&UPBAmount=0
 
 ### Related table data
 
+The `Save` method supports saving data in related records. Foreign key records (including parent records) can be saved by passing parameters in the format `{ForeignKey without 'ID'}_{property}`:
 
+```
+-- Save to Loan.PropertyID
+Loan/Save?ID=1&Status=Delinquent&Property_VacancyStatus=Vacant
+
+-- Save to Ledger.PayeeID
+Ledger/Save?Ledger=Invoice&Payee_Company=My Favorite Client&Payee_Phone=800.555.1212
+```
+
+Child records may be saved by passing parameters in the format `{Child}_{Index}_{property}`:
+
+```
+-- Create a new Organization with a child Message
+Organization/Save?Organization=My Favorite Client&Messages_0_Message=Welcome to the jungle!
+
+-- Update a property as Listed with a child Contact record representing the realtor
+Property/Save?ID=16&Status=Listed&Contacts_0_Contact=Realtor&Contacts_0_Email=realtor@richierich.com
+```
+
+> Note: if passing more than 1 child record, the {Index} value must be 0-based, and may not skip numbers.
 
 ## Fiddler is your friend ##
 
