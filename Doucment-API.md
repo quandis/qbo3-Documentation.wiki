@@ -52,8 +52,9 @@ QBO includes a standard set of `IGenerator` plugins to facilitate the mail merge
 
 Most QBO installations store documents in a private, secured and encrypted Amazon S3 bucket or Azure blog storage resource. Power users may add additional storage locations via the front end, including sFTP sites, additional Amazon or Azure storage, Google Docs, and more.
 
+### Upload a small file
+
 ```
-// Upload a small file
 POST /Attachment/Attachment.ashx/UploadChunk?Object=Organization&ObjectID=1&X-File-Name=Test.pdf&X-File-Size={File size}
 {raw file stream}
 Response: 
@@ -75,10 +76,11 @@ Response:
 }
 ```
 
-> Note: the response contains *finish* and *upload_name* properties. Small files (<500K) can be uploaded in a single chunk, in which case *finish* will be true.  If you have to upload multiple chunks, *finish* will be false until the last chunk is received, and **chunks after the first one** must pass `X-File-GUID={upload_name}`.
+> Note: the response contains `finish` and `upload_name` properties. Small files (<500K) can be uploaded in a single chunk, in which case `finish` will be `true`.  If you have to upload multiple chunks, `finish` will be `false` until the last chunk is received, and **chunks after the first one** must pass `X-File-GUID={upload_name}`.
+
+### Upload a large file
 
 ```
-// Upload a large file ( > 500K )
 POST /Attachment/Attachment.ashx/UploadChunk?Object=Organization&ObjectID=1&X-File-Name=Test.pdf&X-File-Size={File size}
 {raw file stream 1st 500K}
 
@@ -91,7 +93,7 @@ POST /Attachment/Attachment.ashx/UploadChunk?Object=Organization&ObjectID=1&X-Fi
 // Repeat until all chunks are delivered
 ```
 
-Downloading a file is simple:
+### Download a file
 
 ```
 -- Download document where Attachment.AttachmentID = 7
@@ -100,7 +102,7 @@ Downloading a file is simple:
 
 > Note: the `Attachment/Download` method signature sends the documents with headers telling the browser to save the document.
 
-Viewing a file:
+### View a file
 
 ```
 -- View document where Attachment.AttachmentID = 7
@@ -127,6 +129,7 @@ Key method signatures include:
 |`Attachment/CopyFile`|Copies files from one `IFileObject` to another, leaving the original `Attachment` unchanged|
 |`Attachment/TransferFile`|Copies files from one `IFileObject` to another, and changes the `Attachment` to point to the copied file.|
 |`Attachment/MoveFile`|Copies files from one `IFileObject` to another, changes the `Attachment` to point to the copied file, and deletes the original file.|
+|`Attachment/Watch`|Scans an `IFileObject` for files matching a particular pattern, and copies them to another location|
 
 ### Copy files to a corporate SAN
 
@@ -143,18 +146,38 @@ Key method signatures include:
 ### Transfer files from a client FTP site to a SAN
 
 ```
-/Attachment/TransferFile?ID=1988,1989&FileObject=SAN&PathURL=/{Uri.Host}/{Year}-{Month}/{Uri.FileName}
+/Attachment/Attachment.ashx/TransferFile?ID=1988,1989&FileObject=SAN&PathURL=/{Uri.Host}/{Year}-{Month}/{Uri.FileName}
 ```
 
-> Note that the original physical files will be left alone; a copy of them will be on the SAN, and the QBO Attachment table will now point to the SAN, and future attempts to download the files will read from the SAN.
+> Note that the original documents will be left alone; a copy of them will be on the `SAN`, and the `Attachment` table will now point to the `SAN`, and future attempts to download the files will read from the `SAN`.
 
 ### Move files from a client FTP site to AmazonS3
 
 ```
-/Attachment/MoveFile?ID=1988,1989&FileObject=AmazonS3
+/Attachment/Attachment.ashx/MoveFile?ID=1988,1989&FileObject=AmazonS3
 ```
 
-> Note that the original files will be deleted from their original location, and the `Attachment` table will now point to AmazonS3 for file retrieval.
+> Note that the original files will be deleted from their original location, and the `Attachment` table will now point to `AmazonS3` for document retrieval.
+
+### Watching for files
+
+Monitor a remote location, and import any matching documents as attachments.
+
+```
+Attachment/Attachment.ashx/Watch?FileObject=ClientAOut&Path=/ToQBO/&TransferTo=AmazonS3&Statement=BindByPath&Object=Loan
+```
+
+|Parameter|Required|Description|
+|--|--|--|
+|`FileObject`|Yes|Name of the file object to watch (list files from)|
+|`Path`|Yes|Path to watch (e.g. `/ToQBO/`)|
+|Pattern|No|File matching pattern (e.g. *.csv)|
+|Depth|No|Maximum recursion for nested folders. Defaults to 1|
+|TransferTo|No|Name of an `IFileObject` to queue transfer of the files to. This copies the files only, leaving the originals alone.|
+|MoveTo|No|Name of an `IFileObject` to queue move of the files to. This copies the files and deletes the originals.|
+|Statement|No|A `Statement` to execute after importing the Attachments; {Where.IdList} will include the affected AttachmentID.|
+
+
 
 ### String substitution for file paths
 
