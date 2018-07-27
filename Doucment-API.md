@@ -91,11 +91,89 @@ POST /Attachment/Attachment.ashx/UploadChunk?Object=Organization&ObjectID=1&X-Fi
 // Repeat until all chunks are delivered
 ```
 
-### 
+Downloading a file is simple:
+
+```
+-- Download document where Attachment.AttachmentID = 7
+/Attachment/Attachment.ashx/Download?ID=7
+```
+
+> Note: the `Attachment/Download` method signature sends the documents with headers telling the browser to save the document.
+
+Viewing a file:
+
+```
+-- View document where Attachment.AttachmentID = 7
+/Attachment/Attachment.ashx/View?ID=7
+```
+
+> Note: the `Attachment/View` method signature sends the document's mime type to the browser, and it's up to the browser whether or not to display the file or download it. Typically, browsers will display PDF and HTML files.  For many other files types, such as spreadsheets, the browser will choose to prompt the user to save the file. 
 
 ## Document transfer
 
+QBO installation may have an unlimited number of `IFileObject` entries configured, each of which represents a different 'folder'. For the examples below, assume the following `IFileObject` are configured:
+
+|Name|Plugin|URI|
+|--|--|--|
+|AmazonS3|qbo.Attachment.Amazon.S3FileObject|https://acme-quandis-net.s3.amazonaws.com|
+|SAN|qbo.Attachment.UNCFile|//SharedServer/RootShare/acme.quandis.net/|
+|ClientAIn|qbo.Attachment.Rebex.FtpFIle|sftp://ftp.clientA.com/Inbound|
+|ClientAOut|qbo.Attachment.Rebex.FtpFile|sftp://ftp.clientA.com/Outbound|
+
+Key method signatures include:
+
+|Method Signature|Description|
+|--|--|
+|`Attachment/CopyFile`|Copies files from one `IFileObject` to another, leaving the original `Attachment` unchanged|
+|`Attachment/TransferFile`|Copies files from one `IFileObject` to another, and changes the `Attachment` to point to the copied file.|
+|`Attachment/MoveFile`|Copies files from one `IFileObject` to another, changes the `Attachment` to point to the copied file, and deletes the original file.|
+
+### Copy files to a corporate SAN
+
+```
+/Attachment/Attachment.ashx/CopyFile?ID=1988,1989&FileObject=SAN&PathURL=/{Object}/{ObjectID}/{Guid}.{Uri.Extension}
+```
+
+|Parameter|Description|
+|--|--|
+|ID|A comma delimited list of AttachmentIDs to be copied|
+|FileObject|Name of a configured `IFileObject` to copy the documents to.|
+|PathURL|(Optional)File name to write to. May use string substitution as noted below|
+
+### Transfer files from a client FTP site to a SAN
+
+```
+/Attachment/TransferFile?ID=1988,1989&FileObject=SAN&PathURL=/{Uri.Host}/{Year}-{Month}/{Uri.FileName}
+```
+
+> Note that the original physical files will be left alone; a copy of them will be on the SAN, and the QBO Attachment table will now point to the SAN, and future attempts to download the files will read from the SAN.
+
+### Move files from a client FTP site to AmazonS3
+
+```
+/Attachment/MoveFile?ID=1988,1989&FileObject=AmazonS3
+```
+
+> Note that the original files will be deleted from their original location, and the `Attachment` table will now point to AmazonS3 for file retrieval.
+
+### String substitution for file paths
+
+When specifying a `PathURL` to write attachments to, curly-braced string substitution may be used:
+
+* `{Guid}`: replace with a globally unique identifier; guarantees a unique name.
+* `{DateTimeStamp}`: replaced with a date time stamp in the format: `yyyy-MM-dd-hh-mi-ss`
+* `{Year}`: replaced with the current year.
+* `{Month}`: replaced with the current month.
+* `{Day}`: replaced with the current day of the month (e.g. 17).
+* `{Uri.FileName}`: replaced with the original filename of the document.
+* `{Uri.LocalPath}`: replaced with the relative path of the original document as stored in an `IFileObject`
+* `{Uri.Host}`: replaced with the host name of the `IFileObject` (E.g. `AmazonS3`)
+* `{Uri.Extension}`: replaced with the file's extension (e.g. PDF, CSV, XSLX, etc.).
+* `{any column from the Attachment table}`: replaced with the column value from the `Attachment` table
+
 ## Zipping
+
+
 
 ## OCR
 
