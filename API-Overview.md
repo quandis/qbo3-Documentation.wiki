@@ -230,12 +230,116 @@ Examples:
 
 Such parameters can be made default parameters by creating a Summary Statement from Design > Configuration > Installed Modules > {Module} > Statements, and adding one or more of the parameters above to the statement.
 
+## Saving data ##
+
+When calling Each QBO class implements a `Save` endpoint, as well as `Insert` and `Update`. `Save` will cascade to `Update` if an `ID` is specified or inferred, otherwise `Insert` will be called.
+
+These method signatures achieve the same result - update ContactID 1 with a LastName of 'Doe Smith':
+
+```
+Contact/Save?ID=1&LastName=Doe Smith
+Contact/Update?ID=1&LastName=Doe Smith
+```
+
+These method signatures achieve the same result - insert a new contact named Jane Doe:
+
+```
+Contact/Save?FirstName=Jane&LastName=Doe
+Contact/Insert?FirstName=Jane&LastName=Doe
+```
+
+### SubscriberID pattern
+
+Third party data sources may identify unique keys to QBO by using a `SubscriberID` property.
+
+```
+Contact/Save?FirstName=Jane&LastName=Doe Smith&SubscriberID=www.acme.com-Customer-12345
+```
+
+Specifying a globally unique string (in this case, `www.acme.com-Customer-12345`) as a `SubscriberID` will cause QBO to:
+
+* Look in the `ObjectSubscription` table to see if the string already exists
+* If it exists, the current `ID` for the record will be retrieved, and `Save` will cascade to `Update`
+* If it does not exists, `Save` will cascade to `Insert`, and a new `ObjectSubscription` row will be added for the new record
+
+When contemplating how to construct a `SubscriberID`, a recommended pattern is:
+
+```
+<domain>-<application>-<table>-<primary key>
+```
+
+where:
+
+|Property|Description|
+|--|--|
+|Domain|A website URL that is unique to the company that is the source-of-truth for the data|
+|Application|An application or database name that is the source-of-truth for the data|
+|Table|Table that best represents the data on a 1:1 basis|
+|Primary Key|A primary key for the row of data from the perspective of the source system. This may be a compound key.|
+
+### Autobind pattern
+
+`Autobind` statements may be used to configure alternate or compound keys on any QBO class. 
+
+#### Example: use `Contact.USSSN` as an alternate key
+
+Create a `Contact/AutoBindBySSN` statement with a USSSN parameter as:
+
+```
+SELECT ContactID FROM Contact WHERE USSSN = @USSSN
+```
+
+Assume the following row in the Contact table:
+
+|ContactID|FirstName|LastName|USSSN|
+|--|--|--|--|
+|1|Jane|Doe|123456789|
+
+The following method signatures are equivalent: they will change `ContactID` 1's `LastName` to 'Doe Smith'
+
+```
+Contact/Update?ID=1&LastName=Doe Smith
+Contact/Update?USSSN=123456789&LastName=Doe Smith
+```
+
+#### Example: use `Loan.AgencyID` and `Loan.AgencyLoanID` as a compound key
+
+Create a `Loan/AutoBindByAgency` statement with `Agency` and `AgencyLoanID` parameters as:
+
+```
+SELECT LoanID FROM Loan WHERE AgencyLoanID = @AgencyLoanID AND AgencyID = (
+  SELECT OrganizationID FROM Organization WHERE Organization = @Agency
+)
+```
+
+|LoanID|Loan|AgencyID|AgencyLoanID|UPBAmount|
+|--|--|--|--|--|
+|1|12345|100|001122334455|$123,456.78|
+|2|23456|101|001122334455|$246,802.46|
+
+and
+
+|OrganizationID|Organization|
+|--|--|
+|100|Fannie Mae|
+|101|Freddie Mac|
+
+The following method signatures are equivalent:
+
+```
+Loan/Save?ID=1&UPBAmount=0
+Loan/Save?Agency=Freddie Mac&AgencyLoanID=001122334455&UPBAmount=0
+```
+
+> Note: QBO classes may have multiple `AutoBind` statements; they are evaluated in alphabetic order until an ID property is returned.
+
+### Related table data
+
+
+
 ## Fiddler is your friend ##
 
 Developers who prefer learning with real-world example can use [Fiddler](https://www.telerik.com/fiddler) to inspect the API calls made as one navigates through the QBO user interface. In the image below, Fiddler is used to inspect what happens when saving a Message:
 
 [[https://github.com/quandis/qbo3-Documentation/blob/master/images/Fiddler.MessageSave.png|Fiddler]]
 
-## Saving data ##
-
-When calling Each QBO class implements a `Save` endpoint, as well as `Insert` and `Update`.
