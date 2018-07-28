@@ -29,7 +29,7 @@ A QBO **method signature** represents the combination of a class, an operation, 
 
 Method signatures can be invoked in several ways, most typically via a web browser.
 
-### Invoke via a browser ###
+### Invoke via a browser
 
 When accessing QBO via a web browser, you must construct a full URL to invoke a method signature, such as:
 
@@ -37,7 +37,7 @@ When accessing QBO via a web browser, you must construct a full URL to invoke a 
 
 or, more abstractly:
 
-`https://{BaseUrl}/{Module}/{ClassName}/{Operation}?{Parameters}`
+`https://{BaseUrl}/{Module}/{ClassName}.ashx/{Operation}?{Parameters}`
 
 **BaseURL**: the website running a QBO instance. Most clients will have a DEV, UAT and PROD environment, such as `devacme.quandis.net`, `uatacme.quandis.net`, and `acme.quandis.net`.
 
@@ -61,26 +61,29 @@ QBO's Import module supports processing QBO method signature via XML:
     <LastName>Doe</LastName>
   </ContactItem>
   <!-- Geocode the White House -->
-  <ContactItem Method="Geocode">
+  <ContactItem **Method="Geocode"**>
     <Address>1600 Pennsylvania Ave</Address>
     <City>Washington</City>
     <State>DC</State>
   </ContactItem>
   <!-- Delete ContactID=6 -->
-  <ContactItem> Method="Delete">
+  <ContactItem **Method="Delete"**>
     <ID>6</ID>
   </ContactItem>
 </ContactCollection>
 ```
+> Note that the `{Module}` need not be specified when using XML to invoke method signatures.
 
 ### Invoke via Spreadsheet ###
 
-The Import module's `BatchEngine` supports executing QBO method signatures by uploading a spreadsheet:
+The Import module's `BatchEngine` supports executing QBO method signatures by uploading a spreadsheet.
 
 |ClassName|Operation|ToAddress|Subject|Template|
 |---------|---------|---------|-------|--------|
 |Message|Send|customer1@gmail.com|Thank you for your payment, Amy|Mortgage Payment Notice|
 |Message|Send|customer2@outlook.com|Thank you for your payment, Bruce|Mortgage Payment Notice|
+
+> Note that the `{Module}` need not be specified when using XML to invoke method signatures.
 
 ### Invoke via SQL ###
 
@@ -103,6 +106,16 @@ WHERE DATEDIFF(DAYS, LastPaymentDate, GETDATE()) >= 90
 > When dealing with SQL statements, new QBO developers often ask 'why queue a data operation like `Contact/Geocode` or `Foreclosure/Save` when SQL can just manipulate the data directly?'. 
 > If all the method signature is doing is data manipulation, the queuing infrastructure does not add much value. Many QBO method signatures offer functionality that is in part implemented in the application tier, and cannot be replicated in SQL. 
 > In the examples above, `Contact/Geocode` makes API calls to a mapping provider, and `Foreclosure/Save` may invoke a rule matrix to determine what workflow to launch for a given foreclosure.
+
+Throughout the rest of this documentation, method signatures will typically use:
+```
+{ClassName}/{Operation}?{Parameters}
+```
+rather than the web-specific: 
+```
+{Module}/{ClassName}.ashx/{Operation}?{Parameters}
+```
+Every method signature may be invoked via `HTTP` or via other means, regardless of which method signature format the documentation uses.
 
 ## Authentication
 
@@ -220,15 +233,15 @@ It is possible for the Summary statement to return too much information. By defa
 Examples:
 
 ```
-// this will not include Property
+-- this will not include Property
 /Mortgage/Loan.ashx/Summary?ID=1&AncestorDepth=0 
-// this will include children but not grand children (e.g. Decision but not DecisionStep)
+-- this will include children but not grand children (e.g. Decision but not DecisionStep)
 /Mortgage/Loan.ashx/Summary?ID=1&DescendantDepth=1 
-// this would exclude Attachments and Messages
+-- this would exclude Attachments and Messages
 /Mortgage/Loan.ashx/Summary?ID=1&Descendants= Decision DecisionStep Process Ledger LedgerItem 
 ```
 
-Such parameters can be made default parameters by creating a Summary Statement from Design > Configuration > Installed Modules > {Module} > Statements, and adding one or more of the parameters above to the statement.
+Such parameters can be made default parameters by creating a Summary Statement from **Design > Configuration > Installed Modules > {Module} > Statements**, and adding one or more of the parameters above to the statement.
 
 ## Saving data ##
 
