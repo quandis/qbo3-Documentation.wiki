@@ -18,12 +18,15 @@ A workflow can orchestrate the executing anything QBO can do. When creating a wo
 
 Workflow steps are powerful. Examples includes:
 
-* Creating a task: tasks are human-based steps, and cause users to be assigned to complete them
-* Generate a document: mail merge a document, and deliver the document to imaging, a print vendor, or a third party
-* If/Then statement: evaluate data to arrive at a true or false condition, on which other steps can depend
-* Polling step: cause the workflow to wait for some data condition
-* Launch a workflow: one workflow can launch a child workflow, and wait for the child to complete
-* Step: catch-all functionality to call any QBO method signature
+* **Creating a task**: tasks are human-based steps, and cause users to be assigned to complete them
+* **Generate a document**: mail merge a document, and deliver the document to imaging, a print vendor, or a third party
+* **Calculate a score**: run an analysis model on a parent record
+* **Send a mesasge**: create a note, send an email, or SMS text message
+* **Create a process**: create a new processes
+* **If/Then statement**: evaluate data to arrive at a true or false condition, on which other steps can depend
+* **Polling step**: cause the workflow to wait for some data condition
+* **Launch a workflow**: one workflow can launch a child workflow, and wait for the child to complete
+* **Advanced step**: catch-all functionality to call any QBO method signature
 
 The workflow modules comprises the following classes:
 
