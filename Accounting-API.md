@@ -51,7 +51,7 @@ The `Ledger/Calculate` method iterates through each item in a ledger, calling ca
 
 With a "simple" item in a ledger, the item's amount is added to the ledger's balance (a straight forward sum). For example, assume we have:
 
-|Item|Amount|Is Totaled|Notes|
+|Item|Amount|IsTotaled|Notes|
 |--|--|--|--|
 |Item 1|125.00|Yes||
 |Item 2|100.00|Yes||
@@ -63,7 +63,7 @@ With a "simple" item in a ledger, the item's amount is added to the ledger's bal
 
 A ledger item may point to a nested (child) ledger, in which case, calling calculate will call calculate on the nested ledger (recursively). For example, assume we have:
 
-|Item|Amount|Is Totaled|Notes|
+|Item|Amount|IsTotaled|Notes|
 |--|--|--|--|
 |Attorney Fees and Costs|2157.55|Yes|This may comprise another entire ledger, the items of which detail each fee or cost incurred.|
 |Hard Costs|1200.00|Yes|This may comprise another ledger, the items of which detail each hard cost incurred.
