@@ -15,6 +15,14 @@ The Message module comprises the following classes:
 |MessageTemplate|Template table that determines the behavior of Messages. Implements canned messages.|
 |MessageRecipient|A recipient of a message, such as an email address.|
 
+Interfaces offered by the Message module include:
+
+|Interface|Description|
+|--|--|
+|IMailOutbound|Contract for sending messages (email, SMS).|
+|IMailInbound|Contract for receiving messages (email via POP3 or IMAP).|
+|IMailProcess|Contract for processing (parsing) messages received via an `IMailInbound` plugin.|
+
 ## Templates: Canned Messages
 
 Message Templates allow you to create "canned" or "mail merged" messages.  For example:
