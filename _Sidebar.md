@@ -9,7 +9,7 @@
 - [Overview](https://github.com/quandis/qbo3-Documentation/wiki/api-overview)
 - [Accounting](https://github.com/quandis/qbo3-Documentation/wiki/accounting-api)
 - [Contacts](https://github.com/quandis/qbo3-Documentation/wiki/contacts-api)
-- [Documents](https://github.com/quandis/qbo3-Documentation/wiki/api-documents)
+- [Documents](https://github.com/quandis/qbo3-Documentation/wiki/doucment-api)
 - [Import](https://github.com/quandis/qbo3-Documentation/wiki/import-api)
 - [Messages](https://github.com/quandis/qbo3-Documentation/wiki/api-messages)
 - [Processes](https://github.com/quandis/qbo3-Documentation/wiki/process-api)
