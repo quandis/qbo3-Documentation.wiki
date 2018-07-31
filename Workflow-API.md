@@ -88,7 +88,7 @@ In short, we've decided that **Unimportant Step 2** no longer needs to be tracke
 
 Further assume we have existing sample workflows based on this template:
 
-|Workflow 1 (closed)|Workflow 2 (recently opened)|Workflow 3 (in progress)|Workflow 4 (in progress)|
+|Workflow 1<br/>(closed)|Workflow 2<br/>(recently opened)|Workflow 3<br/>(in progress)|Workflow 4<br/>(in progress)|
 |--|--|--|--|
 |* Referred to Vendor<br/>* Important Step 1<br/>* Unimportant Step 2<br/>* Notification Step 3<br/>* Case Closed<br/>* Vendor Paid|* Referred to Vendor<br/>* Important Step 1|* Referred to Vendor<br/>* Important Step 1<br/>* Unimportant Step 2<br/>* Notification Step 3|* Referred to Vendor<br/>* Important Step 1<br/>* Unimportant Step 2<br/>* Notification Step 3<br/>* Case Closed|
 
@@ -105,7 +105,7 @@ When deleting a step from a workflow template:
 
 Thus, deleting Unimportant Step 2 and adding Notification Step 4 will affect the existing sample workflows as follows:
 
-|Workflow 1 (closed)|Workflow 2 (recently opened)|Workflow 3  (in progress)|Workflow 4 (in progress)|
+|Workflow 1<br/>(closed)|Workflow 2<br/>(recently opened)|Workflow 3<br/>(in progress)|Workflow 4<br/>(in progress)|
 |--|--|--|--|
 |* Referred to Vendor<br/>* Important Step 1<br/>* Unimportant Step 2<br/>* Notification Step 3<br/>* Case Closed<br/>* Vendor Paid<br/><br/>Unchanged, since it is closed.|* Referred to Vendor<br/>* Important Step 1<br/><br/>Unchanged: it will never have the Unimportant Step 2 added, and it will have Notification Step 4 added after Notification Step 3 is complete.|* Referred to Vendor<br/>* Important Step 1<br/>* Unimportant Step 2<br/>* Notification Step 3<br/><br/>Unchanged: Unimportant Step 2 has already been completed, and will be left alone. Notification Step 4 will be added when Notification Step 3 is completed.|* Referred to Vendor<br/>* Important Step 1<br/>* Unimportant Step 2<br/>* Notification Step 3<br/>* Notification Step 4<br/>* Case Closed<br/><br/>Changed: Unimportant Step 2 has already been completed, and will be left alone. Notification Step 4 was added (by calling Decision/Process), and needs to be 'back filled', if appropriate.|
 
