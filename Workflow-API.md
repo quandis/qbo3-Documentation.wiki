@@ -25,6 +25,18 @@ Workflow steps are powerful. Examples includes:
 * Launch a workflow: one workflow can launch a child workflow, and wait for the child to complete
 * Step: catch-all functionality to call any QBO method signature
 
+The workflow modules comprises the following classes:
+
+|Class|Description|
+|--|--|
+|Decision|Represents a single **workflow** as applied to a single parent object.|
+|DecisionStep|An instance of a step in a workflow as applied to a single parent object.|
+|DecisionTemplate|Template that defines the behavior of a Decision.|
+|DecisionStepTemplate|Template that defines the behavior of a DecisionStep.|
+|DecisionDependency|Defines a dependency relationship between 2 DecisionStepTemplate rows.|
+|DecisionDelay|Represents a delay or hold put on a single Decision (workflow).|
+|DecisionDelayTemplate|Defines the types of delays or holds that may be applied to a DecisionTemplate.|
+
 ## Decision Processing
 
 Normally, simply saving a `Decision` will cause the workflow to be 'processed'. Technically, the `Decision` class includes a `Inserted` event handler that calls `Decision/Process`, which in turn will process a workflow.
