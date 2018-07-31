@@ -1,0 +1,1 @@
+The Message module provides for adding messages (notes), sending and receiving emails, and sending and receiving SMS text messages.
