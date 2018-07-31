@@ -54,7 +54,7 @@ Once configured, the `Message/Receive` method signature will iterates through ea
 
 The key to effective email processing is figuring out what object to attach the Messages or Attachments to. This is done by leveraging either standard or custom statements. Typically, a `SmartSearch` is performed based on the email subject line, and the highest weighted match is chosen as the `Object/ID` for the message. If no match is found, the `Message` can be attached to a "default" object to act as a global inbox.
 
-Assume a client named Acme Loan Servicing uses is loan-centric QBO installation (that is, most users spend their day working from Loan/Summary). They may set up an email address loans@acme.org, and provide Quandis with the credentials to access that email account. The standard `Message/BindBySubject` statement can be used to bind an email to a Loan by scanning the subject line for either a Loan number or a Property Address. 
+Assume a client named Acme Loan Servicing uses is loan-centric QBO installation (that is, most users spend their day working from `Loan/Summary`). They may set up an email address loans@acme.org, and provide Quandis with the credentials to access that email account. The standard `Message/BindBySubject` statement can be used to bind an email to a Loan by scanning the subject line for either a Loan number or a Property Address. 
 
 If Acme starts doing a lot of title work (that is, some of their users start working from `Title/Summary` in addition to `Loan/Summary`), they have two options to determine whether messages get routed to a `Loan` vs. a `Title`:
 
@@ -120,7 +120,7 @@ In some cases, one wishes every single member of a group to explicitly acknowled
 
 ## Texting (SMS)
 
-Standard QBO installations include a plugin that implements the `IMailOutbound` around Twilio to provide two-way SMS. 
+Standard QBO installations include a plugin that implements the `IMailOutbound` around [Twilio](https://www.twilio.com/) to provide two-way SMS. 
 
 This can be invoked via:
 
@@ -130,7 +130,7 @@ Message/Send?Subject=Hello World!&To=9494689534@twilio.com&Provider=SMS
 
 > Note: that the Message module requires that From, To, Cc, and Bcc address be formatted as email addresses. The Twilio plugin simply strips the phone from from the front of the email address.
 
-Similarly, you can SMS any Twilio number that posts messages to `Message/Twilio.ashx/SMSReceive`, and a `Message` will be added to the Message table containing the SMS message.
+Similarly, you can SMS any Twilio number that posts messages to `Message/Twilio.ashx/SMSReceive`, and a `Message` will be added to the `Message` table containing the SMS message.
 
 ### SMS Configuration
 
