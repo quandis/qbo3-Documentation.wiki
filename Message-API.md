@@ -1,13 +1,19 @@
 The Message module provides for:
 
- adding messages (notes), sending and receiving emails, and sending and receiving SMS text messages.
-
 * Adding messages to any object within QBO
 * Outbound email processing (SMTP integration)
 * Outbound texting (SMS)
 * Inbound email processing (POP3 and IMAP)
 * Inheritance-based inboxes
 * Templates (canned messages)
+
+The Message module comprises the following classes:
+
+|Class|Description|
+|--|--|
+|Message|A single, note, email, or SMS text message.|
+|MessageTemplate|Template table that determines the behavior of Messages. Implements canned messages.|
+|MessageRecipient|A recipient of a message, such as an email address.|
 
 ## Templates: Canned Messages
 
