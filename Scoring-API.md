@@ -1,0 +1,1 @@
+The Scoring module provides analytics to the QBO platform.
