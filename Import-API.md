@@ -53,8 +53,7 @@ If you name the first two columns as `ClassName` and `Operation`, the remaining 
 |Attachment|Generate|Welcome Letter|Person|34
 |Attachment|Generate|Welcome Letter|Person|35
 
-> Generic QBO classes, including Contact, Decision and Attachment, can be a child of any other QBO object. The `Object` property defines the class that the generic object is a child of, 
-and the `ObjectID` property defines the primary key (identity column) of the parent record.
+> Generic QBO classes, including Contact, Decision and Attachment, can be a child of any other QBO object. The `Object` property defines the class that the generic object is a child of, and the `ObjectID` property defines the primary key (identity column) of the parent record.
 
 The batch engine is processed in 2 steps:
 
@@ -86,6 +85,18 @@ Once created, the following method signature will start watching an FTP site, an
 ```
 ImportFile/Watch?Template=My Custom Contact Import&FileObject=SomeClientFtpSite&Path=/outbound/*.xslx
 ```
+
+#### Duplicate records from Excel
+
+Some Excel spreadsheets can result in duplicate rows being processed.
+
+Quandis uses Microsoft's ACE drivers to read Excel spreadsheets. If Excel has been 'configured' with **filters** or **regions**, the ACE drives will sometimes list a row twice. For example, in the image below, note the filters that have been added to the header row. This is an example of a spreadsheet that the ACE driver's 'get confused' with, resulting in duplicate rows.
+
+![Excel duplicates](http://blog.quandis.com/_/rsrc/1495727195216/troubleshooting/importingexceldataduplicates/Excel.Filters.png?height=400)
+
+To avoid this, **save the spreadsheet as a .CSV file**, getting rid of all the 'extra' Excel features. Once done, you can import the .CSV file, or convert it back to Excel (.XLS or .XLSX) and import the 'clean' version.
+
+Unfortunately, Quandis does not control the Microsoft ACE drivers, so we cannot 'fix' the issue on our side!
 
 ### XmlEngine
 
