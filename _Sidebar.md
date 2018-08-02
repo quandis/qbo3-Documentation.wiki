@@ -18,6 +18,7 @@
 - [Workflow](https://github.com/quandis/qbo3-Documentation/wiki/workflow-api)
 - [Rules](https://github.com/quandis/qbo3-Documentation/wiki/rules-api)
 - [Queuing](https://github.com/quandis/qbo3-Documentation/wiki/queuing-api)
+- [Configuration](https://github.com/quandis/qbo3-Documentation/wiki/configuration-api)
 - [Extensions](https://github.com/quandis/qbo3-Documentation/wiki/extensions-api)
 ***
 **Mortgage API**
