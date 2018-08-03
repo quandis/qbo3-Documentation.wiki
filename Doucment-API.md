@@ -12,7 +12,7 @@ The modules comprises the following classes:
 
 |Class|Description|
 |--|--|
-|Attachment|Class for managing a single document.|
+|[Attachment](https://github.com/quandis/qbo3-Documentation/wiki/attachment-class)|Class for managing a single document.|
 |AttachmentTemplate|Template class for dictating the behavior of documents.|
 
 Additionally, the modules includes the following interfaces:
