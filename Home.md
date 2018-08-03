@@ -4,8 +4,8 @@ QBO is maintained by “power users”: business experts who are trained to conf
 
 | Module | Description |
 | --- | --- |
-| Accounting | Track money received and spent, integrating with your accounting system. |
-| Contacts | Customer relationship management |
+| [Accounting](https://github.com/quandis/qbo3-Documentation/wiki/accounting-api) | Track money received and spent, integrating with your accounting system. |
+| [Contacts](https://github.com/quandis/qbo3-Documentation/wiki/contacts-api) | Customer relationship management |
 | Documents | Centralize document storage, mail merge based on templates, OCR, and classification. |
 | Messaging | Add notes, send emails and SMS text messages, monitor inbound email accounts. |
 | Process | Manage business process with internal or external resources, automate launching workflows. |
