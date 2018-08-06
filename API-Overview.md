@@ -5,11 +5,22 @@ The QBO Application Programming Interface (API) is implemented as a REST-like in
 
 Every class support a common set of RESTful operations. For example:
 
-- `/Contact/Contact.ashx/Save`: persists contact information to the Contact table
-- `/Message/Message.ashx/Select?ID=1`: returns a row from the Message table `WHERE MessageID=1`
-- `/Process/Process.ashx/Search?DateOpened>=1/1/2018`: returns all Process rows `WHERE DateOpened >= '1/1/2018'`
-- `/Attachment/Attachment.ashx/Delete?ID=2,3,4`: deletes Attachments `WHERE AttachmentID IN (2,3,4)`
-- `/Score/Score.ashx/Dashboard?Dimensions=CreatedDate,ScoreTemplateID` renders a cube of the Score table based on the `CreatedDate` and `ScoreTemplateID` dimensions.
+```
+-- Persists contact information to the Contact table
+/Contact/Contact.ashx/Save
+
+-- Returns a row from the Message table WHERE MessageID=1
+/Message/Message.ashx/Select?ID=1
+
+-- Returns all Process rows WHERE DateOpened >= '1/1/2018'
+/Process/Process.ashx/Search?DateOpened>=1/1/2018
+
+-- Deletes Attachments WHERE AttachmentID IN (2,3,4)
+/Attachment/Attachment.ashx/Delete?ID=2,3,4
+
+-- Renders a cube of the Score table based on the CreatedDate and ScoreTemplateID dimensions.
+/Score/Score.ashx/Dashboard?Dimensions=CreatedDate,ScoreTemplateID
+```
 
 > Note: the Document module's primary table name is `Attachment`. Note that `Attachment/Delete` removes `Attachment` row(s) from the `Attachment` table, **and** deletes the corresponding file(s) from the imaging store.
 
