@@ -2,7 +2,7 @@ The Contact modules comprises the following classes:
 
 |Class|Description|
 |-----|-----------|
-|Contact|Used to track an individual and/or address. Includes latitude and longitude for geocoding purposes.|
+|[Contact](https://github.com/quandis/qbo3-Documentation/wiki/Contact-Class)|Used to track an individual and/or address. Includes latitude and longitude for geocoding purposes.|
 |ContactMethod|Stored email, phone, fax, website, instant message or other methods of communicating with a contact. Child of Contact.|
 |ContactTemplate|Template table optionally used to classify contacts. Offers ability to secure access to contacts by limiting what contact templates a user has access to.|
 |Organization|Used to track a company. Derives from Contact, so every Organization has Contact fields as well.|
