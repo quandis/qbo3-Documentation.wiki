@@ -32,12 +32,12 @@ The workflow modules comprises the following classes:
 
 |Class|Description|
 |--|--|
-|Decision|Represents a single **workflow** as applied to a single parent object.|
+|[Decision](https://github.com/quandis/qbo3-Documentation/wiki/Decision-Class)|Represents a single **workflow** as applied to a single parent object.|
 |DecisionStep|An instance of a step in a workflow as applied to a single parent object.|
 |DecisionTemplate|Template that defines the behavior of a Decision.|
 |DecisionStepTemplate|Template that defines the behavior of a DecisionStep.|
 |DecisionDependency|Defines a dependency relationship between 2 DecisionStepTemplate rows.|
-|DecisionDelay|Represents a delay or hold put on a single Decision (workflow).|
+|[DecisionDelay](https://github.com/quandis/qbo3-Documentation/wiki/DecisionDelay-Class)|Represents a delay or hold put on a single Decision (workflow).|
 |DecisionDelayTemplate|Defines the types of delays or holds that may be applied to a DecisionTemplate.|
 
 ## Decision Processing
