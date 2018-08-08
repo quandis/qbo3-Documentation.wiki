@@ -128,3 +128,20 @@ There are several configuration setting specific to the `qbo.Google.Maps` class 
 * **`Signature`**: signing key used for server-side geocoding requests
 
 To override any of these settings, created a `SystemDefault` like: `qbo.Google.Properties.Settings.{Setting}`
+
+## Telephony
+
+The Contact modules includes an `ITelephony` interface to facilitate call center integration. The interface includes:
+
+* **`CallOutbound`**: initiates an outbound call, typically by clicking on a phone number link on a web page
+* **`CallInbound`**: called by call center software to trigger rendering of a configuration-drive web page
+* **`Transfer`**: initiates a call transfer
+* **`Login`**: tells call center software that an agent is logged in
+* **`Logout`**: tells the call center software that an agent is logged out
+* **`Pause`**: tells the call center software to stop routing calls to an agent temporarily
+* **`Resume`**: tells the telephony server to resume routing calls to an agent
+* **`Validate`**: verifies a phone number
+
+Quandis has a pre-built plugin to integrate [FiveNine](https://www.five9.com/).
+
+ 
