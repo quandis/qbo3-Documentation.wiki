@@ -13,13 +13,15 @@ To dive into QBO, we recommend gaining an understanding of the method signatures
 * User Management
   * Add, activate and deactivate users, reset passwords and add users to teams (Labels)
   * Add users to Roles and grant access to Organizations to leverage extranet security access.
-* Roles
   * Add a Role and grant functional and template-based permissions
 * Import Routines
   * Build a basic Excel-based Import to get data into the system
 * Attachment Templates
   * Create an Attachment Template and assemble a Word Mail Merge transform or use a data enabled PDF (Adobe Acrobat PRO required; see video below).
   * Videos: managing documents, new PDFs, document classification
+
+[![Document Classification](https://github.com/quandis/qbo3-Documentation/blob/master/images/Video.DocumentClassification.png)](https://youtu.be/u5gTKDhC4sM)
+
 * Ledger Templates
   * Create a Ledger Template that applies to a parent object, i.e. Loan and add Ledger Template Items to the Ledger Template.
 * Message Templates
