@@ -18,7 +18,7 @@ To dive into QBO, we recommend gaining an understanding of the method signatures
   * Build a basic Excel-based Import to get data into the system
 * Attachment Templates
   * Create an Attachment Template and assemble a Word Mail Merge transform or use a data enabled PDF (Adobe Acrobat PRO required; see video below).
-  * Videos: managing documents, new PDFs, document classification
+  * Configure a document classification model.
 
 [![Document Classification](https://github.com/quandis/qbo3-Documentation/blob/master/images/Video.DocumentClassification.png)](https://youtu.be/u5gTKDhC4sM)
 
@@ -34,7 +34,9 @@ To dive into QBO, we recommend gaining an understanding of the method signatures
 * Workflow
   * Orchestrate the business process using a Workflow, employing at least one of each Step Type
   * Add a Hold Template, with a specified estimated duration
-  * Videos: create a workflow
+
+[![Create a Workflow](https://github.com/quandis/qbo3-Documentation/blob/master/images/Video.Workflow.png)](https://youtu.be/Rcm-zXr2eyA)
+
 * Task Templates
   * Add Questions to one of the Tasks created when assembling the Workflow
   * Add a standalone task and configure Status-based Routing
