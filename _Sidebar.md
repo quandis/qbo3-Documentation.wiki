@@ -5,7 +5,7 @@
 - Power Users
 - Developers
 ***
-**Generic API**
+**Core API**
 - [Overview](https://github.com/quandis/qbo3-Documentation/wiki/api-overview)
 - [Accounting](https://github.com/quandis/qbo3-Documentation/wiki/accounting-api)
 - [Contacts](https://github.com/quandis/qbo3-Documentation/wiki/contacts-api)
