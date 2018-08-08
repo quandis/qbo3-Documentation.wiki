@@ -2,7 +2,7 @@
 ***
 **Getting Started**
 - End Users
-- Power Users
+- [Power Users](https://github.com/quandis/qbo3-Documentation/wiki/power-user-guide)
 - [Developers](https://github.com/quandis/qbo3-Documentation/wiki/developer-guide)
 ***
 **Core API**
