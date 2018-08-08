@@ -23,4 +23,13 @@
 ***
 **Mortgage API**
 - [Overview](https://github.com/quandis/qbo3-Documentation/wiki/mortgage-api-overview)
-- [Loans](https://github.com/quandis/qbo3-Documentation/wiki/loan-api)
+- [Loans](https://github.com/quandis/qbo3-Documentation/wiki/Loan-Class)
+- [Properties](https://github.com/quandis/qbo3-Documentation/wiki/Property-Class)
+- [Borrowers](https://github.com/quandis/qbo3-Documentation/wiki/Borrower-Class)
+- [Bankruptcy](https://github.com/quandis/qbo3-Documentation/wiki/Bankruptcy-Class)
+- [Deficiency](https://github.com/quandis/qbo3-Documentation/wiki/Deficiency-Class)
+- [Eviction](https://github.com/quandis/qbo3-Documentation/wiki/Eviction-Class)
+- [Foreclosure](https://github.com/quandis/qbo3-Documentation/wiki/Foreclosure-Class)
+- [Offers](https://github.com/quandis/qbo3-Documentation/wiki/Offer-Class)
+- [Title](https://github.com/quandis/qbo3-Documentation/wiki/Title-Class)
+- [Valuations](https://github.com/quandis/qbo3-Documentation/wiki/Valuation-Class)
