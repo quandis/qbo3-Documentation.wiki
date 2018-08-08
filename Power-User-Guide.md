@@ -63,6 +63,37 @@ To dive into QBO, we recommend gaining an understanding of the method signatures
   * Convert Report to return an Excel Spreadsheet
 * Orchestration: queuing
 * New functionality: filters, dimensions, and plugins
-* Testing and troubleshooting tips:
-  * Ignore the UI, and query data directly from the browser
-  * Test the UI with Theme/Wrap
+
+## Testing and troubleshooting
+
+### Testing the UI
+
+When developing complicated pages (such as Valuation Summary), it can be annoying to wait for the entire page to load or conditions to be met simply to render the AJAX panel you are working on.
+
+You can unit test AJAX panels using:
+
+```
+Theme.ashx/Wrap?ClassName={Table}&Method={Method}&{Other Parameters}
+```
+
+For example, assume that on the Valuation Summary panel, you have the following panel:
+
+```
+<div 
+  data-behavior="ObjectBind" 
+  data-objectbind-options="{{ 
+    'class': 'qbo3.ImportFormObject', 
+    'method': 'RenderEdit', 
+    'data': {{'ID': {//ImportFormID} }} 
+  }}">.</div>
+```
+
+You can test this from:
+
+```
+Theme.ashx/Wrap?ClassName=ImportForm&Method=RenderEdit&ImportFormID=302
+```
+
+All the `Wrap` method does is mimic the div tag above.
+
+This allows you to unit test specific statements and XSLTs without the need to go through the machinations we make users go through for data control. This is not good for regression testing, since it skips other controls you may choose to implement in Summary XSLTs.
