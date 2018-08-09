@@ -16,6 +16,8 @@ A workflow can orchestrate the executing anything QBO can do. When creating a wo
 * Each shape on the flow chart is a "Step" in the workflow
 * Each line on the flow chart is a "Dependency" in the workflow
 
+![Sample workflow](http://www.quandis.com/wp-content/uploads/2014/10/Workflow.png)
+
 Workflow steps are powerful. Examples includes:
 
 * **Creating a task**: tasks are human-based steps, and cause users to be assigned to complete them
