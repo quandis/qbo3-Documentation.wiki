@@ -12,11 +12,9 @@ The Workflow module handles the coordinate of activity in a system, executing of
 
 A workflow can orchestrate the executing anything QBO can do. When creating a workflow, many power users start with a flow chart representing their current workflows. Given a flow chart, a rule of thumb is:
 
-* Each flow chart is a "Decision Template"
+* Each flow chart is a "Decision Template" <img src="http://www.quandis.com/wp-content/uploads/2014/10/Workflow.png" width="40%" align="right">
 * Each shape on the flow chart is a "Step" in the workflow
 * Each line on the flow chart is a "Dependency" in the workflow
-
-![Sample workflow](http://www.quandis.com/wp-content/uploads/2014/10/Workflow.png)
 
 Workflow steps are powerful. Examples includes:
 
