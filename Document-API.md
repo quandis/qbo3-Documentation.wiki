@@ -259,6 +259,70 @@ The `BindCondition` option controls whether inserts or updates are allowed:
 
 ## OCR
 
+The `qbo.Attachment.GoogleDrive` `IService` plugin supports Optical Character Recognition (OCR) of documents stored in a 
+QBO system. 
+
+### OCR To Description
+
+Storing the text of a document to the `Attachment.Description` column of the database enables SQL queries against the text of the document. To fully leverage complex searching, full text indexing of the `Attachment.Description` field is recommended. Large volume full-text searching can be measurable performance drain on the database server, so use this feature judiciously.
+
+```
+-- OCR text is saved to Attachment.Description
+Attachment/OcrToDescription?ID={list of AttachmentIDs}
+```
+
+### OCR To Attachment
+
+Storing the text of a document as another `Attachment` allows leveraging third party document searching engines, such as Amazon CloudWatch, or internal corporate search appliances. It is more complicated to fully configure than `OcrToDescription` because you must also orchestrate delivery of the text documents to a third party document searching engine, but it's scalable horizontally.
+
+```
+Attachment/OcrToAttachment?ID={list of AttachmentIDs}
+```
+
+### OCR: defaults to OcrToDescription
+
+```
+Attachment/Ocr?ID={list of AttachmentIDs} 
+```
+
+
 ## Text extraction
+
+The qbo.Score.TextParsingEngine can extract text from OCR data. Give a document type (e.g. a Mortgage Note):
+Create a Score Template that used the TextParsingEngine, and applies to an Attachment
+For each data point to be extracted, create an Item under the score, with the Prompt field specifying the pattern of text to be extracted
+each item should specify a value type: money, date, float, boolean, string
+Call Score/Calculate?Object=Attachment&ObjectID={AttachmentID}&Template={Score Template Name}
+The trick to extracting text is to set up patterns to look for. For example, given the following text:
+
+I promise to pay U.S. $432,987.65 (this amount is called 'Principle'). I will pay interest at a yearly rate of 3.97%.
+My monthly payment will be in the amount of U.S. $1,507.55. Payments start on 1/12/17, with late charges starting 15 days later.
+Mortgage is issued to John Doe, known as the mortgagor. PMI Required: yes.
+
+create items:
+LoanAmount: value type is Money, prompt is "I promise to pay U.S. ${Value} (this amount is called 'Principle')"
+InterestRate: value type is Float, prompt is "I will pay interest at a yearly rate of {Value}%."
+Payment: value type is Money, prompt is "My monthly payment will be in the amount of U.S. ${Value}."
+StartDate: value type is Date, prompt is "Payments start on {Value}, with late charges starting"
+Borrower: value type is String, prompt is "Mortgage is issued to {Value}, known as the mortgagor."
+Insurance: value type is Boolean, prompt is "PMI Required: {Value}"
+The engine will look for the "prompt" string of text, where the {Value} can be any string matching the item's value type. For example, given the prompt "I promise to pay U.S. ${Value} (this amount is called 'Principle')", the following results would be obtained:
+"I promise to pay U.S. $350,500.25 (this amount is called 'Principle')" => 350000.25
+"I promise to pay U.S. $350500.25 (this amount is called 'Principle')" => 350000.25
+"I promise to pay U.S. $3505,00.25 (this amount is called 'Principle')" => no match because 3505,00.25 is not a valid monetary amount
+"I promise to pay U.S. $12/25/2017 (this amount is called 'Principle')" => no match
+"I promise to pay U.S. $abc123 (this amount is called 'Principle')" => no match
+"I promise to pay U.S. 350,500.25 (this amount is called 'Principle')" => no match
+note the prompt expects a $ before {Value}, and this string does not contain the $
+you can omit $ from money expressions; the engine is smart enough to equate $350,500.25 with 350,500.25
+a better prompt would be "I promise to pay U.S. {Value} (this amount is called 'Principle')"
+For the geeks in the crowd, the following regular expressions are used to parse this data:
+money: (\s)*(\${0,1})(\d+|\d{1,3}(,\d{3})*)(\.\d+)(\s)*
+float: (\s)*(\d+|\d{1,3}(,\d{3})*)(\.\d+)(\s)*
+date: (\s)*(\d{1,2})[/-](\d{1,2})[/-](\d{2,4})(\s)*
+boolean: (\s)*(true|false|1|0|yes|no|y|n)(\s)*
+string: (.)*
+You can test these expressions against text using a regex lint website.
+
 
 ## Document classification
