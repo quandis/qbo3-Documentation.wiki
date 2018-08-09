@@ -176,5 +176,5 @@ Parameters for performing a restart:
 Example: 
 
 ```
-Decision/Restart? ID={DecisionID}&DecisionStepID={//DecisionStepItem[DecisionStep='StepA']/DecisionStepID}&ActualStart={StartDate}&BodyText=Workflow Step Restart
+Decision/Restart?ID={DecisionID}&DecisionStepID={//DecisionStepItem[DecisionStep='StepA']/DecisionStepID}&ActualStart={StartDate}&BodyText=Workflow Step Restart
 ```
