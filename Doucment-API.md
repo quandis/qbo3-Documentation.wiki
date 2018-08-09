@@ -245,6 +245,17 @@ Parameters for the `ZipEmail` method include:
 Attachment/Unzip?ID={ID of zip file}&BindStatement={Statement}&BindCondition=Save
 ```
 
+By default, each document extracted will be bound to the same parent as the zip file. Specifying a `BindStatement` parameters allow dynamic binding of zipped documents to other parents. For example, a `BindByFileName` statement might look like this:
+
+```
+SELECT TOP 1 AttachmentID FROM Attachment WHERE FileName = @FileName AND AttachmentType=@AttachmentType ORDER BY 1 DESC
+```
+
+The `BindCondition` option controls whether inserts or updates are allowed:
+
+* Insert: if the `BindStatement` returns no ID, the document is saved. (It's a new document!)
+* Update: if the `BindStatement` returns an ID, the document is saved. (Overwriting an existing document.)
+* {anything else}: the document is saved regardless of `BindStatement` results.
 
 ## OCR
 
