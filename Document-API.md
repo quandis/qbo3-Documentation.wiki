@@ -286,14 +286,31 @@ Attachment/Ocr?ID={list of AttachmentIDs}
 ```
 
 
-## Text extraction
+## Document classification
+
+The following method signature will OCR, parse the text, and set `Attachment.AttachmentType` and/or `Attachment.AttachmentTemplateID` from a set of rules:
+
+```
+Attachment.ashx/Classify?ID={an AttachmentID}&Model={a ScoreTemplate}
+```
+
+This is a complex operation encompassing the following operations:
+
+```
+Attachment/Ocr?ID={ID}
+Score/Calculate?Object=Attachment&ObjectID={ID}&Template={Model}
+Matrix/Lookup?Matrix={Model}&
+Attachment/Save?ID={ID}&{Output parameters from the Matrix/Lookup}
+```
+
+### Text Extraction
 
 The `qbo.Score.TextParsingEngine` can extract text from OCR data. Give a document type (e.g. a Mortgage Note):
 
-* Create a Score Template that used the TextParsingEngine, and applies to an Attachment
-* For each data point to be extracted, create an Item under the score, with the Prompt field specifying the pattern of text to be extracted
-  * each item should specify a value type: money, date, float, boolean, string
-* Call Score/Calculate?Object=Attachment&ObjectID={AttachmentID}&Template={Score Template Name}
+* Create a `ScoreTemplate` that used the `TextParsingEngine`, and applies to an `Attachment`
+* For each data point to be extracted, create a `ScoreItem`, with the `Prompt` field specifying the pattern of text to be extracted
+  * each item should specify a `ValueType`: `Money`, `Date`, `Float`, `Boolean`, `String`
+* Call `Score/Calculate?Object=Attachment&ObjectID={AttachmentID}&Template={Score Template Name}`
 
 The trick to extracting text is to set up patterns to look for. For example, given the following text:
 
@@ -302,14 +319,18 @@ My monthly payment will be in the amount of U.S. $1,507.55. Payments start on 1/
 
 Create items:
 
-* LoanAmount: value type is `Money`, prompt is "I promise to pay U.S. ${Value} (this amount is called 'Principle')"
-* InterestRate: value type is `Float`, prompt is "I will pay interest at a yearly rate of {Value}%."
-* Payment: value type is `Money`, prompt is "My monthly payment will be in the amount of U.S. ${Value}."
-* StartDate: value type is `Date`, prompt is "Payments start on {Value}, with late charges starting"
-* Borrower: value type is `String`, prompt is "Mortgage is issued to {Value}, known as the mortgagor."
-* Insurance: value type is `Boolean`, prompt is "PMI Required: {Value}"
+* LoanAmount: `ValueType` is `Money`, `Prompt` is "I promise to pay U.S. ${Value} (this amount is called 'Principle')"
+* InterestRate: `ValueType` is `Float`, `Prompt` is "I will pay interest at a yearly rate of {Value}%."
+* Payment: `ValueType` is `Money`, `Prompt` is "My monthly payment will be in the amount of U.S. ${Value}."
+* StartDate: `ValueType` is `Date`, `Prompt` is "Payments start on {Value}, with late charges starting"
+* Borrower: `ValueType` is `String`, `Prompt` is "Mortgage is issued to {Value}, known as the mortgagor."
+* Insurance: `ValueType` is `Boolean`, ``Prompt`` is "PMI Required: {Value}"
 
-The engine will look for the "prompt" string of text, where the `{Value}` can be any string matching the item's value type. For example, given the prompt "I promise to pay U.S. ${Value} (this amount is called 'Principle')", the following results would be obtained:
+The engine will look for the `Prompt` string of text, where the `{Value}` can be any string matching the item's value type. For example, given the prompt:
+
+> I promise to pay U.S. ${Value} (this amount is called 'Principle')
+
+the following results would be obtained:
 
 * "I promise to pay U.S. 50,500.25 (this amount is called 'Principle')" => 350000.25
 * "I promise to pay U.S. 50500.25 (this amount is called 'Principle')" => 350000.25
@@ -317,8 +338,8 @@ The engine will look for the "prompt" string of text, where the `{Value}` can be
 * "I promise to pay U.S. 2/25/2017 (this amount is called 'Principle')" => no match
 * "I promise to pay U.S. $abc123 (this amount is called 'Principle')" => no match
 * "I promise to pay U.S. 350,500.25 (this amount is called 'Principle')" => no match
-  * note the prompt expects a $ before {Value}, and this string does not contain the $
-  * you can omit $ from money expressions; the engine is smart enough to equate 50,500.25 with 350,500.25
+  * note the `Prompt` expects a $ before `{Value}`, and this string does not contain the $
+  * you can omit $ from money expressions; the engine is smart enough to equate 350,500.25 with $350,500.25
   * a better prompt would be "I promise to pay U.S. {Value} (this amount is called 'Principle')"
 
 The following regular expressions are used to parse this data:
@@ -331,4 +352,6 @@ The following regular expressions are used to parse this data:
 
 You can test these expressions against text using a [regex website](https://www.regexpal.com/).
 
-## Document classification
+### Classification
+
+`Matrix/Lookup` is used to evaluated data associated with the document, and return `Attachment` properties such as `AttachmentType` or `AttachmentTemplateID`. Typically, the matrix inputs include `ScoreItem` from the text extracted from the document. This allows you to associated different expressions with different document types.
