@@ -22,8 +22,8 @@ The QBO Mortgage module manages mortgage-specific data, comprising:
 |[REO](https://github.com/quandis/qbo3-Documentation/wiki/Reo-Class)|Manage real estate owned data. Derives from [Process](https://github.com/quandis/qbo3-Documentation/wiki/process-apies).|
 |[Title](https://github.com/quandis/qbo3-Documentation/wiki/Title-Class)|Manage title data. Derives from [Process](https://github.com/quandis/qbo3-Documentation/wiki/process-apies).|
 |[Valuation](https://github.com/quandis/qbo3-Documentation/wiki/Valuation-Class)|Manage valuation data. Derives from [Process](https://github.com/quandis/qbo3-Documentation/wiki/process-apies).|
-|ValuationComparable|Manage valuation comparable data.|
-|ValuationProjection|Manage calculated valuation data.|
+|[ValuationComparable](https://github.com/quandis/qbo3-Documentation/wiki/ValuationComparable-Class)|Manage valuation comparable data.|
+|[ValuationProjection](https://github.com/quandis/qbo3-Documentation/wiki/ValuationProjection-Class)|Manage calculated valuation data.|
 
 There are several concepts that users of large servicing systems should be aware of when considering using QBO:
 
