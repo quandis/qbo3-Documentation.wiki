@@ -196,6 +196,54 @@ When specifying a `PathURL` to write attachments to, curly-braced string substit
 
 ## Zipping
 
+The DotNetZip plugin supports the following features:
+
+### Zip and download 
+
+Creates a zip file including one or more attachments, and streams the zip file directly to the browser. The zip file is not retained by QBO.
+
+```
+/Attachment.ashx/Zip?ID={list of ids}&Password={Password}
+```
+
+> Note: Password is optional; if specified will set the password on the zip file.
+
+### Zip and Save
+
+Creates a zip file and saves as a new Attachment. Password is optional.
+
+```
+Attachment/ZipSave?ID={list of ids}&Password={Password}
+```
+
+### Zip and Email
+
+Creates a zip file, and emails the file to one or more recipients. This is a good scenario to set a password!
+
+```
+Attachment/ZipEmail?ID={list of ids}&Message_To=me@apple.com&Password={password}
+```
+
+Parameters for the `ZipEmail` method include:
+
+|Parameter|Required|Description|
+|--|--|--|
+|ID|Yes|List of AttachmentIDs to include in the zip file.|
+|Password|No|Password to set on the zip file.|
+|Target_FileName|No|Name of file to use in zip file. Defaults to `Attachment.FileName` if not specified.|
+|Message_To|Yes|Recipient's email address. Can be comma separated values.|
+|Message_Cc|No|Recipients to carbon copy.|
+|Message_Bcc|No|Recipients to blind carbon copy.|
+|Message_Subject|No|Subject line of email. Defaults to the file name if not specified.|
+|Message_BodyText|No|Text body of the email.|
+|Message_BodyHTML|No|HTML body of the email.|
+
+
+### Unzip: extracts every file in the zip file, creating an attachment record for each.
+
+```
+Attachment/Unzip?ID={ID of zip file}&BindStatement={Statement}&BindCondition=Save
+```
 
 
 ## OCR
