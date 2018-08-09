@@ -344,11 +344,11 @@ the following results would be obtained:
 
 The following regular expressions are used to parse this data:
 
-* money: (\s)*(\${0,1})(\d+|\d{1,3}(,\d{3})*)(\.\d+)(\s)*
-* float: (\s)*(\d+|\d{1,3}(,\d{3})*)(\.\d+)(\s)*
-* date: (\s)*(\d{1,2})[/-](\d{1,2})[/-](\d{2,4})(\s)*
-* boolean: (\s)*(true|false|1|0|yes|no|y|n)(\s)*
-* string: (.)*
+* money: `(\s)*(\${0,1})(\d+|\d{1,3}(,\d{3})*)(\.\d+)(\s)*`
+* float: `(\s)*(\d+|\d{1,3}(,\d{3})*)(\.\d+)(\s)*`
+* date: `(\s)*(\d{1,2})[/-](\d{1,2})[/-](\d{2,4})(\s)*`
+* boolean: `(\s)*(true|false|1|0|yes|no|y|n)(\s)*`
+* string: `(.)*`
 
 You can test these expressions against text using a [regex website](https://www.regexpal.com/).
 
