@@ -5,21 +5,21 @@ The QBO Mortgage module manages mortgage-specific data, comprising:
 |[Loan](https://github.com/quandis/qbo3-Documentation/wiki/Loan-Class)|Manage loan data. Child of Property. Based on the MISMO standard.|
 |[Property](https://github.com/quandis/qbo3-Documentation/wiki/Property-Class)|Manage property data. Based on the MISMO standard.|
 |[Borrower](https://github.com/quandis/qbo3-Documentation/wiki/Borrower-Class)|Manage borrower data. Derives from [Contact](https://github.com/quandis/qbo3-Documentation/wiki/contacts-api).|
-|ArmTerm|Manage interest rate adjustment data.|
-|Auction|Manage foreclosure auctions. Derives from [Process](https://github.com/quandis/qbo3-Documentation/wiki/process-apies).|
+|[ArmTerm](https://github.com/quandis/qbo3-Documentation/wiki/ArmTerm-Class)|Manage interest rate adjustment data.|
+|[Auction](https://github.com/quandis/qbo3-Documentation/wiki/Auction-Class)|Manage foreclosure auctions. Derives from [Process](https://github.com/quandis/qbo3-Documentation/wiki/process-apies).|
 |[Bankruptcy](https://github.com/quandis/qbo3-Documentation/wiki/Bankruptcy-Class)|Manage bankruptcy data. Derives from [Process](https://github.com/quandis/qbo3-Documentation/wiki/process-apies).|
-|BidAtSale|Manage bids at foreclosure sale. Derives from [Process](https://github.com/quandis/qbo3-Documentation/wiki/process-apies).|
-|CashForKeys|Manage cash for keys processes. Derives from [Process](https://github.com/quandis/qbo3-Documentation/wiki/process-apies).|
-|Closing|Manage real estate closing processes. Derives from [Process](https://github.com/quandis/qbo3-Documentation/wiki/process-apies).|
+|[BidAtSale](https://github.com/quandis/qbo3-Documentation/wiki/BidAtSale-Class)|Manage bids at foreclosure sale. Derives from [Process](https://github.com/quandis/qbo3-Documentation/wiki/process-apies).|
+|[CashForKeys](https://github.com/quandis/qbo3-Documentation/wiki/CashForKeys-Class)|Manage cash for keys processes. Derives from [Process](https://github.com/quandis/qbo3-Documentation/wiki/process-apies).|
+|[Closing](https://github.com/quandis/qbo3-Documentation/wiki/Closing-Class)|Manage real estate closing processes. Derives from [Process](https://github.com/quandis/qbo3-Documentation/wiki/process-apies).|
 |[Deficiency](https://github.com/quandis/qbo3-Documentation/wiki/Deficiency-Class)|Manage deficiency judgement processes. Derives from [Process](https://github.com/quandis/qbo3-Documentation/wiki/process-apies).|
 |[Eviction](https://github.com/quandis/qbo3-Documentation/wiki/Eviction-Class)|Manage eviction processes. Derives from [Process](https://github.com/quandis/qbo3-Documentation/wiki/process-apies).|
 |[Foreclosure](https://github.com/quandis/qbo3-Documentation/wiki/Foreclosure-Class)|Manage foreclosure data. Derives from [Process](https://github.com/quandis/qbo3-Documentation/wiki/process-apies).|
-|Listing|Manage listing (MLS) data.|
-|Litigation|Manage litigation data. Derives from [Process](https://github.com/quandis/qbo3-Documentation/wiki/process-apies).|
-|LoanTransaction|Manage mortgage chain of assignment data.|
+|[Listing](https://github.com/quandis/qbo3-Documentation/wiki/Listing-Class)|Manage listing (MLS) data.|
+|[Litigation](https://github.com/quandis/qbo3-Documentation/wiki/Litigation-Class)|Manage litigation data. Derives from [Process](https://github.com/quandis/qbo3-Documentation/wiki/process-apies).|
+|[LoanTransaction](https://github.com/quandis/qbo3-Documentation/wiki/LoanTransaction-Class)|Manage mortgage chain of assignment data.|
 |[Offer](https://github.com/quandis/qbo3-Documentation/wiki/Offer-Class)|Manage offer/counter-offer data.|
-|PublicRecord|Manage public record data, including liens, deed and other such ownership information.|
-|REO|Manage real estate owned data. Derives from [Process](https://github.com/quandis/qbo3-Documentation/wiki/process-apies).|
+|[PublicRecord](https://github.com/quandis/qbo3-Documentation/wiki/PublicRecord-Class)|Manage public record data, including liens, deed and other such ownership information.|
+|[REO](https://github.com/quandis/qbo3-Documentation/wiki/Reo-Class)|Manage real estate owned data. Derives from [Process](https://github.com/quandis/qbo3-Documentation/wiki/process-apies).|
 |[Title](https://github.com/quandis/qbo3-Documentation/wiki/Title-Class)|Manage title data. Derives from [Process](https://github.com/quandis/qbo3-Documentation/wiki/process-apies).|
 |[Valuation](https://github.com/quandis/qbo3-Documentation/wiki/Valuation-Class)|Manage valuation data. Derives from [Process](https://github.com/quandis/qbo3-Documentation/wiki/process-apies).|
 |ValuationComparable|Manage valuation comparable data.|
