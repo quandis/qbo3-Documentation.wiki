@@ -9,7 +9,7 @@ Every class support a common set of RESTful operations. For example:
 
 ```
 -- Persists contact information to the Contact table
-/Contact/Contact.ashx/Save
+/Contact/Contact.ashx/Save?FirstName=Abby&LastName=Adams
 
 -- Returns a row from the Message table WHERE MessageID=1
 /Message/Message.ashx/Select?ID=1
@@ -24,7 +24,7 @@ Every class support a common set of RESTful operations. For example:
 /Score/Score.ashx/Dashboard?Dimensions=CreatedDate,ScoreTemplateID
 ```
 
-> Note: the Document module's primary table name is `Attachment`. Note that `Attachment/Delete` removes `Attachment` row(s) from the `Attachment` table, **and** deletes the corresponding file(s) from the imaging store.
+> Note: the Document module's primary table name is `Attachment`. `Attachment/Delete` removes `Attachment` row(s) from the `Attachment` table, **and** deletes the corresponding file(s) from the imaging store.
 
 Additionally, each module typically supports custom operations, such as:
 
@@ -85,7 +85,8 @@ QBO's Import module supports processing QBO method signature via XML:
   </ContactItem>
 </ContactCollection>
 ```
-> Note that the `{Module}` need not be specified when using XML to invoke method signatures.
+
+> Note: the `{Module}` need not be specified when using XML to invoke method signatures.
 
 ### Invoke via Spreadsheet ###
 
@@ -96,7 +97,7 @@ The Import module's `BatchEngine` supports executing QBO method signatures by up
 |Message|Send|customer1@gmail.com|Thank you for your payment, Amy|Mortgage Payment Notice|
 |Message|Send|customer2@outlook.com|Thank you for your payment, Bruce|Mortgage Payment Notice|
 
-> Note that the `{Module}` need not be specified when using XML to invoke method signatures.
+> Note: the `{Module}` need not be specified when using XML to invoke method signatures.
 
 ### Invoke via SQL ###
 
@@ -121,13 +122,17 @@ WHERE DATEDIFF(DAYS, LastPaymentDate, GETDATE()) >= 90
 > In the examples above, `Contact/Geocode` makes API calls to a mapping provider, and `Foreclosure/Save` may invoke a rule matrix to determine what workflow to launch for a given foreclosure.
 
 Throughout the rest of this documentation, method signatures will typically use:
+
 ```
 {ClassName}/{Operation}?{Parameters}
 ```
+
 rather than the web-specific: 
+
 ```
 {Module}/{ClassName}.ashx/{Operation}?{Parameters}
 ```
+
 Every method signature may be invoked via `HTTP` or via other means, regardless of which method signature format the documentation uses.
 
 ## Authentication
@@ -142,13 +147,13 @@ To access QBO via automation, developers can leverage QBO's mixed authentication
 
 By default, the configuration settings are set to:
 
-* BasicAuthenticationHeaders: SOAPAction
-* BasicAuthenticationUserAgents: Gecko/ /21.0
+* `BasicAuthenticationHeaders`: `SOAPAction`
+* `BasicAuthenticationUserAgents`: `Gecko/ /21.0`
 
 These may be extended via the UI from Design > Configuration > Modules > Person > Settings. Note that multiple headers and user agents may be specified with a semi-colon delimited list:
 
-* BasicAuthenticationHeaders: SOAPAction;MyCustomHeader
-* BasicAuthenticationUserAgents: Gecko/ /21.0;curl
+* `BasicAuthenticationHeaders`: `SOAPAction;MyCustomHeader`
+* `BasicAuthenticationUserAgents`: `Gecko/ /21.0;curl`
 
 ### X-ApiKey authentication code sample
 
