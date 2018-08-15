@@ -74,13 +74,13 @@ QBO's Import module supports processing QBO method signature via XML:
     <LastName>Doe</LastName>
   </ContactItem>
   <!-- Geocode the White House -->
-  <ContactItem **Method="Geocode"**>
+  <ContactItem Method="Geocode">
     <Address>1600 Pennsylvania Ave</Address>
     <City>Washington</City>
     <State>DC</State>
   </ContactItem>
   <!-- Delete ContactID=6 -->
-  <ContactItem **Method="Delete"**>
+  <ContactItem Method="Delete">
     <ID>6</ID>
   </ContactItem>
 </ContactCollection>
