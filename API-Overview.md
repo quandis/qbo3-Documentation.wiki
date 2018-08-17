@@ -388,6 +388,25 @@ Property/Save?ID=16&Status=Listed&Contacts_0_Contact=Realtor&Contacts_0_Email=re
 
 > Note: if passing more than 1 child record, the {Index} value must be 0-based, and may not skip numbers.
 
+## Enumerated Types and Statuses
+
+Each QBO table includes a `Status` and `{Table}Type` column. The values for these columns are defined by power users from Design > Configuration > {Module}, via the Status or Types tabs. Technically, each possible defined `Status` is stored in the `ObjectStatus` table, and each possible defined `Type` is defined in the `ObjectType` table. A standard UI pattern is to render a select list from the `ObjectStatus` or `ObjectType` table.
+
+It is also a common practice (but certainly not required) for a business unit to define 'Active' records as that are in a list of status, or not in a list of statuses.  For example:
+
+* Active Loans: loans that are not in a status of 'Paid in Full', 'Liquidated', 'Charged Off', or 'Transferred'
+* Active Workflow templates: templates that are not in a status of 'Inactive' or 'Deprecated'
+* Active Brokers: Brokers in a status of 'Active' or 'Pending Approval'
+
+There may be many queries that need to re-use this concept of 'active' records. The `ObjectStatus.FinalState` column enables a more generic query:
+
+* Active records: records where the status is not a Final State
+  * Loans: Paid in Full | Liquidated | Charged Off | Transferred would all be marked as final state
+  * Workflow templates: Inactive | Deprecated would be marked as final state
+  * Brokers: everything except Active | Pending Approval would be marked as final state
+
+This allows use of a generic `Active` filter by many queries, so that if the business unit adds new `Status` options, they can choose whether records in that `Status` are considered part of the active filter or not.
+
 ## Fiddler is your friend ##
 
 Developers who prefer learning with real-world example can use [Fiddler](https://www.telerik.com/fiddler) to inspect the API calls made as one navigates through the QBO user interface. In the image below, Fiddler is used to inspect what happens when saving a Message:
