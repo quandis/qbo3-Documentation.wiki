@@ -59,11 +59,17 @@ The ability to future queue operations is a powerful layer on top of any of the 
 
 ## Scheduling Recurring Jobs
 
-The QBO queuing infrastructure enables scheduling an operation for recurring execution:
+The QBO queuing infrastructure enables scheduling an operation for recurring execution. Abstractly:
+
+```
+{ClassName}/Schedule/{Operation}?{Parameters}&ScheduleName={schedule}&ScheduleLabel={optional label}
+```
+
+For example:
 
 ```
 // Schedule the running of a report every day at 6 am
-Report/ReportRequest.ashx/Schedule/Run?Report=Daily Dashboard&Schedule=Daily at 6am&ToAddress=jdoe@acme.com
+Report/ReportRequest.ashx/Schedule/Run?Report=Daily Dashboard&ToAddress=jdoe@acme.com&Schedule=Daily at 6am
 ```
 
 This will queue an operation to run the next day at 6 am, and include a schedule in the message. When QBO pops a message to execute an operation, if there is a schedule associated with the popped message, QBO will re-queue the operation to execute again at the next run date determined by the schedule. Thus, the `ReportReuqest/Run` operation will:
@@ -75,6 +81,82 @@ This will queue an operation to run the next day at 6 am, and include a schedule
 Schedules can be complex, including the definition of business days, hours of operation, and holidays.
 
 A single job can be associated with a schedule, as well as an entire queue.
+
+### Schedule Name Syntax
+
+Schedules can be categorized into 3 high level types: Daily, Weekly and Monthly. The following patterns are supported:
+
+#### Daily Schedules
+
+* Pattern: `Daily {specifying days} {set time|repeating|continuous}`
+* Daily at a set time: `Daily {@|at} {HH:MM}{am|pm}`
+  * Eg. `Daily @ 6am`
+* Daily using a time range: `Daily repeating {x} {minutes|hours} between {HH:MM}{am|pm} to {HH:MM}{am|pm}`
+  * Eg. `Daily repeating 5 minutes between 5am to 10pm`
+* Daily continuous using a time range: `Daily continuous between {HH:MM}{am|pm} to {HH:MM}{am|pm}`
+  * Eg. `Daily continuous between 5am to 10pm`
+* Daily specifying days with a set time or repeating: `Daily every {x} days {set time|repeating}`
+  * Eg. `Daily every 3 day(s) repeating 5 minute(s) between 4:00a to 10:00p`
+
+#### Weekly Schedules
+
+* Pattern: `Weekly {specifying weeks} on {Days} {set time|repeating}`
+* Weekly on set days at a set time: `Weekly on {Days} {@|at} {HH:MM}{am|pm}`
+  * Eg. `Weekly on Mon, Wed @ 12pm`
+* Weekly on set days with a time range: `Weekly on {Days} repeating {x} {minutes|hours} between {HH:MM}{am|pm} to {HH:MM}{am|pm}`. A three day abbreviation for Days or the whole day can be specified
+  * Eg. `Weekly on Mon, Wed, Fri repeating 3 hours between 5am to 11pm`
+* Weekly specifying weeks with a set time or repeating: `Weekly every {x} weeks {set time|repeating}`
+  * Eg. `Weekly on Mon, Wed, Sunday every 2 weeks repeating 5 minutes between 7am to 9pm`
+
+#### Monthly Schedules
+
+* Patterns: 
+  * Monthly: `Monthly {specifying days} {specifying months} {set time|repeating}`
+  * Monthly Relative: `Monthly {specifying relative days} {specifying months} {set time|repeating}`
+* Monthly specifying days at a set time: `Monthly on day {x} {@|at} {HH:MM}{am|pm}`
+  * Eg. `Monthly on day 1 @ 6:00a`
+* Monthly specifying days with a time range: `Monthly on day {x} repeating {x} {minutes|hours} between {HH:MM}{am|pm} to {HH:MM}{am|pm}`. A three day abbreviation for Days or the whole day can be specified.
+  * Eg. `Monthly on day 15 repeating 30 minutes between 5am to 10pm`
+* Monthly specifying months and specifying days with a set time or repeating: `Monthly on day {x} every {y} months {set time|repeating}`
+  * Eg. `Monthly on day 12 every 2 months repeating 2 hour between 5am to 10pm`
+* Monthly relative specifying relative days with a set time or repeating: `Monthly on the {first|1st|second|2nd|third|3rd|fourth|4th|last} {Day} every {y} months {set time|repeating}`
+  * Eg. `Monthly on the 2nd Sun every 2 months repeating 2 hours between 5am to 10pm`
+
+#### Schedule Name Syntax Notes
+
+* For all schedules, the predicate for `every {x} {days|weeks|months}` is optional and defaults to 1 if not specified
+* All schedules can have a `starting` and `ending` date. If start date is not provided, it will default to `DateTime.Now`. `ending` date defaults to null if not provided:
+  * Eg. `Monthly on day 6 every 2 months repeating 2 hour between 5am to 10pm starting 1/1/2012 ending 2/1/2013`
+* Schedule Text can be tested at `/Application/Schedule.ashx/Parse?Output=Xml&ScheduleName={Schedule Text}`
+* An existing `ScheduleID` can be passed as `ScheduleName` and the `Parse` method will attempt to locate based on `Schedule.ScheduleID`
+
+#### Dynamic Schedule Lookup and Matching
+
+By specifying a schedule, the matching order of operations is:
+
+* Attempt to locate schedule where `Schedule.Schedule = {ScheduleName}`
+* If not located, `Parse` schedule which produces a "normalized" description and attempt to locate based on `Schedule.Description = Parsed Schedule.Description`
+* If not located, the schedule is saved with default labeling `{ClassName} - {Operation}` which can be overridden in {Object}.config SchedulePattern attribute on a case by case basis
+
+#### Scheduling Advanced Examples
+
+There are scenarios when scheduled operations utilize the same method signature and require a unique schedule name. As a result, any subsequent items scheduled for the same method signature will bind to the first schedule established. For example:
+
+```
+/Organization.ashx/Schedule/Listen?Listener=X&ScheduleName=Daily at 5:00am
+/Organization.ashx/Schedule/Listen?Listener=Y&ScheduleName=Daily at 6:00am
+```
+
+Note the method signature (`Organization/Listen`) is the same and the parameters make the call unique. The second call will bind to the first schedule based on dynamic schedule lookup.
+
+To schedule separate calls with unique schedules you can use the `ScheduleLabel` to ensure a unique schedule is created. To facilitate:
+
+```
+Organization/Schedule/Listen?Listener=X&ScheduleName=Daily at 5:00am&ScheduleLabel=Organization Listener X Daily 5am
+Organization/Schedule/Listen?Listener=Y&ScheduleName=Daily at 6:00am&ScheduleLabel=Organization Listener Y Daily 6am
+```
+
+By specifying a unique schedule label, this ensures unique schedules are established.
 
 ## Error Handling
 
