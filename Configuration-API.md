@@ -6,8 +6,8 @@ QBO  can be extensively configured via the web browser. From Design > Configurat
 * **File Objects**: maintain locations to store files (FTPs sites, SAN folders, Amazon S3, client imaging systems)
 * **Schedules**: maintain the Schedule table, leveraged by many other modules
 * **Calendars**: maintain the Calendar and Holiday tables
-* **Packages**: install business-specific functionality with a single click
-* **Data Tuning**: optimize QBO configuration to improve database performance
+* [**Packages**](#packages): install business-specific functionality with a single click
+* [**Data Tuning**](#data-tuning): optimize QBO configuration to improve database performance
 
 ## Configuration Monitoring
 
