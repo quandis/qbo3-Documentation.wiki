@@ -79,6 +79,26 @@ Once machines P1..P4 have been 'decommissioned', you should run the following SQ
 ```
 UPDATE ConfigurationEntry SET Filter = NULL WHERE Filter = 'PROD-2016-09-15'
 ```
+## Packages
+
+Packages are QBO 'add-ons' that provide pre-configured functionality in QBO. Package files are simply QBO-compliant XML files that contain data and configuration entries to rapidly set up functionality. For example, the **Compliance** package will install the data and configuration required to manage compliance audits for attorneys in the mortgage space.
+
+To view packages available for install, navigate to Design > Configuration > Packages (`Import/ImportFile.ashx/PackageList`).
+
+To install a packages, click on the name of the package.
+
+### Creating packages
+
+Developers can create packages by:
+
+* Creating a theme (empty ASP.NET web project)
+* Adding the required XSLTs, javascript, and css files to the project
+* Creating an import-framework compliant XML documents, placed in `Config/Setup.{Package Name}.xml`
+* Deploying the project to the target QBO system.
+
+Note that custom configuration components (statements, filters, file objects, etc.) should be part of the package file, so they are stored in the `ConfigurationEntry` table instead of cluttering the core configuration files.
+
+See Source: Theme.Compliance.csproj for an example package.
 
 ## Data Tuning
 
