@@ -20,7 +20,7 @@ Additionally, the modules includes the following interfaces:
 |Interface|Description|
 |--|--|
 |IDelivery|A contract for the preparation, delivery and receipt of documents, such as USPS Certified mail.|
-|IFileObject|A contract for reading, writing, listing and deletion of documents from a backing store, such as a SAN, FTP site, Amazon S3, Azure Blog storage, etc.|
+|IFileObject|A contract for reading, writing, listing and deletion of documents from a backing store, such as a SAN, FTP site, Amazon S3, Azure Blob storage, etc.|
 |IGenerator|A contract for invoking third-party mail merge functionality to create new documents.|
 |IPrinter|A contract for providing cloud or enterprise-class remote printing.|
 
@@ -50,7 +50,19 @@ QBO includes a standard set of `IGenerator` plugins to facilitate the mail merge
 
 ## Document imaging
 
-Most QBO installations store documents in a private, secured and encrypted Amazon S3 bucket or Azure blog storage resource. Power users may add additional storage locations via the front end, including sFTP sites, additional Amazon or Azure storage, Google Docs, and more.
+Most QBO installations store documents in a private, secured and encrypted Amazon S3 bucket or Azure blob storage resource. Power users may add additional storage locations via the front end, including sFTP sites, additional Amazon or Azure storage, Google Docs, and more.
+
+### IFileObject Plugins
+
+The `IFileObject` interface define a contract for reading, writing, listing and deleting files from some file repository. Standard plugins implementing the `IFileObject` interface include:
+
+* Amazon S3
+* Azure Blob storage
+* sFTP
+* Internet (HTTP)
+* UNC (Windows file system / storage area networks)
+
+Additional `IFileObjects` may be created for custom imaging systems. etc. 
 
 ### Upload a small file
 
