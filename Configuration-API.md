@@ -4,7 +4,7 @@ QBO  can be extensively configured via the web browser. From Design > Configurat
 * [**Logging**](#logging): maintain logging sources and listeners
 * [**Queuing**](https://github.com/quandis/qbo3-Documentation/wiki/queuing-api): maintain queues, monitor items being processed asynchronously
 * [**File Objects**](https://github.com/quandis/qbo3-Documentation/wiki/Document-API#ifileobject-plugins): maintain locations to store files (FTPs sites, SAN folders, Amazon S3, client imaging systems)
-* **Schedules**: maintain the Schedule table, leveraged by many other modules
+* [**Schedules**](https://github.com/quandis/qbo3-Documentation/wiki/Queuing-API#scheduling-recurring-jobs): maintain the Schedule table, leveraged by many other modules
 * **Calendars**: maintain the Calendar and Holiday tables
 * [**Packages**](#packages): install business-specific functionality with a single click
 * [**Data Tuning**](#data-tuning): optimize QBO configuration to improve database performance
