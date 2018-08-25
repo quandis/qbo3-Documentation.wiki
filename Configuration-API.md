@@ -1,13 +1,57 @@
 QBO  can be extensively configured via the web browser. From Design > Configuration, the following pages are available:
 
 * **Modules**: maintain module-specific dropdown lists, templates, statements, filters, services and application settings
-* **Logging**: maintain logging sources and listeners
+* [**Logging**](#logging): maintain logging sources and listeners
 * [**Queuing**](https://github.com/quandis/qbo3-Documentation/wiki/queuing-api): maintain queues, monitor items being processed asynchronously
 * [**File Objects**](https://github.com/quandis/qbo3-Documentation/wiki/Document-API#ifileobject-plugins): maintain locations to store files (FTPs sites, SAN folders, Amazon S3, client imaging systems)
 * **Schedules**: maintain the Schedule table, leveraged by many other modules
 * **Calendars**: maintain the Calendar and Holiday tables
 * [**Packages**](#packages): install business-specific functionality with a single click
 * [**Data Tuning**](#data-tuning): optimize QBO configuration to improve database performance
+
+## Logging
+
+QBO leverages the Microsoft Enterprise Library (ETL)'s [Logging Application block](https://docs.microsoft.com/en-us/previous-versions/msp-n-p/ff664569(v%3dpandp.50)). This does several things, including:
+
+* buffered asynchronous logging: the code does not wait around for the log write
+* configurable logging sinks: log to a text file, a database, or a centralized error repository
+* ignore logging: code can write to a log with no listeners configured, ignoring the logged item
+* tracing within the log (correlate multiple log entries with a single activity)
+
+For performance logging of a call to `Valuation.ashx/Summary?ID=X`, this is what happens:
+
+* `Valuation.ashx`'s `ProcessRequest` calls `HttpHandler.ProcessRequest`
+  * `HttpHandler.ProcessRequest` calls `HttpHandler.ProcessQuery`
+  * `HttpHandler.ProcessQuery`
+    * issues a `TraceManager.StartTrace("Performance")`, writing a unique string to the `Performance` logging sink
+    * calls `ProcessQueryXhtml`
+    * calls `AbstractObject.InvokeXmlReader`
+      * `AbstractObject.InvokeXmlReader` calls `ExecuteXmlReader`
+      * `ExecuteXmlReader` marks a start time, and once the database has returned data, 
+      * `ExecuteXmlReader` calls `LogPerformance`, writing the execution time to the performance log
+    * calls the `Transform` property, to transform the results against an XSLT
+      * `Transform` calls `LogPerformance`, writing the XSLT load time to the performance log
+
+This creates entries in the performance log akin to:
+
+```
+Message: Start Trace: Activity  '28ffd1c2-f95e-4dfe-ad6e-6e47f0f86a2b' in method 'qbo.Application.HttpHandler.ProcessQuery' at 681496160415 ticks
+Message: qbo.Mortgage.ValuationObject/ObjectTree took 9 ms to execute
+Message: qbo.Mortgage.ValuationObject/ObjectData took 2 ms to execute
+Message: qbo.Mortgage.ValuationObject/Navigation took 2 ms to execute
+Message: Xslt Templates/Mortgage//Valuation.Summary.xslt load time took 206 ms to execute
+Message: End Trace: Activity '28ffd1c2-f95e-4dfe-ad6e-6e47f0f86a2b' in method 'qbo.Application.HttpHandler.ProcessQuery' at 681632296083 ticks (elapsed time: 0.01 
+```
+
+Navigating to `Valuation.ashx/Summary?ID=X` again will produce similar results, minus the loading of `Valuation.Summary.xslt` (assuming that Xslt caching is turned on).
+
+### Log Filtering
+
+Logging can be extensive. For example, logging all performance data is will generate a lot of data. Often, we're interested only in slow-running operations.  The `qbo.Logging.PerformanceFilter` class can be used to limit logging to only those operations that take more than a given amount of time to execute.  If used, the default minimum execution time to log is 2500 ms, but this is adjustable in `web.config`.
+
+```
+<add enabled="true" type="qbo.Logging.PerformanceFilter, qbo.Logging" name="Performance Filter" MinDuration="100"/>
+```
 
 ## Configuration Monitoring
 
