@@ -90,6 +90,20 @@ will result in this Excel result
 
 Note that the 'Goodbye cruel world' cell was overwritten with 'John', but the 'Hello World' row remains intact.
 
+#### Injecting Matrix Values
+
+Rules implemented in the matrix module can be used in Excel spreadsheets using this pattern:
+
+```
+?=Matrix:{Matrix}:{Output}
+```
+For example:
+```
+?=Matrix:Calculation Matrix:InterestFloor
+```
+
+When the `ExcelEngine` encounters such an expression, the rules are evaluated against whatever the `Score` is associated with, and the best matching rule outputs will be injected into the matching cell(s).
+
 ### Extracting Data from Excel to SQL
 
 A `ScoreTemplate` can comprise zero or more `ScoreTemplateItem` rows, which are individual data points that contribute to a score. In the case of the Excel Engine plugin, each `ScoreTemplateItem` can be mapped to a cell in the spreadsheet by setting the name of the cell to match the name of a `ScoreTemplateItem`. For example, assume you have the following 'ScoreTemplateItem` rows defined for a template:
