@@ -142,7 +142,7 @@ For continuous deployment purposes, QBO's `SystemDefault/Monitor` method enables
 
 ```
 INSERT INTO SystemDefault (SystemDefault, Value, UpdatedDate) 
-VALUES ('qbo.Application.Properties.Settings.SiteName', 'Acme UAT', GETDATE())
+VALUES ('qbo.Application.Properties.Settings.SiteName', 'Acme Financial Services', GETDATE())
 ```
 
 or from a setup package:
