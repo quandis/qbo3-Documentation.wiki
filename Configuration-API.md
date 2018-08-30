@@ -85,7 +85,7 @@ Upon detecting a ConfigurationEntry table change, the ConfigurationEntry corresp
 * The `ConfigurationMonitor` will detect the new record based on last poll date.
 * `ConfiguraitonMonitor` will invoke the `Update` method. The `Update` method must be implement in each class that inherits from `BaseConfiguration`. In this case it will deserialize the ConfigurationXml which updates Contact statement collection and then wires the statement into the Contact configuration) 
 
-### Targeting Specific Servers
+#### Targeting Specific Servers
 
 In some case, including multi-tenant installations and code roll-outs, it is useful to have configuration entries that apply to some servers, but not others. This can be accomplished by using the `qbo.Application.Properties.Settings.ConfigurationFilter` application setting. For example:
 
@@ -123,6 +123,43 @@ Once machines P1..P4 have been 'decommissioned', you should run the following SQ
 ```
 UPDATE ConfigurationEntry SET Filter = NULL WHERE Filter = 'PROD-2016-09-15'
 ```
+
+### System Defaults and Application Settings
+
+.NET [application settings](https://docs.microsoft.com/en-us/visualstudio/ide/managing-application-settings-dotnet) are a useful tool to drive settings via configuration. They are defined in compiled code with default values, but can be overridden in `app.config` or `web.config` files. For example, the `qbo.Application.Properties.Settings.SiteName` is used to configuration-drive the name of a QBO site; it defaults to 'Quandis Business Object'. To override such a setting in web.config, one can add:
+
+```
+<applicationSettings>
+  <qbo.Application.Properties.Settings>
+    <setting name="SiteName" serializeAs="String">
+      <value>Acme Financial Services</value>
+    </setting>
+  <qbo.Application.Properties.Settings>
+<applicationSettings>
+```
+
+For continuous deployment purposes, QBO's `SystemDefault/Monitor` method enables you to data-drive such configuration from the QBO `SystemDefault` table. For example from SQL:
+
+```
+INSERT INTO SystemDefault (SystemDefault, Value, UpdatedDate) 
+VALUES ('qbo.Application.Properties.Settings.SiteName', 'Acme UAT', GETDATE())
+```
+
+or from a setup package:
+
+```
+<SystemDefaultCollection>
+  <SystemDefaultItem>
+    <SystemDefault>qbo.Application.Properties.Settings.SiteName</SystemDefault>
+    <Value>Acme Financial Services</Value>
+  </SystemDefaultItem>
+</SystemDefaultCollection>
+```
+
+will cause `SystemDefault/Monitor` on each web and application server to detect the setting, and modify the server's `web.config` file to contain the overridden setting. 
+
+This way, a single virtual machine image can be deployed to different environments with the same `web.config` file, and the environment's setting (from the database) will be automatically overwritten.
+
 ## Packages
 
 Packages are QBO 'add-ons' that provide pre-configured functionality in QBO. Package files are simply QBO-compliant XML files that contain data and configuration entries to rapidly set up functionality. For example, the **Compliance** package will install the data and configuration required to manage compliance audits for attorneys in the mortgage space.
