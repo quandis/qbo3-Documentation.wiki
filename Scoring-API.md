@@ -50,7 +50,7 @@ The simplest method of injecting data into Excel is to enter a value starting wi
 * `?=UPBAmount`: substitute the Loan.UPBAmount into a cell
 * `?=Borrower.1.LastName`: substitute the Borrower.LastName of the first borrower associated with the record being scored.
 * `?=MyTask.MyField`: substituted the user-defined field "MyField" from the user-defined task "MyTask"
-* `?=//Some/Crazy/XPath/Expression`: evaluate the XPath expression against the parent record's Summary output
+* `?=//Some/Crazy/XPath/Expression`: evaluate the XPath expression against the parent record's `Summary` output
 
 If one enters a `?=` expressions into a cell's value, references to this cell may result in the dreaded #VALUE! errors. 
 
