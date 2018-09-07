@@ -47,13 +47,15 @@ If you name the first two columns as `ClassName` and `Operation`, the remaining 
 
 **Example 3:** Create welcome documents for new employees:
 
-|ClassName|Operation|Template|Object|ObjectID|
+|ClassName|Operation|Template|ParameterString|
 |--|--|--|--|--|
-|Attachment|Generate|Welcome Letter|Person|33
-|Attachment|Generate|Welcome Letter|Person|34
-|Attachment|Generate|Welcome Letter|Person|35
+|Attachment|Generate|Welcome Letter|Object=Person&ObjectID=33|
+|Attachment|Generate|Welcome Letter|Object=Person&ObjectID=34|
+|Attachment|Generate|Welcome Letter|Object=Person&ObjectID=35|
 
 > Generic QBO classes, including Contact, Decision and Attachment, can be a child of any other QBO object. The `Object` property defines the class that the generic object is a child of, and the `ObjectID` property defines the primary key (identity column) of the parent record.
+
+> Columns matching the `ImportFileQueue` properties will populate the `ImportFileQueue` columns, instead of the target `ClassName`. To work around such conflicts, you may specify `ParameterString`.  In the example above, both `ImportFileQueue` and `Attachment` have `Object` and `ObjectID` columns; without using `ParameterString`, the `ImportFileQueue` would be bound to a `Person`, rather than the `Attachment` being bound to a `Person`.
 
 The batch engine is processed in 2 steps:
 
