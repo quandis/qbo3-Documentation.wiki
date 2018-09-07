@@ -48,7 +48,7 @@ If you name the first two columns as `ClassName` and `Operation`, the remaining 
 **Example 3:** Create welcome documents for new employees:
 
 |ClassName|Operation|Template|ParameterString|
-|--|--|--|--|--|
+|--|--|--|--|
 |Attachment|Generate|Welcome Letter|Object=Person&ObjectID=33|
 |Attachment|Generate|Welcome Letter|Object=Person&ObjectID=34|
 |Attachment|Generate|Welcome Letter|Object=Person&ObjectID=35|
