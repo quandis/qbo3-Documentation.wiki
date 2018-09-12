@@ -88,6 +88,35 @@ Similar caveat to the one above.  It is best to find the exact IPs that your tea
   - for Person select the Person you want to provide access via the drop down
   - Ensure that the Exclude checkbox is unchecked
 
+### Extranet Security
+
+Granting access to specific rows of data is referred to as "Extranet Security". Extranet security enabling clients, vendors, and other business partners to log into the same web site, but see different rows of data. For example, the organization assigned to manage a Process should see their processes only, and should not be able to see processes assigned to other organizations.
+
+Note that to see any user-data record records, a user must either:
+
+- Be granted explicit access to a group (e.g. Organization) associated with the record, or
+- Be a member of a "Universal Access" System Role
+
+This means that users that should be limited to seeing just their Organization's records must not be a member of a `Universal Access` System Role.
+
+#### Extranet Security Implementation
+
+QBO databases implement the extranet security model in the data tier. The extranet security model is intended to allow QBO systems to expose a single website to multiple organizations, and restrict those organizations to viewing only rows that they are associated with.
+
+Each QBO table's foreign keys can contribute to the extranet security model. For example, a `Process` table has keys including `AssignedOrganizationID` and `AssignedPersonID`. When a `Process` row is added, all uses associated with the `AssignedOrganization` and of course the `AssignedPerson` should have access to the `Process`.
+
+Things get trickier, however, when child table rows are added. For example, a `Foreclosure` table has a parent foreign key `Foreclosure.LoanID`. Anyone with access to the parent Loan should also be able to see the child `Foreclosure`. Likewise, anyone with access to the `Foreclosure` must be able to see it's parent Loan.
+
+For performance reasons, QBO implements the bulk of the burden of maintaining this security model during inserts and updates, ensuring that selects have the fastest performance while still maintaining row-level security.
+
+##### Data Tier
+
+The key data tier objects that implement this model are: 
+
+- `ObjectAccess`: table containing rows that grant row-level access to a group 
+- `PersonAccess`: table mapping users to groups 
+- {Object} table triggers: populate `ObjectAccess` rows automatically 
+
 ### Application Settings
 The following application settings (Design > Configuration > Application Settings, or /Config/AppSettings.config) apply to the security module.
 
