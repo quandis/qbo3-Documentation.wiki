@@ -79,9 +79,11 @@ File groups include:
 * FGData: contains the data for most tables
 * FGHistoryData: stored audit trail information, generally heavy on writing, light on reading
 * FGIndex: index data for most tables
+* FGHistoryIndex: stored audit trail information, generally heavy on writing, light on reading
 * FGBlogData: blob data is stored here
-* FGHistory*: stored audit trail information, generally heavy on writing, light on reading
-* FGObjectAccess: used for row-level access control data, including a very large number of "narrow" rows
+* FGHistoryBlogData: stored audit trail information, generally heavy on writing, light on reading
+* FGObjectAccessData: used for row-level access control data, including a very large number of "narrow" rows
+* FGObjectAccessIndex: used for index storage of row-level access control data
 
 #### Seeding Login Data
 
