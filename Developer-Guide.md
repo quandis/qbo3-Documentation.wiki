@@ -77,6 +77,7 @@ Large QBO installations can push a SQL server pretty hard. To optimize performan
 File groups include:
 
 * FGData: contains the data for most tables
+* FGHistoryData: stored audit trail information, generally heavy on writing, light on reading
 * FGIndex: index data for most tables
 * FGBlogData: blob data is stored here
 * FGHistory*: stored audit trail information, generally heavy on writing, light on reading
