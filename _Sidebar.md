@@ -16,6 +16,7 @@
 - [Scoring](https://github.com/quandis/qbo3-Documentation/wiki/scoring-api)
 - [Tasks](https://github.com/quandis/qbo3-Documentation/wiki/task-api)
 - [Workflow](https://github.com/quandis/qbo3-Documentation/wiki/workflow-api)
+- [Security](https://github.com/quandis/qbo3-Documentation/wiki/security-api)
 - [Rules](https://github.com/quandis/qbo3-Documentation/wiki/rules-api)
 - [Queuing](https://github.com/quandis/qbo3-Documentation/wiki/queuing-api)
 - [Configuration](https://github.com/quandis/qbo3-Documentation/wiki/configuration-api)
