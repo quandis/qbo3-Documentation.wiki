@@ -682,7 +682,7 @@ Contact/Contact.ashx/Schedule/BatchQueue?Filter=NoActiveBK&Operation=LCIBKSearch
 
 `IService` configuration classes comprise the following properties:
 
-|Property|Type|Definition|
+|Property|Definition|
 |--|--|
 |Name|Name of the service (e.g. 'LPSAppraisal')|
 |BaseService|Name of a another Service to copy settings from|
