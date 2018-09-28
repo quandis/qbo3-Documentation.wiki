@@ -194,6 +194,9 @@ namespace qbo.Sample
 	{
 		static void Main(string[] args)
 		{
+			// Make sure .NET is using TLS 1.2
+			ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
+
 			string url = "https://demo.quandis.net/Contact/Organization.ashx/Save?Organization=Amce Tool Corp.";
 			var request = WebRequest.Create(url);
 			var cache = new CredentialCache();
