@@ -177,3 +177,24 @@ Note that if there are BDD specs covering the required functionality, one can me
 - Start recording
 - Run spec(s)
 - Save the recording
+
+### ASP.NET MembershipProviders
+
+QBO uses the standard ASP.NET [Membership Provider](https://docs.microsoft.com/en-us/dotnet/framework/wcf/feature-details/how-to-use-the-aspnet-membership-provider) classes, including overrides:
+
+- `QboMembershipProvider`: authenticates credentials against the `Person` table
+- `WindowsMembershipProvider`: assumes Windows authentication, but the user must exist in the Person table
+- `FacebookProvider`: uses Facebook authentication, but the user must exist in the `Person` table
+
+The membership providers works with the `MembershipUser` class (or derived classes). QBO includes a `QboMembershipUser` which combines both the `MembershipUser` class (via inheritance) and the `qbo.Application.Interfaces.IUser`.
+
+### IUser Interface
+
+All QBO classes handle security via classes that implement the IUser interface:
+- UserID: represents the PersonID in the Person table
+- HasUniversalAccess: if true, bypasses the extranet security model
+- HasPermission: checks to see if a user has permission to a System Function 
+- IsInRole: checks to see if a user is a member of a System Role
+
+Note if a `SystemFunction` is not defined, QBO returns true if `SystemFunctionMissing` is true, otherwise returns false.
+The `qbo.Secuirty` application setting `SystemFunctionMissing` allows you to set the system up to be "permissive" during development, and then lock it down prior to rolling out to a production environment. The default value is true.
