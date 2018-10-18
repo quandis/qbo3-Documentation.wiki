@@ -157,3 +157,23 @@ Password Changing details:
 - `qbo.Security.PasswordEmail`: whether to email user when passwords are changed
   - note: password reset email body is controlled by `/Templates/Security/PasswordResetEmail.xslt`
 
+### Recording Permissions
+
+In an ideal world, QBO clients would think through their security models prior to implementing projects. In an agile development world, they will often decide on their security requirements after they've configured the QBO components to fit their business model. The combination of auto-creating `SystemFunctions` with the ability to record permissions enables QBO client to achieve good security setup with a minimum of effort.
+
+Under a standard install, a power user can configure the custom templates, statements, services, and listeners needed.  During the course of unit testing, `SystemFunctions` matching custom components will be automatically created. Once unit testing is done, a power user or security administrator should:
+
+- Create one or more System Roles as dictated by their business organization,
+- For each role, navigate to the role's Summary page, and under the Permissions panel, choose Options > Record
+
+This will launch a new window, where they can Start, Save and Stop recording permissions
+
+- Click on the 'Start' button
+- In their main window, conduct unit test(s) covering all the functionality the role should have
+- In their recording window, click on the 'Save' button
+
+Note that if there are BDD specs covering the required functionality, one can merely:
+
+- Start recording
+- Run spec(s)
+- Save the recording
