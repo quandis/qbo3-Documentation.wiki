@@ -1,6 +1,6 @@
 # Javascript
 
-QBO provides an extensive Javascript library (rendered with a call to `Theme.ashx/Javascript`) that integrates QBO API calls into an AJAX-driven user interface. The core javascript library leverages [Mootools](https://mootools.net/) rather than [jQuery](https://jquery.com/), primarily because of a [nice class inheritance model](http://www.jqueryvsmootools.com/) and behaviors.
+QBO provides an extensive Javascript library (rendered with a call to `Theme.ashx/Javascript`) that integrates QBO API calls into an AJAX-driven user interface. The core javascript library leverages [Mootools](https://mootools.net/) rather than [jQuery](https://jquery.com/), primarily because of a [nice class inheritance model](http://www.jqueryvsmootools.com/) and [behaviors](#behaviors).
 
 ## Guidelines
 
