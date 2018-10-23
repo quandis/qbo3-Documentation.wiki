@@ -25,7 +25,7 @@ Examples of behaviors included in QBO include:
 - `qbo.OrderBy.js`: handles setting sort criteria of data grids
 - `qbo.ObjectBind.js`: handles creating `qbo.*Object` from `div` tags (instead of `class="panel"`)
 
-In many cases, the BehaviorAPI can be used to help abstract functionality between behavior filters we write. Take `qbo3.ContactObject` and `qbo.Paginate` as an example: when the user clicks on page 2 (something the `Paginate` filter recognizes), we need to have `qbo3.ContactObject` respond to that click and request page 2 from the server. Using the BehaviorAPI, we instead do this:
+In many cases, the behavior API can be used to help abstract functionality between behavior filters we write. Take `qbo3.ContactObject` and `qbo.Paginate` as an example: when the user clicks on page 2 (something the `Paginate` filter recognizes), we need to have `qbo3.ContactObject` respond to that click and request page 2 from the server. Using the behavior API:
 
 ```
 Behavior.addGlobalFilter('Paginate', function (el, api) {
@@ -51,7 +51,7 @@ Behavior.addGlobalFilter('ObjectBind', function (el, api) {
 });
 ```
 
-Any objects participating in the behavior will have the BehaviorAPI events raised to them, and can listen appropriately.
+Any objects participating in the behavior will have the behavior API events raised to them, and can listen appropriately.
 
 This approach is key to long-term maintainability of complicated forms.
 
