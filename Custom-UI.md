@@ -1,3 +1,140 @@
+# Javascript
+
+QBO provides an extensive Javascript library (rendered with a call to `Theme.ashx/Javascript`) that integrates QBO API calls into an AJAX-driven user interface. The core javascript library leverages [Mootools](https://mootools.net/) rather than [jQuery](https://jquery.com/), primarily because of a [nice class inheritance model](http://www.jqueryvsmootools.com/) and behaviors.
+
+## Guidelines
+
+When coding javascript for QBO, adhere to the following:
+
+- Use behaviors instead of lots of `window.addEvent('domready', ...)` code.  
+- Create small, modular script files instead of a single large script file and enter these into `Javascript.config`
+- Use PascalCase for class names, and camelCase for method names and variables
+- Alias global variables as local variables to enhance minification
+
+## Behaviors
+
+QBO leverages Mootool's [Behaviors](http://www.clientcide.com/code-releases/clientcide-3-0-behavior-1-0-mootools-development-and-so-much-more/) to simplify page load javascript code. The Behavior API handles some key infrastructure considerations for use, including:
+
+- A formal cleanup API to help ensure good memory management
+- Ensuring loading code is only called once per element
+- An event arbitration infrastructure to allow different DOM elements and javascript classes to communicate by raising events.
+
+Examples of behaviors included in QBO include:
+
+- `qbo.Paginate.js`: handles pagination of data grids (tables)
+- `qbo.OrderBy.js`: handles setting sort criteria of data grids
+- `qbo.ObjectBind.js`: handles creating `qbo.*Object` from `div` tags (instead of `class="panel"`)
+
+In many cases, the BehaviorAPI can be used to help abstract functionality between behavior filters we write. Take `qbo3.ContactObject` and `qbo.Paginate` as an example: when the user clicks on page 2 (something the `Paginate` filter recognizes), we need to have `qbo3.ContactObject` respond to that click and request page 2 from the server. Using the BehaviorAPI, we instead do this:
+
+```
+Behavior.addGlobalFilter('Paginate', function (el, api) {
+    ...
+    // Monitor for record start changes.
+    el.addEvent('click:relay(a.page)', function (e, el) {
+        api.fireEvent('paginate', { RecordStart: el.get('start') });
+    });
+});
+```
+
+and in the behavior that loads `qbo.*Object`:
+
+```
+Behavior.addGlobalFilter('ObjectBind', function (el, api) {
+    ...
+    // Monitor for pagination events
+    api.addEvent('paginate', function (data) {
+        alert('Got a paginate request!');
+        qboObject.refresh(data);
+    });
+    ...
+});
+```
+
+Any objects participating in the behavior will have the BehaviorAPI events raised to them, and can listen appropriately.
+
+This approach is key to long-term maintainability of complicated forms.
+
+### Applying Behaviors to Dynamic Content
+
+If DOM content is created dynamically (either by an AJAX call or via javascript), one should apply behaviors with:
+
+```
+qbo3.behavior.apply(element);
+```
+
+For example, creating a new data control with javascript could be done with:
+
+```
+myDate = new Element('input', {
+  'type': 'text',
+  'name': 'myDate',
+  'data-behavior': 'Date',
+  'data-date-options': {some options here}
+}).inject(someLocation);
+qbo3.behavior.apply(myDate);
+```
+
+### ObjectBind Behavior
+
+The `ObjectBind` behavior is used to bind an HTML element to some dynamically generated content. It is the most commonly used method for fetching data via AJAX from QBO. 
+
+#### Example: Render a Decision Search panel
+
+```
+<div id="search" class="tab-pane" data-behavior="ObjectBind" data-objectbind-options="{{ 'class': 'qbo3.DecisionObject', 'method': 'Search', 'render': false, 'listen': ['search'], 'cacheKey': 'Decision.Home.Search' }}">.</div>
+```
+
+#### Example: Render a Contact Select panel
+
+```
+<div id="select" class="span12" data-behavior="ObjectBind" data-objectbind-options="{{ 'class': 'qbo3.ContactObject', 'method': 'Select', 'remember': false, 'data': {{'ID': '{ContactID}' }} }}">.</div>
+```
+
+#### Example: Render a Smart Worklist Dashboard
+
+```
+<div data-behavior="ObjectBind" data-objectbind-options="{{ 'class': 'qbo3.SmartWorklistMemberObject', 'cacheKey': 'SmartWorklistHome-Current', 'method': 'Dashboard', 'listen': ['refreshAll'], 'data': {{'Dimension': 'SmartWorklistID', 'Transform': 'SmartWorklistMember.Dashboard.xslt', 'SortBy': 'SmartWorklist'}} }}">.</div>
+```
+
+In the examples above:
+
+- The Decision Search panel will call `Decision/Decision.ashx/Search`
+- The Contact Select panel will call `Contact/Contact.ashx/Select?ID={some ContactID}`
+- The Smart Worklist Dashboard panel will call `Decision/SmartWorklistMember.ashx/Dashboard?Dimension=SmartWorklistID&Transform=SmartWorklistMember.Dashboard.xslt&SortBy=SmartWorklist`
+
+The key `ObjectBind` options include:
+
+|Option|Required (default)|Description|
+|-|-|-|
+|class|Yes|Name of the qbo3.AbstractObject-derived class to use to render the data.|
+|method|No|Name of the method or operation to execute when rendering the data.|
+|data|No|JSON parameters to pass to the server when making the AJAX call.|
+|render|No (true)|If true. invoke the method signature immediately. If false, the panel will 'wait' for some other javascript event to cause the panel to make the AJAX call.|
+|listen|No|An array of events to listen for on the behavior api; when any of these events are raised, the panel will make an AJAX call.|
+|remember|No (true)|If true, cache the panel's content in local storage, so when the user revisits the page, the content is fetched from disk instead of over the wire.|
+|cacheKey|No|Name of the key to store the panel's content as.|
+|maxCacheDuration|No|Maximum length content may remain in cache; once this time is exceeded, the cached content will be ignored and refreshed from the server.|
+
+> The `ObjectBind` behavior does not dictate what is in the data option; this depends on the method/operation being called.
+
+## Using jQuery
+
+If you prefer to customize QBO with jQuery, you're welcome to do so in `noConflict` mode. A typical jQuery operation would use the '$' in this fashion:
+
+```
+$('#results')
+```
+
+In QBO, one must use the 'jQuery' designation instead, like this:
+
+```
+jQuery('#results')
+```
+
+
+# Third Party Frameworks
+
 QBO APIs can be called from other UI frameworks to enable customers to create custom user interfaces.
 
 ## AngularJS
