@@ -257,3 +257,65 @@ The `ObjectAccess/Analysis` method (and corresponding statement) will analyze cu
 * **Maybe**: this means a foreign key includes non-null data, but there are no `PersonAccess` records mapping users to any of these foreign key values
 * **Disable**: this means a foreign key does not include any non-null data, meaning there is no possibility of users being mapped to values based on this data
 
+## Secrets Management
+
+Quandis provides a key management infrastructure (backed by AWS Key Management Service) to centralize key management, encryption and decryption of secrets, such as usernames and passwords.
+
+### Unit Tests
+
+Unit tests that need to include credentials (and other secrets) should store them in Quandis' infrastructure. In order to use this infrastructure, you must obtain credentials from Quandis. When we issue these credentials, we will provide:
+
+- A 'secrets table': the name of the table we use to store a client's secrets.
+- A 'crypto key': the name of an encryption key used to encrypt and decrypt secrets.
+
+The credentials we issue have access to the secrets table and the crypto key. Do not share these credentials with others; we can issue a credential per developer, if you wish.
+
+Once you've received your credentials, secrets table and crypto key from Quandis, you're ready to add keys. From Visual Studio, open the Package Manager Console (which is a Powershell window) and issue the following:
+
+```
+# Do this once, when you are provided credentials
+Set-AWSCredentials -StoreAs '{your email}' -AccessKey {Quandis provided username} -SecretKey {Quandis provided password}
+# Set the default AWS credential profile
+Initialize-AWSDefaults -ProfileName 'kfoley+awskms@quandis.com'
+Import-module c:\source\trunk\qbo.3\publish\keyManager.ps1
+Set-Secrets -table "AcmeFinancial" -application "devacme.quandis.net" -key "AcmeFinancial"
+```
+
+Once the code above has been executed, you may create as many secrets as you'd like:
+
+```
+Set-Secret -keyName "AzureBlobSecretKey" -keyValue "blahblahblahblah"
+```
+
+QBO plugins that leverage third party infrastructure, including AWS and Azure resources, often need credential information in order to run tests. Quandis' practice is to leverage our key management infrastructure for this.  For example, the `qbo.Azure` solution includes a `BlobStorageTests` class that includes:
+
+```
+MockConfiguration(CredentialConfiguration.CredentialCache, new Credential()
+{
+  UriPrefix = "https://samplebucket.core.windows.net",
+  AuthType = "Basic",
+  Username = UserSecret.Get("AzureStorageUsername"),
+  Password = UserSecret.Get("AzureStoragePassword")
+});
+```
+
+If you run this test without setting up secrets management with Quandis, you will receive an error message along these lines:
+
+```
+System.ArgumentNullException: To run a unit test that depends on user secrets, you must set the following environment variables: qbo_SecretsTable, qbo_ApplicationName, qbo_CryptoKey. 
+```
+
+If you have already run `Set-Secrets` and run this test, you will instead receive an error message along these lines:
+
+```
+System.ArgumentOutOfRangeException: The key 'AzureStorageUsername' was not found in the secrets table 'AcmeFinancial' for the application 'devacme.quandis.net'. 
+Use Quandis' keyManager.ps1 PowerShell script to set the key before running this test:
+Set-Secret -keyName 'Foo' -KeyValue 'Bar'
+Parameter name: keyName
+```
+
+To get this test to pass, you must set an AzureStorageUsername secret:
+
+```
+Set-Secret -keyName 'AzureStorageUsername' -keyValue '{from your Azure account}'
+```
