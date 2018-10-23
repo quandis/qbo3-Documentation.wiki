@@ -318,4 +318,5 @@ To get this test to pass, you must set an AzureStorageUsername secret:
 
 ```
 Set-Secret -keyName 'AzureStorageUsername' -keyValue '{from your Azure account}'
+Set-Secret -keyName 'AzureStorageUsername' -keyValue '{from your Azure account}'
 ```
