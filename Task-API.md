@@ -101,7 +101,7 @@ When an auditor drills down into an audit work item, they see the form they are 
 
 ## Status Based Routing
 
-A common use case is to submit a task for review and approval. Implied in such a use case is the possibility of rejection, or requiring a submitted to re-work the task to provide amplifying information. Thus, a single form may appear to multiple work lists, for multiple people, as it transitions between statuses.
+A common use case is to submit a task for review and approval. Implied in such a use case is the possibility of rejection, or requiring a submitter to re-work the task to provide amplifying information. Thus, a single form may appear to multiple work lists, for multiple people, as it transitions between statuses.
 
 Implementing this requirement in QBO is best done by:
 
