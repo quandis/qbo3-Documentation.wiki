@@ -140,8 +140,8 @@ By default, the QBO web projects do not including several required .config files
 For an initial installation, a 'base' version of web.config will be created. Settings to consider tweaking:
 
 * `qbo.Application.Properties.Settings / BaseUrl`: set this to be the base URL of your website (e.g. https://{client}.quandis.net)
-* `qbo.Application.Properties.Settings / LoadBalancerHeader`: this defaults to X-Forwarded-Proto (for AWS); change if your load balancer uses a different value
-  * note that the HttpsRequired setting only applies if the request is not over https and there is no load balancer header present
+* `qbo.Application.Properties.Settings / LoadBalancerHeader`: this defaults to `X-Forwarded-Proto` (for AWS); change if your load balancer uses a different value
+  * note that the `HttpsRequired` setting only applies if the request is not over https *and* there is no load balancer header present
 * `qbo.Application.Properties.Settings / XsltCacheDuration`: set this to 0 if you are in 'development' mode, making frequent XSLT changes
 * `loggingConfiguration / listeners`: modify this to use the Enterprise Library or custom logging sinks you prefer
 * `system.web / machinekey`: ensure that all servers in a server farm use the same machine key
