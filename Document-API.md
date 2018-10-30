@@ -64,6 +64,31 @@ The `IFileObject` interface define a contract for reading, writing, listing and 
 
 Additional `IFileObjects` may be created for custom imaging systems. etc. 
 
+#### Compression
+
+The `Attachment` class supports dynamic compression of files to help manage space consumed and storage costs. When configuring an `IFileObject`, if you specify the `Compression` property to `true`, all files written will be compressed.
+
+> Note: if you change the `Compression` setting after writing files, you may get errors. For example, if you start with `Compression=true`, write `HelloWorld.txt`, change to `Compression=false` and read `HelloWorld.txt`, you will receive the encrypted version. 
+
+#### `IFileObject` Properties
+
+|Property|Required|Description|
+|-|-|-|
+|Name|Yes|Unique name for the repository. E.g. `Amazon S3`.|
+|PublicKey|No|Name of a configured encryption key to use when encrypting documents when calling `WriteFile`.|
+|PrivateKey|No|Name of a configured encryption key to use when decrypting documents when calling `ReadFile`.|
+|Compression|No|When true, document streams are compressed when calling `WriteFile`, and decompressed when calling `ReadFile`.|
+
+#### `IFileObject` Methods
+
+|Method|Description|
+|-|-|
+|ReadAsync(stream reader, string path)|Reads a file from `path` in a repository.|
+|WriteAsync(stream writer, string path)|Writes a file to `path` in a repository.|
+|ListAsync(string path, string pattern, int depth)|Returns a list of files located at `path` matching `pattern`.|
+|DeleteAsync(string path)|Deletes a file from `path` in a repository.|
+|Rename(string oldPath, string newPath)|Renames an existing file.|
+
 ### Upload a small file
 
 ```
