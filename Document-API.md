@@ -74,20 +74,20 @@ The `Attachment` class supports dynamic compression of files to help manage spac
 
 |Property|Required|Description|
 |-|-|-|
-|Name|Yes|Unique name for the repository. E.g. `Amazon S3`.|
-|PublicKey|No|Name of a configured encryption key to use when encrypting documents when calling `WriteFile`.|
-|PrivateKey|No|Name of a configured encryption key to use when decrypting documents when calling `ReadFile`.|
-|Compression|No|When true, document streams are compressed when calling `WriteFile`, and decompressed when calling `ReadFile`.|
+|`Name`|Yes|Unique name for the repository. E.g. `Amazon S3`.|
+|`PublicKey`|No|Name of a configured encryption key to use when encrypting documents when calling `WriteFile`.|
+|`PrivateKey`|No|Name of a configured encryption key to use when decrypting documents when calling `ReadFile`.|
+|`Compression`|No|When true, document streams are compressed when calling `WriteFile`, and decompressed when calling `ReadFile`.|
 
 #### `IFileObject` Methods
 
 |Method|Description|
 |-|-|
-|ReadAsync(stream reader, string path)|Reads a file from `path` in a repository.|
-|WriteAsync(stream writer, string path)|Writes a file to `path` in a repository.|
-|ListAsync(string path, string pattern, int depth)|Returns a list of files located at `path` matching `pattern`.|
-|DeleteAsync(string path)|Deletes a file from `path` in a repository.|
-|Rename(string oldPath, string newPath)|Renames an existing file.|
+|`ReadAsync(stream reader, string path)`|Reads a file from `path` in a repository.|
+|`WriteAsync(stream writer, string path)`|Writes a file to `path` in a repository.|
+|`ListAsync(string path, string pattern, int depth)`|Returns a list of files located at `path` matching `pattern`.|
+|`DeleteAsync(string path)`|Deletes a file from `path` in a repository.|
+|`Rename(string oldPath, string newPath)`|Renames an existing file.|
 
 ### Upload a small file
 
