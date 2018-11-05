@@ -118,10 +118,16 @@ The key data tier objects that implement this model are:
 - {Object} table triggers: populate `ObjectAccess` rows automatically 
 
 ### Application Settings
-The following application settings (Design > Configuration > Application Settings, or /Config/AppSettings.config) apply to the security module.
+The following application settings (Design > Configuration > Modules > Person) apply to the security module.
+
+#### Password Related Application Settings
 
 |Setting|Default|Description|
 |-|-|-|
+|LockoutMessage|...|Text to display when a user has been locked out.|
+|LoginFailureMessage|Login failed.|Text to display when a user login attempt fails.|
+|LoginLockAttempts|3|Consecutive failed login attempts that trigger a lockout.|
+|NotificationTemplate|Login - {0}|Message Template to use when sending password reset notifications.|
 |PasswordError|...|Message to display to end users when they attempt to define a password that violated constraints.|
 |PasswordExclusionWords|Quandis,Bank,God,Password|Comma-delimited list of words that may not be used in a password.|
 |PasswordHistoryMonths|12|Number of months before password history is purged from logging tables.|
@@ -133,6 +139,26 @@ The following application settings (Design > Configuration > Application Setting
 |PasswordResetSubject|Password Reset Email|Subject line of password reset emails.|
 |RegistrationSuccessMessage|...|Message displayed to an end user upon successful registration.|
 
+#### API Automation Related Application Settings
+
+|Setting|Default|Description|
+|-|-|-|
+|ApiKeyEnabled|true|When true, use of `X-APIKey` for authentication is enabled.|
+|BasicAuthenticationHeaders|SOAPAction,qboAutomation|`HttpHeaders` that trigger basic authentication.|
+|BasicAuthenticationUserAgents|Gecko/ /21.0;Amazon Simple Notification Service Agent;LogicMonitor;LLC|User agents that trigger basic authentication.|
+|CORSDomains|quandis.com,quandis.net|Domains allowed to may cross-origin requests.|
+
+#### Miscellaneous Application Settings
+
+|Setting|Default|Description|
+|-|-|-|
+|HttpsRequired|true|When true, requests to `http` will be redirected to `https`.|
+|ImpersonationEnabled|true|When true, administrators may impersonate other users.|
+|LicenseLexisNexis|true|When true, Lexis Nexis required verbiage is included in the standard license agreement.|
+|LicenseRequired|false|When true, users must accept license terms upon first login.|
+|SystemFunctionAutoCreate|true|When true, system functions will be dynamically created.|
+|SystemFunctionRecordingCacheKey|SystemFunction.Record.{0}|Cache key to track system permissions during recording.|
+|SystemFunctionRecordingEnabled|true|When true, users with permissions to add permissions may record permissions.|
 
 ### Recording Permissions
 
