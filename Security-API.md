@@ -44,6 +44,27 @@ There are situations where business requirements dictate granting access to a sp
 
 In such cases, the `SecurityAccess` table can be configured to provide seamless but highly restricted access to record(s) without the need to set up user credentials.
 
+When a link is provided with a one-time access key, the user will be logged into the system, as if they had logged in as `SecurityAccess.PersonID`.  This means the user **can do anything `SecurityAccess.PersonID` can do**. It is **critical** to ensure that when granting such access, the `SecurityAccess.PersonID` be configured to an appropriate degree of security.  For example, assume that the goal is to allow a client (Acme Investments) access to documents:
+
+- Upload attachments to the Acme Investments Organization
+- Create a Person called 'acme.user@acmeinvestments.com'
+  - grant them access to the Acme Investments Organization
+  - grant them permission to `AttachmentSelect`
+- Create the `SecurityAccess` row, including the BofA IP address base as the `SecurityAccess.IPMask`.
+ 
+Key properties of the SecurityAccess class include:
+
+|Property|Description|
+|-|-|
+|Access Reason|Any text description of why you are creating the row.|
+|Person|The user will impersonate this user's account when accessing using one-time access.|
+|Enabled and Expires|Controls the date range around which the access is valid.|
+|LoginDuration|Once accessed, this controls how long the user can be logged in.|
+|LoginURL|The one-time access will only work when attempting to navigate to this URL; SQL pattern matching is allowed.|
+|IPMask|If not null, the one-time access will only work when the user's IP address matches this mask (SQL pattern matching is allowed).|
+|GUID|This is automatically generated, and will be passed on the URL being access in a one-time manner
+e.g. `/Attachment/AttachmentView.aspx?AttachmentID=27&LoginGUID=c1712830-1cef-4e2c-95b5-9ff972224b3b`|
+
 ### System Address: IP-based restrictions
 
 Access for the entire system, or for specific roles or users, can be restricted using the SystemAddress class.
