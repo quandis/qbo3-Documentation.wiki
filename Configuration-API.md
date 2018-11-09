@@ -160,6 +160,24 @@ will cause `SystemDefault/Monitor` on each web and application server to detect 
 
 This way, a single virtual machine image can be deployed to different environments with the same `web.config` file, and the environment's setting (from the database) will be automatically overwritten.
 
+### Feature Switching
+
+System Defaults are frequently use for feature switching. When Quandis introduces a new QBO feature that runs a risk of breaking existing QBO functionality, the new functionality can be toggled by an application setting that acts as a feature switch. For example, the original functionality of the `Task` class included a `Pause` method that would save the task, and a `Save` method that would call:
+
+```
+if (!ActualCompletion.HasValue) ActualCompletion = DateTime.Now;
+Save();
+```
+
+We later encountered use cases where we wished to call `Save` without triggering the completion of the task. Rather than break existing functionality, a feature switch was introduced:
+
+```
+if (Properties.Settings.Default.ImportFormCompleteOnSave && !ActualCompletion.HasValue) ActualCompletion = DateTime.Now;
+Save();
+```
+
+The `ImportFormCompleteOnSave` application setting determines whether a QBO system will implement the 'old' or the 'new' functionality, enabling clients to choose their logic.
+
 ## Packages
 
 Packages are QBO 'add-ons' that provide pre-configured functionality in QBO. Package files are simply QBO-compliant XML files that contain data and configuration entries to rapidly set up functionality. For example, the **Compliance** package will install the data and configuration required to manage compliance audits for attorneys in the mortgage space.
