@@ -1008,3 +1008,35 @@ Once the javascript file has been created, the `Application/Config/Javascript.co
 </Javascript>
 ```
 
+## Interfaces
+
+QBO's core framework includes the following interfaces:
+
+|Interface|Module|Description|
+|-|-|-|
+|ICacheProvider|qbo.Application|A caching implementation such as Redis.|
+|IEncryption|qbo.Application|An asymmetric encryption provider. SecureBlackBox is our recommended plugin.|
+|IEncryptionKey|qbo.Application|A symmetric encryption provider. AWS KMS is our recommended plugin.|
+|IMethodListener|qbo.Application|Plugin is called synchronously when QBO events are raised in the application tier.|
+|IPerson|qbo.Application|Interface to represent a user.|
+|IQueue|qbo.Application|A queuing provider, such as AWS SQS, Azure ServiceBus, or SQL Service Broker.|
+|IService|qbo.Application|Hook for extending standard QBO classes.|
+|ITemplate|qbo.Application|Template implementation for base QBO classes derived from `GenericObject`.|
+|IValidation|qbo.Application|Validation code applied to method signatures or import routines.|
+|IXsltExtension|qbo.Application|Extension objects to leverage custom UI components.|
+|IAppend|qbo.Attachment|Implemented by `IFileObject` plugins that support appending chunks to a document.|
+|IDelivery|qbo.Attachment|Interface for delivery (mailing) of documents, such as certified mail.|
+|IFileObject|qbo.Attachment|Document storage repository, such as Amazon S3 or Azure BlobStorage.|
+|IGenerator|qbo.Attachment|Implements a mail merge interface to create documents.|
+|IPrinter|qbo.Attachment|Implements a Print method to support server-side printing.
+|IMappingProvider|qbo.Contact|Implements a geocoding provider.|
+|ITelephony|qbo.Contact|Implements inbound and outbound phone calls. Five9 is the recommended plugin.|
+|IImportEngine|qbo.Import|Implements data import routines.|
+|IImportValidator|qbo.Import|Implements data validation logic.|
+|IListener|qbo.Logging|Implements a logging listener for customized logging sinks.|
+|ISearchable|qbo.Logging|Implements search over a logging sink.|
+|IMailInbound|qbo.Message|Implements inbound message processing.|
+|IMailOutbound|qbo.Message|Implements outbound message processing.|
+|IMailProcessor|qbo.Message|Implements message processing once received by an inbound provider.|
+|IScore|qbo.Score|Implements a calculation method for performing analytics.|
+
