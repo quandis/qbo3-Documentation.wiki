@@ -1,8 +1,8 @@
-# Form Validation
+## Form Validation
 
 QBO uses Mootool's [Validators](https://mootools.net/blog/2010/04/30/more-than-meets-the-eye-form-validator) pattern for form field validation. The `qbo.Validation.js` implements a `Validator` behavior.
 
-## Hard and Soft Validators
+### Hard and Soft Validators
 
 Hard validators require the field meet the validator data conditions, regardless of business conditions. For example, one may not enter 'abc' into a money field, regardless of circumstance. Examples of hard validators include: `qbo-money`, `qbo-int`, `qbo-numeric`, `qbo-percent`, `qbo-phone`, `qbo-ssn`, `qbo-zip`, `qbo-date`.
 
@@ -22,6 +22,6 @@ It is common for an input to have both hard and soft validators.  For instance, 
 
 In this example, the Pause button will require only hard validators to pass, while the Save button will require both hard and soft validators to pass.
 
-## Justifications
+### Justifications
 
 Some elements in a form may have business rules attached to them. For example, an appraisal form might require comparable sales be within a few miles of the subject property, which is usually reasonable, unless the subject property is in a rural area. QBO can enable users to bypass such a business rule with a `justification`. The `justification` behavior will allow a user to bypass a validator if they enter a reason the validation cannot be met. 
