@@ -5,7 +5,7 @@
 - [Power Users](https://github.com/quandis/qbo3-Documentation/wiki/power-user-guide)
 ***
 **Developer Guide**
-- [Installation](https://github.com/quandis/qbo3-Documentation/wiki/developer-guide)
+- [Installation](https://github.com/quandis/qbo3-Documentation/wiki/installataion-guide)
 - [Extensions](https://github.com/quandis/qbo3-Documentation/wiki/extensions-api)
 - [Custom UI](https://github.com/quandis/qbo3-Documentation/wiki/custom-ui)
 ***
