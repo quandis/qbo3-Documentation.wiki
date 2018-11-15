@@ -1,5 +1,3 @@
-# Overview
-
 A typical QBO3 installation includes:
 
 * At least 1 MSSQL database,
