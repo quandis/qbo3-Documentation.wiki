@@ -3,7 +3,11 @@
 **Getting Started**
 - End Users
 - [Power Users](https://github.com/quandis/qbo3-Documentation/wiki/power-user-guide)
-- [Developers](https://github.com/quandis/qbo3-Documentation/wiki/developer-guide)
+***
+**Developer Guide**
+- [Installation](https://github.com/quandis/qbo3-Documentation/wiki/developer-guide)
+- [Extensions](https://github.com/quandis/qbo3-Documentation/wiki/extensions-api)
+- [Custom UI](https://github.com/quandis/qbo3-Documentation/wiki/custom-ui)
 ***
 **Core API**
 - [Overview](https://github.com/quandis/qbo3-Documentation/wiki/api-overview)
@@ -20,8 +24,6 @@
 - [Rules](https://github.com/quandis/qbo3-Documentation/wiki/rules-api)
 - [Queuing](https://github.com/quandis/qbo3-Documentation/wiki/queuing-api)
 - [Configuration](https://github.com/quandis/qbo3-Documentation/wiki/configuration-api)
-- [Extensions](https://github.com/quandis/qbo3-Documentation/wiki/extensions-api)
-- [Custom UI](https://github.com/quandis/qbo3-Documentation/wiki/custom-ui)
 ***
 **Mortgage API**
 - [Overview](https://github.com/quandis/qbo3-Documentation/wiki/mortgage-api-overview)
