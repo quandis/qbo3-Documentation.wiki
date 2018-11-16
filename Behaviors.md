@@ -319,6 +319,39 @@ Items to note:
   - `options.callbacks` defines what `popupSave` should pass to `invokeJson` as callbacks
   - in this case, we grab the new `DecisionTemplateID`, and redirect the user to the new `DecisionTemplate`
 
+## Matrix Lookups
+
+The `MatrixLookup` behavior sets a form element value based on an AJAX call to `Matrix/Lookup`. For example, assume a `Matrix` named 'Consultant Rates':
+
+|Consultant|Activity|Rate|
+|-|-|-|
+|-|-|125.00|
+|bo@whitehouse.gov||400.00|
+||DB Tuning|200.00|
+||Project Management|175.00|
+|jdoe@quandis.com|Project Management|150.00|
+
+From here, we can create a `form` containing a Consultant `select` element, an Activity `select` element, and a Rate `input` element:
+
+```
+<form>
+  <select class="dimension" name="Consultant">...</select>
+  <select class="dimension" name="Activity>...</select>
+  <input name="Rate" data-behavior="MatrixLookup" data-matrixlookup-options="{{'matrix': 'Consultant Rates', 'measure': 'Rate', 'dimensions': '.dimension'}}"/>
+  ...
+</form>
+```
+
+As a user changes the `Consultant` or `Activity` select elements, the `Rate` element will automatically be adjusted to the proper value.
+
+|Options|Type|Description|
+|-|-|-|
+|`matrix`|`String`, required|Name of the Matrix.|
+|`measure`|`String`, required|The output measure to use when setting the behavior element's value.|
+|`dimensions`|`String`, defaults to `.dimensions`): a CSS selector that determines which form elements are to be passed to the `Matrix/Lookup` method.|
+|`useSelectText`|`Boolean`, defaults to `true`|If `true`, `select` dimensions will be based on the selected text, rather than the selected value.|
+
+When the behavior is applied, each element returned by the `options.dimensions` css selector will have a change event handler added to it, causing a `Matrix/Lookup` AJAX call to be fired. The callback from this call sets the value of the behavior's element.
 
 ## Form Validation
 
