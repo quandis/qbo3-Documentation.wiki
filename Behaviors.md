@@ -154,8 +154,54 @@ In the examples above:
 - The Contact Select panel will call the URL `Contact/Contact.ashx/Select?ID={some ContactID}`
 - The Smart Worklist Dashboard panel will call the URL `Decision/SmartWorklistMember.ashx/Dashboard?Dimension=SmartWorklistID&Transform=SmartWorklistMember.Dashboard.xslt&SortBy=SmartWorklist`
 
-Note that the `ObjectBind` behavior does not dictate what is in the data option; this depends on the method/operation being called.
+Note that the `ObjectBind` behavior does not dictate what is in the `data` option; this depends on the method/operation being called.
 
+## Labels
+
+The `Labels` behavior will display label (`CollectionMember`) rows based on an AJAX lookup of one or more records. It is designed to work with both select and search panels, using just one AJAX call regardless of the number of source objects being looked up.
+
+For an select panel, add a div tag like this:
+
+```
+<div class="control-group">
+  <label>Labels</label>
+  <div class="controls">
+    <span>
+      <div data-behavior="Labels" data-labels-options="{{'object': 'Organization'}}" data-label="{OrganizationID}"/>
+    </span>
+  </div>
+</div>
+```
+
+Note that the `div` tag containing the behavior includes both `data-labels-options` and `data-label` attributes.
+
+For a search panel, add the label behavior to the `tbody`, and a `data-label` tag to each row:
+
+```
+<tbody data-behavior="Selectable Labels" data-labels-options="{{'object': 'Organization'}}" data-selectable-options="...">
+...
+  <tr>
+    ...
+    <td>
+      <div data-label="{OrganizationID}"/>
+    </td>
+    ...
+  </tr>
+...
+</tbody>
+```
+
+Options comprise:
+
+|Option|Default|Description|
+|-|-|-|
+|object||(Required) The object the labels are bound to (e.g. Organization, Contact, Person, Loan, etc.).|
+|selector|`div[data-label]`|The css selector used to determine what IDs to get labels for.|
+|tokenHtml|`{Collection} <i class="icon-remove icon-white"></i>`|The html to render inside the token create for a label.|
+|tokenCss|`badge`|The css class to add to the token.|
+|activeCss|`badge-success`|The css class to add to the token if the label is active.|
+|inactiveCss||The css class to add to the token if the label is not active.|
+|deleteSelector|`i.icon-remove`|The css selector triggering a delete.|
 
 ## Form Validation
 
