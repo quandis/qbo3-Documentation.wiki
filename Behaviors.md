@@ -1,4 +1,4 @@
-QBO leverages the Mootools framework, which includes a very powerful [Behaviors](https://github.com/anutron/behavior) pattern to add dynamic functionality with simple HTML markup.  Behaviors is a framework for automating binding of javascript-enabled functionality to HTML elements, with the following advantages:
+QBO's javascript library leverages the Mootools framework, which includes a very powerful [Behaviors](https://github.com/anutron/behavior) pattern to add dynamic functionality with simple HTML markup.  Behaviors is a framework for automating binding of javascript-enabled functionality to HTML elements, with the following advantages:
 
 - multiple behaviors can be attached to 1 element,
 - initialization can be deferred until a user clicks on the element (e.g. don't create the menu until you need to)
@@ -16,19 +16,22 @@ QBO offers many behaviors, including:
 
 |Behavior|Description|
 |-|-|
-|DatePicker|Render a date picker UI associated.|
-|Depend|Renders or enables form elements based on the data conditions of other elements.|
-|Dropdown|Renders a dropdown list by fetching data from an AJAX API call.|
-|Filter|Adds or removes parameters from AJAX calls based on user actions.|
-|Math|Adds or multiplies values from form elements.|
-|MatrixLookup|Evaluates a matrix-based rule.|
-|MethodSignature|Executes a QBO method signature, and makes the results globally available as JSON.|
-|MethodElement|Render UI to enable a user to configure a method signature.|
-|ObjectBind|Binds a `div` tag to a QBO object, to enable rendering of method signatures via AJAX.|
-|OrderBy|Enables clickable column headers in a table to change sort order.|
-|Paginate|Renders pagination at the bottom of a table of data.|
-|Visualization|Renders a chart from the Google Visualization library.|
-
+|`DatePicker`|Render a date picker UI associated.|
+|`Depend`|Renders or enables form elements based on the data conditions of other elements.|
+|`Dropdown`|Renders a dropdown list by fetching data from an AJAX API call.|
+|`Filter`|Adds or removes parameters from AJAX calls based on user actions.|
+|`Labels`|Renders labels for all elements (usually rows) via a single AJAX call.|
+|`Math`|Adds or multiplies values from form elements.|
+|`MatrixLookup`|Evaluates a matrix-based rule.|
+|`MethodSignature`|Executes a QBO method signature, and makes the results globally available as JSON.|
+|`MethodElement`|Render UI to enable a user to configure a method signature.|
+|`ObjectBind`|Binds a `div` tag to a QBO object, to enable rendering of method signatures via AJAX.|
+|`OrderBy`|Enables clickable column headers in a table to change sort order.|
+|`Paginate`|Renders pagination at the bottom of a table of data.|
+|`Popup`|Renders modal dialogs from hidden elements or AJAX calls.|
+|`Remember`|Caches HTML content using [localStorage](https://www.w3schools.com/html/html5_webstorage.asp) to improve performance.|
+|`Selectable`|Makes table rows (`tr` tags) selectable by clicking anywhere on the row.|
+|`Visualization`|Renders a chart from the Google Visualization library.|
 
 Behaviors are implemented as follows:
 
@@ -50,13 +53,17 @@ Behavior.addGlobalFilter(function(element, api) {
 });
 ```
 
-Applying Behaviors to Dynamic Content
+## Applying Behaviors to Dynamic Content
+
 If DOM content is created dynamically (either by an AJAX call or via javascript), one should apply behaviors with:
 
+```
 qbo3.behavior.apply(element);
+```
 
 For example, creating a new data control with javascript could be done with:
 
+```
 myDate = new Element('input', {
   'type': 'text',
   'name': 'myDate',
@@ -64,9 +71,7 @@ myDate = new Element('input', {
   'data-date-options': {some options here}
 }).inject(someLocation);
 qbo3.behavior.apply(myDate);
-
-
-
+```
 
 ## Form Validation
 
