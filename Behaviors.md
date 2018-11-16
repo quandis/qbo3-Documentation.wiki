@@ -348,7 +348,7 @@ As a user changes the `Consultant` or `Activity` select elements, the `Rate` ele
 |-|-|-|
 |`matrix`|`String`, required|Name of the Matrix.|
 |`measure`|`String`, required|The output measure to use when setting the behavior element's value.|
-|`dimensions`|`String`, defaults to `.dimensions`): a CSS selector that determines which form elements are to be passed to the `Matrix/Lookup` method.|
+|`dimensions`|`String`, defaults to `.dimensions`)|A CSS selector that determines which form elements are to be passed to the `Matrix/Lookup` method.|
 |`useSelectText`|`Boolean`, defaults to `true`|If `true`, `select` dimensions will be based on the selected text, rather than the selected value.|
 
 When the behavior is applied, each element returned by the `options.dimensions` css selector will have a change event handler added to it, causing a `Matrix/Lookup` AJAX call to be fired. The callback from this call sets the value of the behavior's element.
