@@ -363,7 +363,7 @@ Hard validators require the field meet the validator data conditions, regardless
 
 Soft validators require the field meet the validator data conditions, but will allow a user to bypass the requirement in some situations. For example, a complex form with dozens of fields might require a user to gather the data across multiple visits, and save the form between visits. In this case, a `required` validator will warn the user that the field has not been filled out, but may allow the user to save the form so they can return to it later. Examples of soft validators include: `required`, `equality-validator`, `range-validator-quantity`, `range-validator-percent`, `lessthan-validator`, `greaterthan-validator`. 
 
-> For a validator to be considered a “soft” validator, it must be included in the “softValidators” array within the “Validator” behavior defined in qbo.Validation.js.
+> For a validator to be considered a “soft” validator, it must be included in the `softValidators` array within the `Validator` behavior defined in `qbo.Validation.js`.
 
 It is common for an input to have both hard and soft validators.  For instance, an input can be a date field, requiring a hard money validation, and it can be required, which is a soft validation.  
 
