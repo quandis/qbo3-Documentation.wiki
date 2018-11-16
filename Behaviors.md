@@ -72,6 +72,48 @@ myDate = new Element('input', {
 }).inject(someLocation);
 qbo3.behavior.apply(myDate);
 ```
+## Dropdown Lists
+
+HTML `select` elements can be rendered from the database using the `Dropdown` behavior:
+
+```
+<select id="Status" name="Status" data-behavior="Dropdown" data-dropdown-options="{{
+  'url': 'Application/ObjectStatus.ashx/List?output=Json', 
+  'jsonEval': 'ObjectStatusCollection.ObjectStatusItem', 
+  'value': 'ObjectStatus', 
+  'text': 'Label', 
+  'selected': 'MyCurrentValue', 
+  'data': {{ 'Object': 'Organization', 'cache': '300' }} }}">
+  <option value="">--</option>
+</select>
+```
+
+The options passed to the behavior comprise:
+
+|Option|Description|
+|-|-|
+|url|The URL to call to populate the select element.|
+|jsonEval|A json expression that, when evaluated, returns an array of 'option' objects corresponding to each select option tag.|
+|value|The option object property to use as the option element's value.|
+|text|The option object property to use as the option element's HTML.|
+|data|Parameters to pass to the url.|
+
+The `qbo3.DropdownType` object contains the standard options for commonly used drop down lists, including:
+
+- ObjectStatus
+- ObjectType
+- State
+
+To leverage these predefined options, specify a 'type' in the behavior options. For example:
+
+```
+<select id="Status" name="Status" data-behavior="Dropdown" data-dropdown-options="{{ 
+  'type': 'ObjectStatus' , 
+  'data': {{ 'Object': 'Loan' }} }}">
+  <option value="">--</option>
+</select>
+```
+
 
 ## Form Validation
 
