@@ -252,10 +252,10 @@ First and foremost, popups can be rendered simply by render some HTML tag (usual
 
 In QBO however, we frequently wish to show fundamentally the same popup across multiple pages or panels. For example, the notion of adding a bunch of items to a `Collection` may be used for a list of Organizations, Contacts, Documents, Messages or Tasks. Rather than including the HTML markup for adding items to a collection in the Organization, Contact, Document, and Message rendering code, we define a key in `qbo3.Popups`, from which all these panels can reference it. The components involved include:
 
-- Bootstrap.Popup.js (part of mootools.js):
+- `Bootstrap.Popup.js` (part of `mootools.js`):
   - one of many slick modal popup javascript classes (this is a behavior)
   - if you want a different modal popup class, you can wrap it with `qbo3.Popup.js`, and still leverage the rest of `qbo3.Popup` functionality.
-- qbo3.Popup.js: 
+- `qbo3.Popup.js`: 
   - defines the `qbo.Popup` class
   - defines the `Popup` behavior
   - defines commonly used Popup URLs (e.g. 'TagInsert': CollectionMember.Popup.xslt)
@@ -265,7 +265,7 @@ defines project specific Popup URLs
   - popup(element, options): shows a popup, binding the popup's save and cancel methods to the popupSave and popupCancel,
   - popupSave(data): accepts data from the popup, and invokes a method with the data, then hides the popup
   - popupClear(): hides the popup
-- Theme.ashx: the Render method renders an XSLT without making any database calls directly
+- `Theme.ashx`: the Render method renders an XSLT without making any database calls directly
 
 ### Leveraging Popups from `qbo3.AbstractObject`
 
@@ -294,7 +294,7 @@ Items to note:
     - `method`: name of the method to call 
     - `addIds`: if `true`, the method called will include form elements from the popup, as well as `ID`s from the calling panel
 
-### Copy example
+### Popup Copy Example
 
 Copying a template is usually accomplished from a Summary page, by adding a menu item like this:
 
