@@ -92,11 +92,11 @@ The options passed to the behavior comprise:
 
 |Option|Description|
 |-|-|
-|url|The URL to call to populate the select element.|
-|jsonEval|A json expression that, when evaluated, returns an array of 'option' objects corresponding to each select option tag.|
-|value|The option object property to use as the option element's value.|
-|text|The option object property to use as the option element's HTML.|
-|data|Parameters to pass to the url.|
+|`url`|The URL to call to populate the select element.|
+|`jsonEval`|A json expression that, when evaluated, returns an array of 'option' objects corresponding to each select option tag.|
+|`value`|The option object property to use as the option element's value.|
+|`text`|The option object property to use as the option element's HTML.|
+|`data`|Parameters to pass to the url.|
 
 The `qbo3.DropdownType` object contains the standard options for commonly used drop down lists, including:
 
@@ -139,14 +139,14 @@ The key `ObjectBind` options include:
 
 |Option|Desccription|
 |-|-|
-|class|(Required) Name of the `qbo3.AbstractObject`-derived class to use to render the data.|
-|method|The name of the method or operation to execute when rendering the data
-|data|Parameters to pass to the server when making the AJAX call
-|render|(Defaults to true) Whether to invoke the class/method immediately (if false, the panel will 'wait' for some other javascript event to cause the panel to make the AJAX call).|
-|listen|An array of events to listen for on the behavior api; when any of these events are raised, the panel will make an AJAX call.|
-|remember|(Defaults to true) Whether to cache the panel's content in local storage, so when the user revisits the page, the content is fetched from disk instead of over the wire.|
-|cacheKey|Name of the key to store the panel's content as.|
-|maxCacheDuration|Maximum length content may remain in cache; once this time is exceeded, the cached content will be ignored and refreshed from the server.|
+|`class`|(Required) Name of the `qbo3.AbstractObject`-derived class to use to render the data.|
+|`method`|The name of the method or operation to execute when rendering the data
+|`data`|Parameters to pass to the server when making the AJAX call
+|`render`|(Defaults to true) Whether to invoke the class/method immediately (if false, the panel will 'wait' for some other javascript event to cause the panel to make the AJAX call).|
+|`listen`|An array of events to listen for on the behavior api; when any of these events are raised, the panel will make an AJAX call.|
+|`remember`|(Defaults to true) Whether to cache the panel's content in local storage, so when the user revisits the page, the content is fetched from disk instead of over the wire.|
+|`cacheKey`|Name of the key to store the panel's content as.|
+|`maxCacheDuration`|Maximum length content may remain in cache; once this time is exceeded, the cached content will be ignored and refreshed from the server.|
 
 In the examples above:
 
@@ -195,13 +195,13 @@ Options comprise:
 
 |Option|Default|Description|
 |-|-|-|
-|object||(Required) The object the labels are bound to (e.g. Organization, Contact, Person, Loan, etc.).|
-|selector|`div[data-label]`|The css selector used to determine what IDs to get labels for.|
-|tokenHtml|`{Collection} <i class="icon-remove icon-white"></i>`|The html to render inside the token create for a label.|
-|tokenCss|`badge`|The css class to add to the token.|
-|activeCss|`badge-success`|The css class to add to the token if the label is active.|
-|inactiveCss||The css class to add to the token if the label is not active.|
-|deleteSelector|`i.icon-remove`|The css selector triggering a delete.|
+|`object`||(Required) The object the labels are bound to (e.g. Organization, Contact, Person, Loan, etc.).|
+|`selector`|`div[data-label]`|The css selector used to determine what IDs to get labels for.|
+|`tokenHtml`|`{Collection} <i class="icon-remove icon-white"></i>`|The html to render inside the token create for a label.|
+|`tokenCss`|`badge`|The css class to add to the token.|
+|`activeCss`|`badge-success`|The css class to add to the token if the label is active.|
+|`inactiveCss`||The css class to add to the token if the label is not active.|
+|`deleteSelector`|`i.icon-remove`|The css selector triggering a delete.|
 
 ## Popup Windows (Modal Dialogs)
 
