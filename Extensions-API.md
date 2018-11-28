@@ -1040,3 +1040,8 @@ QBO's core framework includes the following interfaces:
 |IMailProcessor|qbo.Message|Implements message processing once received by an inbound provider.|
 |IScore|qbo.Score|Implements a calculation method for performing analytics.|
 
+## Commonly Used Extensions
+
+|Extension|Description|
+|-|-|
+|[SqlService](https://github.com/quandis/qbo3-Documentation/wiki/Extension:-SqlService)|Enable QBO to read and/or write data on remote databases.|
