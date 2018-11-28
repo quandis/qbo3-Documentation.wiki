@@ -1,0 +1,1 @@
+The `SqlService` `IService` plugin enables QBO to query data from non-QBO databases.
