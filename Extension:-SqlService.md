@@ -1,1 +1,76 @@
-The `SqlService` `IService` plugin enables QBO to query data from non-QBO databases.
+The `SqlService` is an `IService` plugin enables QBO to query data from non-QBO databases. To use this plugin:
+
+* Create a named connection to the remote database in `/Config/ConnectionStrings.config`
+* Create a Service entry that leverages the named connection
+
+## Connection String configuration
+
+Assume you want to connect to a database called 'DataWarehouse' on an Azure SqlServer with the following connection string:
+
+``` xml
+<connectionStrings>
+  ...
+  <add name="DataWarehouse" connectionString="Server=sqlDataWarehouse.database.windows.net;Database=DataWarehouse;uid=someSqlAccount;pwd=SuperSecret!" providerName="System.Data.SqlClient" />-->
+</connectionStrings>
+```
+
+## Service configuration for a stored procedure
+
+For this example, assume we've created a stored procedure `pMyFancyStoredProcedure`.
+
+From Design > Configuration > Modules, choose a module to extend with a Service entry, such as Message. From the Services tab, add a service:
+
+- Name: MyNewService
+- Return Type: DataSet
+- Plugin Type: qbo.Application.Services.SqlService, qbo.Application
+- Endpoint: DataWarehouse:pMyFancyStoredProcedure
+
+Once configured, you may call `Message/MyNewService`, a receive the results of the `pMyFancyStoredProcedure`. Of course, the new method signature can be used from other QBO components, including workflow steps, batching, document generation and more.
+
+If `pMyFancyStoredProcedure` contains parameters, you can simply pass those parameter to the method signature. Assuming `pMyFancyStoredProcedure` includes the parameters `@State` and `@Age`, invoke the method signature like this:
+
+```
+Message/MyNewService?State=TX&Age=21
+```
+
+### Sample Configuration XML:
+
+``` xml
+<ConfigurationEntryCollection>
+  <ConfigurationEntryItem>
+    <ConfigurationEntry>Message/MyNewService</ConfigurationEntry>
+    <Source>Message.config</Source>
+    <ConfigurationType>qbo.Application.Configuration.ServiceCollection</ConfigurationType>
+    <ConfigurationKey>MyNewService</ConfigurationKey>
+    <ConfigurationXml>
+        <Service Name="MyNewService" Type="qbo.Application.Services.SqlService, qbo.Application" ReturnType="DataSet" EndPoint="DataWarehouse:pMyFancyStoredProcedure"/>
+    </ConfigurationXml>
+  </ConfigurationEntryItem>
+</ConfigurationEntryCollection>
+```
+
+## Service configuration for a custom statement
+
+Instead of targeting a stored procedure, you can have QBO generate a full SQL statement to be passed to the DataWarehouse. For this example, let's extend the `Contact` module. From Design > Configuration > Modules > Contact, select the Statements tab and add statement:
+
+- Name: MyCoolStatement
+- Return Type: DataSet
+- Query: `SELECT * FROM MyCoolDataWarehouseTable WHERE CreatedDate BETWEEN @StartDate and @EndDate`
+- Parameters: add StartDate and EndDate, each of type DateTime 
+
+Next, from Design > Configuration > Modules > Contact, select the Services tab and add a service:
+
+- Name: MyRemoteService
+- Return Type: DataSet
+- Plugin Type: qbo.Application.Services.SqlService, qbo.Application
+- Endpoint: DataWarehouse:MyCoolStatement
+
+When you invoke `Contact/MyRemoteService?StartDate=1/1/2018&EndDate=2/1/2018`, QBO will pass the following SQL to DataWarehouse:
+
+``` sql
+exec sp_executesql N'
+  SELECT * FROM MyCoolDataWarehouseTable WHERE CreatedDate BETWEEN @StartDate and @EndDate
+',N'@StartDate datetime', @StartDate=N'1/1/2018', N'@EndDate datetime', @EndDate=N'2/1/2018'
+```
+
+> QBO will generate `sp_executesql` to mitigation SQL injection risks.
