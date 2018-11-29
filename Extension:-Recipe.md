@@ -1,0 +1,1 @@
+The Recipe plugin allows power users to chain multiple QBO method calls into a single transaction.
