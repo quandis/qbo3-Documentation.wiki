@@ -20,7 +20,7 @@ DELETE /messages/1
 
 Below are the standard routes that are part of the core QBO configuration:
 
-```
+``` xml
 <?xml version="1.0"?>
 <Routes>
   <CustomRoutes>
