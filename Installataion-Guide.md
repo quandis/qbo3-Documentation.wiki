@@ -73,32 +73,32 @@ Large QBO installations can push a SQL server pretty hard. To optimize performan
 
 File groups include:
 
-* FGData: contains the data for most tables
-* FGHistoryData: stored audit trail information, generally heavy on writing, light on reading
-* FGIndex: index data for most tables
-* FGHistoryIndex: stored audit trail information, generally heavy on writing, light on reading
-* FGBlogData: blob data is stored here
-* FGHistoryBlogData: stored audit trail information, generally heavy on writing, light on reading
-* FGObjectAccessData: used for row-level access control data, including a very large number of "narrow" rows
-* FGObjectAccessIndex: used for index storage of row-level access control data
+* `FGData`: contains the data for most tables
+* `FGHistoryData`: stored audit trail information, generally heavy on writing, light on reading
+* `FGIndex`: index data for most tables
+* `FGHistoryIndex`: stored audit trail information, generally heavy on writing, light on reading
+* `FGBlogData`: blob data is stored here
+* `FGHistoryBlogData`: stored audit trail information, generally heavy on writing, light on reading
+* `FGObjectAccessData`: used for row-level access control data, including a very large number of "narrow" rows
+* `FGObjectAccessIndex`: used for index storage of row-level access control data
 
 #### Seeding Login Data
 
-To log into a QBO3 database for the first time, a mimimum set of seed data must be created. This data includes an administator role and user account, along with basic permissions. QBO3 source code include a powershell script and initialization SQL script to create this data. To install, open Powershell and navigate to the Publish folder of QBO source code, and:
+To log into a QBO database for the first time, a minimum set of seed data must be created. This data includes an administrator role and user account, along with basic permissions. QBO source code include a Powershell script and initialization SQL script to create this data. To install, open Powershell and navigate to the Publish folder of QBO source code, and:
 
 ```
 . .\qbo.ps1
 Confirm-qboDbSetup -dbserver "mydb.mycompany.com" -dbname "mydatabasename"
 ```
 
-Note that the Confirm-qboDbSetup function accepts the following parameters:
+Note that the `Confirm-qboDbSetup` function accepts the following parameters:
 
 * **`dbServer`**: name or ip address of the SQL server containing the QBO database
 * **`dbName`**: name of the database
 * **`admin`**: (optional, defaults to admin@quandis.com) QBO3 username for initial administrative account
 * **`password`**: (optional, defaults to password) QBO3 password for initial administrative account
 
-The script will prompt you for credentials to connect to the data server. These credentials are SQL Server credentials, not QBO3 credentials. These SQL credentials will be encrypted and cached on the developer's machine for future deployments. Should you need to change or remove these credentials, you can do so by executing:
+The script will prompt you for credentials to connect to the data server. These credentials are SQL Server credentials, not QBO credentials. These SQL credentials will be encrypted and cached on the developer's machine for future deployments. Should you need to change or remove these credentials, you can do so by executing:
 
 ```
 Remove-qboLogin DB-{your db server name or ip}
@@ -106,21 +106,21 @@ Remove-qboLogin DB-{your db server name or ip}
 
 ### Web Server Installation
 
-Quandis' application and web tiers are built in C# and ASP.NET project files. The target web server should have IIS 8+ installed, including a TLS/SSL certificate mapped to the target website. Quandis recommends publishing using Web Deploy via MSBuild, using QBO MSBuild targets. Review the qbo3.Sample.proj file in Source > Trunk > qbo.3 > Publish. This sample file will publish:
+Quandis' application and web tiers are built in C# and ASP.NET project files. The target web server should have IIS 8+ installed, including a TLS/SSL certificate mapped to the target website. Quandis recommends publishing using Web Deploy via `MSBuild`, using QBO MSBuild targets. Review the `qbo3.Sample.proj` file in Source > Trunk > qbo.3 > Publish. This sample file will publish:
 
-* qbo.Core projects: including application, accounting, decision, message, attachment, security, etc.
-* qbo.Mortgage projects: including mortgage, debt, credit and skiptrace
-* qbo.Amazon projects: plugins including S3, SES, SQS interfaces
-* qbo.Queuing projects: plugins including Service Broker
-* qbo.AttachmentPlugins projects: plugins including Aspose, ABCPDF, Google, DotNetZip
-* qbo.ScorePlugins projects: including document classification
+* `qbo.Core` projects: including application, accounting, decision, message, attachment, security, etc.
+* `qbo.Mortgage` projects: including mortgage, debt, credit and skiptrace
+* `qbo.Amazon` projects: plugins including S3, SES, SQS interfaces
+* `qbo.Queuing` projects: plugins including Service Broker
+* `qbo.AttachmentPlugins` projects: plugins including Aspose, ABCPDF, Google, DotNetZip
+* `qbo.ScorePlugins` projects: including document classification
 
 For a given client installation, a customized version of `qbo3.Sample.proj` (`qbo3.{Client}.proj`) should be created and used to manage deployments. Customization entails: 
 
 * Identifying an theme to use (overrides of standard XSLTs)
 * Identifying additional plugins to install
 
-Instructions for running the MSBuild file are found in qbo3.Sample.proj, but execuring from Powershell looks something like this:
+Instructions for running the `MSBuild` file are found in `qbo3.Sample.proj`, but executing from Powershell looks something like this:
 
 ```
 & 'C:\Program Files (x86)\MSBuild\14.0\Bin\amd64\MSBuild' .\qbo3.Sample.proj /p:"Server=1.2.3.4,User=myUserName,Pwd=secret"
