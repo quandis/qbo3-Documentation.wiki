@@ -18,7 +18,24 @@ DELETE /messages/1
 
 ## Standard Routes
 
-Below are the standard routes that are part of the core QBO configuration
+Below are the standard routes that are part of the core QBO configuration:
+
+```
+<?xml version="1.0"?>
+<Routes>
+  <CustomRoutes>
+    <CustomRoute Name="Default-1-Queue" Url="api/{class}/queue/{operation}"/>
+    <CustomRoute Name="Default-2-Parent" Url="api/{Object}/{ObjectID:int}/{class}/{operation}"/>
+    <CustomRoute Name="Default-3-Singleton" Url="api/{class}/{operation}/{id:int}"/>
+    <CustomRoute Name="Default-4-Default" Url="api/{class}/{id:int}"/>
+    <CustomRoute Name="Default-5-Any" Url="api/{class}/{operation}"/>
+  </CustomRoutes>
+</Routes>
+```
+
+### Route Ordering
+
+Route ordering is important; the `CustomRouteConfiguration` will order routes alphabetically. If you wish to add routes that are applied ahead of QBO's default routes, ensure your route name precedes the word 'Default' (e.g 'Custom-*'. If you wish your custom routes to be applied after QBO's default routes, ensure your route name succeed the word 'Default' (e.g. 'Post-*').
 
 ### Singleton operations
 
