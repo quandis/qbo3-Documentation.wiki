@@ -49,16 +49,16 @@ Quandis uses a Visual Studio SQL Project (`.sqlproj`) to manage the QBO database
 
 As of this post, the `qbo.DB` solution includes 4 projects:
 
-* qbo.Standard: this contains the core tables required for all QBO installation
-* qbo.Mortgage: this references qbo.Standard, and includes mortgage industry related tables
-* qbo.Debt: this reference qbo.Standard, and includes debt industry related tables
-* qbo.Credit: this references qbo.Standard, and included credit reporting related tables
+* `qbo.Standard`: this contains the core tables required for all QBO installation
+* `qbo.Mortgage`: this references `qbo.Standard`, and includes mortgage industry related tables
+* `qbo.Debt`: this reference `qbo.Standard`, and includes debt industry related tables
+* `qbo.Credit`: this references `qbo.Standard`, and included credit reporting related tables
 
-Installing qbo.Mortage will include all qbo.Standard components.
+Installing `qbo.Mortage` will include all `qbo.Standard` components.
 
 #### To set up a QBO database:
 
-* Open the qbo.DB solution
+* Open the `qbo.DB` solution
 * Right-click on the desired theme (QBO, typically), and choose Preview or Publish
   * follow the publish wizard to connect to your target database
   * enter the locations for the files to be created for the various file groups (see below)
@@ -66,7 +66,7 @@ Installing qbo.Mortage will include all qbo.Standard components.
 
 #### File groups
 
-Large QBO installations can push a SQL server pretty hard. To optimize performance, Quandis has created several FileGroups to help manage SQL Server's performance. In a PROD environment, the files for each file group should be on a different physical drive.  For a DEV environment, this is far less important. However, the QBO schema will create the file groups, regardless of environment. The SQL projects in the qbo.DB solution will prompt you for a physical location for the files in each of the file groups that the schema will create. 
+Large QBO installations can push a SQL server pretty hard. To optimize performance, Quandis has created several `FileGroups` to help manage SQL Server's performance. In a PROD environment, the files for each file group should be on a different physical drive.  For a DEV environment, this is far less important. However, the QBO schema will create the file groups, regardless of environment. The SQL projects in the `qbo.DB` solution will prompt you for a physical location for the files in each of the file groups that the schema will create. 
 
 * For a DEV installation, you are welcome to place all the files on the same drive.
 * For a PROD installation, strongly consider specifying a separate physical drive for each file group
