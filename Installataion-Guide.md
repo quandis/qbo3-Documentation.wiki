@@ -168,10 +168,10 @@ This file determine where document images are saved. This must always be customi
 
 Typically, you should include:
 
-* An 'Internet' file object for reading files over HTTP
-* A 'Database' file object if you wish to copy data files to your data server for access by the SQL engine or SSIS
+* An `Internet` file object for reading files over HTTP
+* A `Database` file object if you wish to copy data files to your data server for access by the SQL engine or SSIS
 * A file object that implements the `IAppend` interface to support scratchpad space for user uploads
-* A 'permanent' repository such as Amazon S3, Google Drive, or your corporate SAN for user created images
+* A permanent repository such as Amazon S3, Azure Storage, Google Drive, or your corporate SAN for user created images
 
 #### MailOutbound.config
 
@@ -186,7 +186,7 @@ The Queue Service is a Windows services that handles all asynchronous processing
   * the service will read the same configuration files you set up for IIS
   * you may optionally top the Word Wide Web Publishing Service
 
-The `qbo.QueueService.exe.config` file must be modified to point to the web.config file that you configured for the web site.
+The `qbo.QueueService.exe.config` file must be modified to point to the `web.config` file that you configured for the web site.
 
 ### Verifying Installation
 
@@ -201,6 +201,6 @@ A given installation may be verified from Design > Specifications, Application >
 
 * Ensure Web Management Service is installed and running on your target web server
   * Ensure it has permission to execute `runCommands`: see qbo3 > Public > qbo3.Powershell.targets
-* Ensure {website}/Config/Setup.ps1 is run to set permission on the web root for error handling and configuration monitoring
+* Ensure `{website}/Config/Setup.ps1` is run to set permission on the web root for error handling and configuration monitoring
   * The `qbo3.Powershell.targets PsSetup` target handles this by calling `MSDeploy runCommand`
 * Ensure `{website}/Config/ConnectionStrings.config` has a valid connection string to a QBO database
