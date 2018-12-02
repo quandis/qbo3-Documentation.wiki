@@ -37,6 +37,32 @@ Below are the standard routes that are part of the core QBO configuration:
 
 Route ordering is important; the `CustomRouteConfiguration` will order routes alphabetically. If you wish to add routes that are applied ahead of QBO's default routes, ensure your route name precedes the word 'Default' (e.g 'Custom-*'. If you wish your custom routes to be applied after QBO's default routes, ensure your route name succeed the word 'Default' (e.g. 'Post-*').
 
+### Queue routes
+
+```
+api/{class}/queue/{operation}
+```
+
+This will queue a method signature `{class}/{operation}` to a queue. Optional parameters include:
+
+- Queue: name of the queue to use; defaults to `DefaultQueue`
+
+### Parent routes
+
+```
+api/{Object}/{ObjectID:int}/{class}/{operation}
+```
+
+Parent routes are typically used to invoke a `Search` or `List` operation for a generic object against a parent. Examples include:
+
+```
+api/Organization/12345/Attachment/Search
+api/Loan/23456/Message/Search
+api/Decision/34567/DecisionStep/Search
+```
+
+This pattern simply translates the method signature to `{class}/{operation}?Object={Object}&ObjectID={ObjectID}`.
+
 ### Singleton operations
 
 ```
@@ -48,17 +74,43 @@ This will invoke a method signature equivalent to `{class}/{operation}?ID={id}&{
 ### Default routing
 
 ```
-api/{class}/{operation}?{parameters}
+api/{class}/{id:int}?{parameters}
 ```
 
-This will invoke a method signature equivalent to `{class}/{operation}?{parameters}`.
+Depending on the HTTP Method, this will:
+
+* GET: invoke {class}/Summary?ID={id}&{parameters}
+* DELETE: invoke {class}/Delete?ID={id}&{parameters}
+* PATCH: invoke {class}/Save?ID={id}&{parameters}
+* POST: invoke {class}/Save?ID={id}&{parameters}
+* PUT: invoke {class}/Save?ID={id}&{parameters}
+
+### Any
+
+```
+api/{class}/{operation}
+```
+
+This is a hook to invoke any QBO operation via a RESTful syntax where all parameters are part of the query string or form post.
 
 ### Aliasing
 
 Aliases of QBO classes can be implement with custom routes, and include standard parameters. For example, the `Process` class might be used to manage Projects, using a custom route:
 
 ```
-api/projects
+<CustomRoute Name="Projects" Url="projects/{operation}" MethodSignature="Process/{operation}"/>
+```
+
+## Pluralizing a QBO object
+
+The decision to make RESTful URLs from nouns that are singular or plural is a [bit](https://stackoverflow.com/questions/6845772/rest-uri-convention-singular-or-plural-name-of-resource-while-creating-it) of a [religious](https://github.com/kubernetes/kubernetes/issues/18622) [war](https://blog.mwaysolutions.com/2014/06/05/10-best-practices-for-better-restful-api/). The [W3C REST protocol](https://www.w3.org/2001/sw/wiki/REST) does not dictate best practice either way.
+
+QBO was created in part with code generators, for which abstracting the correct English plural of a given class was annoying at best.  Thus, we chose to make our SQL tables, their identity and label columns, matching class names and web endpoint singular.
+
+If you prefer plural, you can easily use custom routes to enable them. For example, if you wish to access the `Attachment` module via a `documents` endpoint:
+
+```
+<CustomRoute Name="Documents" Url="documents/{operation}" MethodSignature="Attachment/{operation}"/>
 ```
 
 ## Deviations from strict RESTful conventions
