@@ -117,9 +117,13 @@ If you prefer plural, you can easily use custom routes to enable them. For examp
 
 ## Deviations from strict RESTful conventions
 
-### Patch
+### Post
 
-The standard POST operation (`/{class}/{id}`) will invoke QBO's `Save` method, which is equivalent of a RESTful `PATCH` instead of `POST`. This means that if a client POST omits a property from the target class, the property will remain unchanged, instead of NULLed. If the client intends to NULL a property, they should POST the property with no value.  For example:
+`POST` is supposed to create a new record. QBO deviated from this; if you `POST` with a valid identifier, this acts as a `PUT` (database `UPDATE` statement).
+
+### Patch and Post
+
+The standard `POST` operation (`/{class}/{id}`) will invoke QBO's `Save` method, which is equivalent of a RESTful `PATCH` instead of `POST`. This means that if a client POST omits a property from the target class, the property will remain unchanged, instead of NULLed. If the client intends to NULL a property, they should POST the property with no value.  For example:
 
 ```
 // This will update a Contact's FirstName and LastName, but leave the MiddleName alone
