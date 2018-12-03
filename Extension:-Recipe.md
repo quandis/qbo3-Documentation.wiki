@@ -1,13 +1,20 @@
-The Recipe plugin allows power users to chain multiple QBO method calls into a single transaction.
+The `Recipe` plugin allows power users to chain multiple QBO method calls into a single transaction.  The results from each QBO call are used for subsequent calls thus allowing you to chain your QBO methods without the overhead of a workflow.
 
-Use case - chaining multiple calls to retrieve data from MSP and post a payment.
+## Use case
+Chaining multiple calls to retrieve data from MSP and post a payment.
 *  LoanSelect call to MSP to gather up to date info
 *  Post payments to approved payment gateway provider
 *  Generate a message on the loan indicating that a payment was made
 
-The results from each QBO call are used for subsequent calls thus allowing you to chain your QBO methods without the overhead of a workflow.
+## Service configuration
+To create a `Recipe` create a Service entry whereby each step is a QBO method call you want to make.  The steps can be setup to return DataSet, DataReader, XmlReader or an Object.  The results from each step are used by subsequent calls to perform operations.  The following items are required in your service configuration:
 
-A recipe can be configured using a Service entry whereby each step is a QBO method.  Each step can be setup to return a DataSet, DataReader, XmlReader or an Object.
+* Name: Name of recipe
+* Plugin Type: qbo.Application.Services.Recipe, qbo.Application
+* Request Method: QBO method call along with parameters being passed to it
+* Return Type: Able to handle DataSet, DataReader, XmlReader or an Object. Void can be used since the plugin reviews the method and invokes the operation accordingly
+
+
 
 The following example chains 2 methods to return a person record and then use that information to create a message. 
 
