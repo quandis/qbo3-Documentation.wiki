@@ -7,7 +7,7 @@ Use case - chaining multiple calls to retrieve data from MSP and post a payment.
 
 The results from each QBO call are used for subsequent calls thus allowing you to chain your QBO methods without the overhead of a workflow.
 
-A recipe can be configured using a Service entry whereby each step is a QBO method.
+A recipe can be configured using a Service entry whereby each step is a QBO method.  Each step can be setup to return DataSet, DataReader, XmlReader or an Object.
 
 The following example chains 2 methods to return a person record and then use that information to create a message. 
 
