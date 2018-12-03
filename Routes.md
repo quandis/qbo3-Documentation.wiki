@@ -7,6 +7,8 @@ POST /Message/Message.ashx/Send?To=someone@acme.com&Subject=Hello World
 POST /Message/Message.ashx/Delete?ID=1
 ```
 
+> The examples in this page include query string parameters for brevity. The core `QboRouteHandler` class supports form encoded parameters as well. Sensitive data should always be passed as part of the request body, and not the query string.
+
 Custom routes can be used to support a standard RESTful API, like this:
 
 ```
