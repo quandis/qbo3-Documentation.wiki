@@ -12,7 +12,24 @@ When implementing your class, consider whether to:
 
 ## Stock Quote example
 
-The [AlphaVantage](https://github.com/quandis/qbo3-Documentation/blob/master/acme.Financial/src/server.Acme.Financial/AlphaVantage.cs) plugin obtains stock quotes from [AlphaVantage.co](https://www.alphavantage.co/). It's key method is `InvokeAsync`:
+The [AlphaVantage](https://github.com/quandis/qbo3-Documentation/blob/master/acme.Financial/src/server.Acme.Financial/AlphaVantage.cs) plugin obtains stock quotes from [AlphaVantage.co](https://www.alphavantage.co/). 
+
+Starting out, we have:
+
+```
+namespace server.Acme.Financial
+{
+	public class AlphaVantage : AbstractService
+	{
+	}
+}
+```
+
+Note that in our example, we derived from `AbstractService` instead of implementing `IService` directly; this allows use to leverage some sugar for accessing credentials and such.
+
+Both the `AbstractService` and `IService` interface are defined in the `qbo3.Application` NUGET package, available from `https://nuget.quandis.net/nuget`.
+
+To implement the `AbstractService`, we need to override the `InvokeAsync` method:
 
 ``` csharp
 public override async Task<IServiceResult> InvokeAsync(IDictionary<string, object> parameters)
