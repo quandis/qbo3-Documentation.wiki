@@ -16,7 +16,7 @@ The [AlphaVantage](https://github.com/quandis/qbo3-Documentation/blob/master/acm
 
 Starting out, we have:
 
-```
+``` csharp
 namespace server.Acme.Financial
 {
 	public class AlphaVantage : AbstractService
@@ -85,7 +85,30 @@ The AlphaVantage service provides multiple functions: TIME_SERIES_INTRADAY, TIME
 /Organization/StockQuote?Symbol=MSFT
 ```
 
+> The naming here ties to a QBO module (`Organization`) and follows QBO conventions of Pascal-casing operations and parameters.
 
+To enable the plugin to handle each of these operations, we can leverage the `ServiceConfig.Name` property:
+
+``` csharp
+string timeSeries;
+switch (ServiceConfig.Name)
+{
+	case "StockIntraDay":
+		timeSeries = "TIME_SERIES_INTRADAY";
+		break;
+	case "StockDaily":
+		timeSeries = "TIME_SERIES_DAILY";
+		break;
+	case "StockWeekly":
+		timeSeries = "TIME_SERIES_WEEKLY";
+		break;
+	default:
+		timeSeries = "GLOBAL_QUOTE";
+		break;
+}
+// Construct the URL from our parameters and configuration.
+var url = string.Format(ApiUrl, ApiKey, timeSeries, parameters.GetEntry<string>("Symbol"));
+```
 
 
 ## `IService` Inteface Properties
@@ -93,4 +116,40 @@ The AlphaVantage service provides multiple functions: TIME_SERIES_INTRADAY, TIME
 |Property|Description|
 |-|-|
 |ServiceConfig|A `qbo.Application.Configuration.Service` configuration section containing power user-configured properties.|
-|Parent|A QBO `AbstractObject` from which the `IService` plugin is being invoked.|
+|Parent|A QBO `AbstractObject` from which the `IService` plugin is being invoked. This property is set on the `IService` after instantiation.|
+
+## `AbstractService` Properties
+
+In addition to the `IService` properties, `AbstractService` provides the following:
+
+|Property|Description|
+|-|-|
+|CredentialCache|A .NET `System.Credential.CredentialCache` from which the plugin may request credentials managed by QBO.|
+|RequestTransform|A `XslCompiledTransform` based on `ServiceConfiguration.RequestTransform`.|
+|ResponseTransform|A `XslCompiledTransform` based on `ServiceConfiguration.ResponseTransform`.|
+
+## `ServiceConfig` Properties
+
+The `ServiceConfig` property is how `IService` plugins are bound to QBO-based routes. These configuration items can be set via the UI, API calls or as part of setup packages. The configuration properties include:
+
+|Property|Description|
+|-|-|
+|Name|Name of the operation to bind the plugin to. In the example above, Organization/StockDaily binds to a `Service` configuration entry named `StockDaily`.|
+|Type|Common assembly name of the class implementing the `IService`; this is used to load the assembly via reflection.|
+|ReturnType|The type of object returned in `IServiceResult.Result` by the `IService.InvokeMethodAsync`. Options include `DataSet`, `DataReader`, `XmlReader`, `Object`, `Collection`, `Scalar` and `Void`.|
+|RequestMethod|The method signature that the plugin may optionally use to gather data from QBO.|
+|RequestTransform|Path to an XSLT that may optionally be used to transform request data.|
+|ResponseMethod|The method signature that the plugin may optionally use to push resulting data into QBO.|
+|ResponseTransform|Path to an XSLT that may optionally be used to transform response data.|
+|EndPoint|Optionally used by the plugin to identify the Web API endpoint being called. This is particularly useful when endpoints change between UAT and PROD environments.|
+|Async|If true, QBO queues a callback to be executing when End{Operation} is invoked. This is useful for very long runnig operations, like requests that invoke human interaction. QBO workflow steps that invoke an async `IService` will not be completed until the End{Operation} is invoked.|
+|RequireStream|If true, the `IDictionary(string, object) parameters` passed to the plugin will include the `Request` and `Response` streams if the `IService` is invoked via the web (as opposed to a queued message).|
+|CompleteStep|If true, a child `Service` will mark a parent `AbstractServiceRequest` step completed, triggering any async callbacks.|
+|LogData|Optionally used by the `IService` plugin to trigger the logging of data.|
+|Repeatable|Used by `AbstractServiceRequest` to control whether multiple requests may be made on the same parent object.|
+|AllowInheritance|Optionally used by plugins to determine whether QBO objects created should be created using `Parent.InheritedUser` or `Parent.User`. If true, `InheritedUser` bypasses permissions checks, since QBO enforces a permissions check prior to calling the `IService` in the first place.|
+|Steps|Child `IService` operations that can be made in relation to the `IService` current operation. See below for more details.|
+
+
+
+
