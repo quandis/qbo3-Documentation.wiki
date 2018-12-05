@@ -18,7 +18,7 @@ The QBO framework evaluates a method signature via a waterfall evaluation. Given
 
 To create a new statement-based method signature `Contact/MyCustomStatement` class:
 
-```
+``` http
 POST /Application/ObjectConfgiruation.ashx/StatementEdit
 Table=Contact
 &Name=MyCustomStatement
