@@ -48,7 +48,7 @@ Contact/Search?LastName=Patr%&ContactTemplateID=&Status=Valid&Status=Invalid
 
 will generate this SQL:
 
-```
+``` sql
 SELECT * FROM Contact WHERE LastName LIKE 'Patr%' AND Status IN ('Valid', 'Invalid')
 ```
 
@@ -56,7 +56,7 @@ SELECT * FROM Contact WHERE LastName LIKE 'Patr%' AND Status IN ('Valid', 'Inval
 
 Given the `Contact` table's foreign keys include `ParentContactID` (key to `Contact.ContactID`) and `ContactTemplateID` (key to `ContactTemplate.ContactTemplateID`), we often do the following:
 
-```
+``` sql
 SELECT
     Contact.ContactID, ...
     ParentContact.Contact AS ParentContact, ...
@@ -73,7 +73,7 @@ Abstractly, this pattern includes:
 
 You may construct a `Statement.Query` like this:
 
-```
+``` sql
 SELECT {Select.ForeignKey} FROM {From.ForeignKey}
 ```
 
@@ -83,19 +83,19 @@ and `SqlPattern` will replace `{Select.ForeignKey}` with the list of columns fol
 
 A nice feature of the `SqlPattern` class is automatic creation of `IN` clauses for dimensions. For example, we may want to display all contacts in New England:
 
-```
+``` sql
 ... WHERE State IN ('ME', 'MA', 'NH', 'VT', 'CT', 'RI') ...
 ```
 
 This can be done over the wire with:
 
-```
+``` sql
 Contact/Search?State=ME,MA,NH,VT,CT,RI
 ```
 
 However, there are use cases where we want similar string substitution but are not using dimensions. An example is leveraging SQL's `OPENROWSET()` function to read Excel files; it does not allow use of variables to identify a file path.
 
-```
+``` sql
 -- This is not valid TSQL
 DECLARE @FileName nvarchar(50) = 'MyTestFile.xlsx'
 SELECT * FROM OPENROWSET('Microsoft.ACE.OLEDB.12.0', 'Excel 12.0;Database=' + @FileName + ';HDR=Yes', 'SELECT * FROM [Sheet1$]') 
@@ -103,7 +103,7 @@ SELECT * FROM OPENROWSET('Microsoft.ACE.OLEDB.12.0', 'Excel 12.0;Database=' + @F
 
 In such cases, we can use literal substitution with `{Param.{ParamName}}`.  For example:
 
-```
+``` sql
 SELECT * FROM OPENROWSET('Microsoft.ACE.OLEDB.12.0', 'Excel 12.0;Database={Param.FileName};HDR=Yes', 'SELECT * FROM [Sheet1$]')
 ```
 
@@ -119,7 +119,7 @@ ImportForm.ashx/Search?ImportFormTemplateID=22&XmlData.MyCustomField=SomeValue&O
 
 This would generate a SQL clause like this:
 
-```
+``` sql
 SELECT ...
 FROM ImportForm WITH (NOLOCK)
  ...
@@ -150,19 +150,19 @@ In designing these patterns, some tricky issues with inherited classes arose. Fo
 
 In a configuration file, if a query is marked with Cascade="true", the SQL statement will be built from all non-abstract classes. For example, Abstract.config defines the basic structure of an Insert statement as:
 
-```
+``` sql
 INSERT INTO {Table} ({Select.Insert}) VALUES ({From.Insert}) SELECT SCOPE_IDENTITY() AS {Table}ID
 ```
 
 For a non-derived class like Contact, this will produce:
 
-```
+``` sql
 INSERT INTO Contact (Contact, FirstName, LastName, ...) VALUES (@Contact, @FirstName, @LastName, ...) SELECT SCOPE_IDENTITY() AS ContactID
 ```
 
 For a `Process`-derived class like `SkipTrace`, this will produce:
 
-```
+``` sql
 INSERT INTO Process (Process, ...) VALUES (@Process, ...) SELECT SCOPE_IDENTITY() AS ProcessID
 INSERT INTO SkipTrace (SkipTrace, ..., ProcessID) VALUES (@SkipTrace, ..., SCOPE_IDENTITY()) SELECT SCOPE_IDENTITY() AS SkipTraceID
 ```
@@ -177,7 +177,7 @@ An entire statement can be omitted from the formatted results by configuring the
 
 will result in:
 
-```
+``` sql
 UPDATE Process SET Status=@Status WHERE ProcessID IN (SELECT ProcessID FROM SkipTrace WHERE SkipTraceID IN (18))
 UPDATE SkipTrace SET SubjectFound=@SubjectFound WHERE SkipTraceID IN (18)
 ```
@@ -190,21 +190,22 @@ However, if there are no columns specified for the SkipTrace table:
 
 will result in:
 
-```
+``` sql
 UPDATE Process SET Status=@Status WHERE ProcessID IN (SELECT ProcessID FROM SkipTrace WHERE SkipTraceID IN (18))
 ```
 
 Likewise, if there are no columns specified for the Process table:
 
-```
+``` sql
 /SkipTrace/Update?SubjectFound=1/1/2012&ID=18
 ```
 
 will result in:
 
-```
+``` sql
 UPDATE SkipTrace SET SubjectFound=@SubjectFound WHERE SkipTraceID IN (18)
 ```
+
 #### Statement Caching
 
 Statements support query output caching, particularly useful for dashboard or other "expensive" queries. Caching only applies to statements with a `ReturnType` of `DataSet`; caching is ignored for a `DataReader` or `XmlReader`. Strictly speaking, caching in this case refers to persisting a copy of a `DataSet` in cache on a web server, so that subsequent requests don't re-query the database for the information.
@@ -225,7 +226,7 @@ Statement properties that apply to caching are:
 |CacheDuration|yes|Number of seconds to cache.|
 |CacheKey|optional|Specify extranet group caching requirements such as `{OrganizationID}`, `{SystemRoleID}`, or combinations like `{OrganizationID}_{SystemRoleID}`.|
 
-QBO3 extranet security requirements mandate some unusual requirements for caching data output. Because the same basic query may return drastically different results based on a `UserID`, it is often inappropriate to return the same cached `DataSet` for all users. On the other hand, caching a `DataSet` for every user does not exactly lighten the load on the servers overall. Breaking down most practical requirements, there is typically a need to cache a `DataSet` for a set of users, where the set is defined by an `Organization`, `SystemRole`, or some other such group. 
+QBO's extranet security requirements mandate some unusual requirements for caching data output. Because the same basic query may return drastically different results based on a `UserID`, it is often inappropriate to return the same cached `DataSet` for all users. On the other hand, caching a `DataSet` for every user does not exactly lighten the load on the servers overall. Breaking down most practical requirements, there is typically a need to cache a `DataSet` for a set of users, where the set is defined by an `Organization`, `SystemRole`, or some other such group. 
 
 This is where the `CacheKey` settings is needed. If no `CacheKey` is defined, the `DataSet` will be cached for all users in the same manner. However, the `CacheKey` may contain a string with a group identity column (e.g `OrganizationID`, `SystemRoleID`, `BrokerID`, etc.). If such a pattern exists in the cache key, it will be replaced with the first such group the logged in user has access to. More precisely:
 
@@ -253,13 +254,13 @@ The `SqlPattern` class supports the concept of `Filters` which can be used to si
 
 All classes can leverage Abstract.config's 'Search' statement, which looks something like:
 
-```
+``` sql
 SELECT ... FROM {From.ForeignKey} WHERE {Where.Basic} {Extranet.Default} ORDER BY {OrderBy.Parameters}
 ```
 
 We can narrow this result set by defining a filter called "Active" like this:
 
-```
+``` sql
 <Filter Name="Active" Clause="{Table}.UpdatedDate > '1/1/2001'"/>
 ```
 
@@ -292,13 +293,13 @@ In this case, one can simplify the parameters passed to a query by:
 
 So, the generic Search statement is changed to:
 
-```
+``` sql
 SELECT ... FROM {From.ForeignKey} WHERE {Where.Basic} AND {Where.Filters} {Extranet.Default} ORDER BY {OrderBy.Parameters}
 ```
 
 Taking the Smart Worklist Member class as an example, we can define the following filters:
 
-```
+``` xml
 <Filter Name="Active" Clause="SmartWorklist.CompletionDate IS NULL AND SmartWorklist.CancelledDate IS NULL"/>
 <Filter Name="Pending" Clause="SmartWorklistMember.StartDate IS NULL AND ... AND SmartWorklistMember.SkipDate IS NULL"/>
 <Filter Name="Started" Clause="SmartWorklistMember.StartDate IS NOT NULL AND ... AND SmartWorklistMember.SkipDate IS NULL"/>
@@ -318,7 +319,7 @@ SmartWorklistMember/Search?AssignedPersonID=1&SqlFilters=Active,Started
 
 If you want to apply the `Active` filter by default, you may define the "default" `SqlFilters` used by a query with a `Parameter`:
 
-```
+``` xml
 <Statement Name="Search">
  <Parameters>
    <Parameter Name="SqlFilters" DbType="String" Value="Active"/>
@@ -343,7 +344,7 @@ SmartWorklistMember/Search?AssignedPersonID=1&SqlFilters=
 
 If a `Filter` includes `Parameters`, and each of the specified parameters is present in the dictionary of parameters, a `{Where.Basic}` clause will automatically include a parameter. This is useful in situation where you wish to join to data is that is not part of the `{From.ForeignKey}` clause. For example:
 
-```
+``` xml
 <Filter Name="InDecisionID" Clause="{Table}.{Table}ID IN (SELECT ObjectID FROM DecisionStep WHERE DecisionID = @InDecisionID AND Object = '{Table}')" Parameters="InDecisionID" />
 ```
 
@@ -355,7 +356,7 @@ ImportForm/Search?InDecisonID=2401
 
 will result in a WHERE clause that includes:
 
-```
+``` sql
 WHERE ... AND ImportForm.ImportFormID IN (
   SELECT ObjectID FROM DecisionStep WHERE DecisionID = @InDecisionID AND Object = '{Table}'
 )
@@ -363,7 +364,7 @@ WHERE ... AND ImportForm.ImportFormID IN (
 
 From a performance perspective, this is preferable to:
 
-```
+``` sql
 WHERE ...
   AND (@InDecisionID IS NULL OR ImportForm.ImportFormID IN (
     SELECT ObjectID FROM DecisionStep WHERE DecisionID = @InDecisionID AND Object = '{Table}'
@@ -378,7 +379,7 @@ When building complex `WHERE` clauses, it is preferable to build statements with
 
 `AbstractObject.config` contains some standard, useful filters.
 
-```
+``` xml
 <!-- Limit results matching a linked record -->
 <Filter Name="LinkedFrom" Clause="{Table}.{Table}ID IN (SELECT LinkedObjectID FROM ObjectLink WHERE ObjectLink = @LinkedFrom)" Parameters="LinkedFrom" />
 <Filter Name="LinkedTo" Clause="{Table}.{Table}ID IN (SELECT PrimaryObjectID FROM ObjectLink WHERE ObjectLink = @LinkedTo)" Parameters="LinkedTo" />
@@ -418,7 +419,7 @@ When specifying date-based dimensions (such as `CreatedDate`), the `Dashboard` s
 
 The `Dashboard` statement will pass these parameters to `dbo.TimeDimensionInterval(start, end, ticks)` to produce a table containing a row of each date range. Examples:
 
-```
+``` sql
 SELECT * FROM dbo.TimeDimensionInterval('1/1/2014', '2/1/2014', 50) 
 -- Less than 50 days, so days are returned
 
@@ -502,7 +503,7 @@ Loan/SmartSearch?SmartSearch=Smith 123 Main Street
 
 You can configure customized search terms. For example, assume we wanted to allow searching by an investor loan number (Loan.InvestorLoanID). From Design > Configuration > Modules > Loan, click on the Search Terms tab and create a new term like this:
 
-```
+``` sql
 SELECT 
  Loan.LoanID, -- This is the ID of a matching Loan row
  Term.Row, -- This tells us which term was matched
@@ -521,7 +522,7 @@ WHERE
 
 Let's assume we wish to allow a user to search for a loan by a title committment number (Title.CommittmentNumber):
 
-```
+``` sql
 SELECT 
  Loan.LoanID, 
  Term.Row, 
@@ -542,7 +543,7 @@ WHERE
 
 Now our title users are very happy; they can search by loan number or committment number. However, our non-title users are now annoyed, because the committment numbers happen to look a lot like loan numbers. For example, you may have a Loan # 987654321 and a Title # 987654321.  Both will show up in the search results, though the InvestorLoanID will be weighted higher than the Title.  One can require a user to provide a hint in order to trigger a search term by changing the WHERE clause a bit:
 
-```
+``` sql
 WHERE 
  Term.Words = 1 -- For CommittmentNumber, we don't need to try to match terms that have spaces
  AND ISNULL(Term.HintTerm, 'Other') = 'Title'
@@ -652,7 +653,7 @@ Though a series of pipes, levers, and valves, setting an `IService` configuratio
 
 The Valuation configuration section contains a `Service` entry along these lines:
 
-```
+``` xml
 <Service Name="LPSAppraisal"
     Type="qbo.Service.QDS.QDSExchange, qbo.Service.QDS"
     ReturnType="Object"
@@ -755,7 +756,7 @@ Normally, async code should simply call `EndInvoke(operation, parameters)`. Adva
 
 To invoke an async method, you should call `BeginInvoke(operation, parameter, callback)`, where the callback is a `MethodSignature`. For example, the `DecisionStep` class will invoke any async operations with a callback to `DecisionStep.Complete`, as follows:
 
-```
+``` csharp
 if (item.Configuration.IsAsync(DecisionStepTemplate.Operation))
 {
   item.BeginInvoke(DecisionStepTemplate.Operation, parameters, new MethodSignature(string.Format("DecisionStep/Complete?ID={0}", ID)));
@@ -782,7 +783,7 @@ Any QBO3 generic method you implement that may be a long-running transaction can
 
 The `ImportFile/Import` method uses an `ImportFileQueueEngine` plugin to queue `ImportFileQueue` records for processing. When all `ImportFileQueue` records have been processed, the `Import` method can be considered to be complete.
 
-```
+``` csharp
 [DbVoidMethod(Async=true)]
 public void Import(IDictionary<string, object> parameters)
 {
@@ -922,7 +923,7 @@ For each AbstractObject-derived class, there will be corresponding configuration
 
 The configuration file follows this pattern:
 
-```
+``` xml
 <?xml version="1.0"?>
 <{Table} Table="{Table}" Type="qbo.{Namespace}.{Table}Object, qbo.{Namespace}" BaseTransform="Templates/{Namespace}/">
  <Statements>
@@ -944,7 +945,7 @@ Javascript class libraries are used to communication with the server using AJAX 
 
 Each javascript class library should extend the qbo3.AbstractObject class, overriding the options.url to point to the appropriate HttpHandler.
 
-```
+``` javascript
 // Attachment class.
 qbo3.AttachmentObject = new Class({
   Extends: qbo3.AbstractObject,
@@ -964,7 +965,7 @@ qbo3.MessageObject = new Class({
 
 Once the javascript file has been created, the `Application/Config/Javascript.config` file should be modified to include the new javascript:
 
-```
+``` xml
 <?xml version="1.0"?>
 <Javascript UseMinified="false">
   <Scripts>
@@ -1016,5 +1017,6 @@ QBO's core framework includes the following interfaces:
 
 |Extension|Description|
 |-|-|
+|[IService](https://github.com/quandis/qbo3-Documentation/wiki/Extension:-IService)|Walkthough of creating a basic `IService` plugin.|
 |[SqlService](https://github.com/quandis/qbo3-Documentation/wiki/Extension:-SqlService)|Read and/or write data on remote databases.|
 |[Recipe](https://github.com/quandis/qbo3-Documentation/wiki/Extension:-Recipe)|Wrap multiple QBO methods into a single transaction.|
