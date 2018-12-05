@@ -103,7 +103,7 @@ The Import module's `BatchEngine` supports executing QBO method signatures by up
 
 QBO's queuing infrastructure provides a special queue, implemented as a SQL table, to allow SQL statements to cause method signatures to be invoked.
 
-```
+``` sql
 -- Geocode contacts that are missing a latitude or longitude
 INSERT INTO ObjectQueue (ClassName, Operation, Attributes, ObjectQueue, Queue, QueuedDate)
 SELECT 'Contact', 'Geocode', 'ID=' + ContactID, 'Geocoding ' + Contact, 'DefaultQueue', GETDATE()
@@ -123,13 +123,13 @@ WHERE DATEDIFF(DAYS, LastPaymentDate, GETDATE()) >= 90
 
 Throughout the rest of this documentation, method signatures will typically use:
 
-```
+``` http
 {ClassName}/{Operation}?{Parameters}
 ```
 
 rather than the web-specific: 
 
-```
+``` http
 {Module}/{ClassName}.ashx/{Operation}?{Parameters}
 ```
 
@@ -159,7 +159,7 @@ These may be extended via the UI from Design > Configuration > Modules > Person 
 
 From Design > User Accounts > {User}, the Keys tab will allow administrators to create, activate and deactivate custom ApiKeys, and limit their access to specific IP addresses and date ranges. Once created, an ApiKey can be used from code:
 
-```
+``` csharp
 public void LoginWithApiKey()
 {
 	// Perform a PersonSearch.
@@ -178,7 +178,7 @@ public void LoginWithApiKey()
 
 Basic authentication may be used as follows:
 
-```
+``` csharp
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -219,7 +219,7 @@ namespace qbo.Sample
 
 QBO supports formatting data as XHTML, XML, or JSON. By default, most method signatures invoked via the web tier respond with XHTML format to support the out-of-the-box QBO UI. For example, `/Contact/Organization.ashx/Search?State=CA` will return XHTML to render search results for all Organization records in California.
 
-```
+``` http
 /Contact/Organization.ashx/Search?State=CA&Output=Xml -- get XML output
 /Contact/Organization.ashx/Search?State=CA&Output=Json -- get JSON output
 /Report/Excel.ashx/Organization/Search?State=CA -- get Excel output
@@ -253,7 +253,7 @@ It is possible for the Summary statement to return too much information. By defa
 
 Examples:
 
-```
+``` http
 -- this will not include Property
 /Mortgage/Loan.ashx/Summary?ID=1&AncestorDepth=0 
 -- this will include children but not grand children (e.g. Decision but not DecisionStep)
@@ -270,14 +270,14 @@ When calling Each QBO class implements a `Save` endpoint, as well as `Insert` an
 
 These method signatures achieve the same result - update ContactID 1 with a LastName of 'Doe Smith':
 
-```
+``` http
 Contact/Save?ID=1&LastName=Doe Smith
 Contact/Update?ID=1&LastName=Doe Smith
 ```
 
 These method signatures achieve the same result - insert a new contact named Jane Doe:
 
-```
+``` http
 Contact/Save?FirstName=Jane&LastName=Doe
 Contact/Insert?FirstName=Jane&LastName=Doe
 ```
@@ -286,7 +286,7 @@ Contact/Insert?FirstName=Jane&LastName=Doe
 
 Third party data sources may identify unique keys to QBO by using a `SubscriberID` property.
 
-```
+``` http
 Contact/Save?FirstName=Jane&LastName=Doe Smith&SubscriberID=www.acme.com-Customer-12345
 ```
 
@@ -319,7 +319,7 @@ where:
 
 Create a `Contact/AutoBindBySSN` statement with a USSSN parameter as:
 
-```
+``` sql
 SELECT ContactID FROM Contact WHERE USSSN = @USSSN
 ```
 
@@ -331,7 +331,7 @@ Assume the following row in the Contact table:
 
 The following method signatures are equivalent: they will change `ContactID` 1's `LastName` to 'Doe Smith'
 
-```
+``` http
 Contact/Update?ID=1&LastName=Doe Smith
 Contact/Update?USSSN=123456789&LastName=Doe Smith
 ```
@@ -340,7 +340,7 @@ Contact/Update?USSSN=123456789&LastName=Doe Smith
 
 Create a `Loan/AutoBindByAgency` statement with `Agency` and `AgencyLoanID` parameters as:
 
-```
+``` sql
 SELECT LoanID FROM Loan WHERE AgencyLoanID = @AgencyLoanID AND AgencyID = (
   SELECT OrganizationID FROM Organization WHERE Organization = @Agency
 )
@@ -360,7 +360,7 @@ and
 
 The following method signatures are equivalent:
 
-```
+``` http
 Loan/Save?ID=1&UPBAmount=0
 Loan/Save?Agency=Freddie Mac&AgencyLoanID=001122334455&UPBAmount=0
 ```
@@ -371,7 +371,7 @@ Loan/Save?Agency=Freddie Mac&AgencyLoanID=001122334455&UPBAmount=0
 
 The `Save` method supports saving data in related records. Foreign key records (including parent records) can be saved by passing parameters in the format `{ForeignKey without 'ID'}_{property}`:
 
-```
+``` http
 -- Save to Loan.PropertyID
 Loan/Save?ID=1&Status=Delinquent&Property_VacancyStatus=Vacant
 
@@ -381,7 +381,7 @@ Ledger/Save?Ledger=Invoice&Payee_Company=My Favorite Client&Payee_Phone=800.555.
 
 Child records may be saved by passing parameters in the format `{Child}_{Index}_{property}`:
 
-```
+``` http
 -- Create a new Organization with a child Message
 Organization/Save?Organization=My Favorite Client&Messages_0_Message=Welcome to the jungle!
 
