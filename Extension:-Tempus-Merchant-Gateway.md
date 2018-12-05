@@ -1,5 +1,24 @@
 The Tempus Merchant Gateway plugin enables credit, credit and ACH transactions via QBO.
 
+## Payment-specific endpoints include:
+
+|Service|Endpoint|Description|
+|-|-|-|
+|CCAuthorization|`Payment/CCAuthorization`|Calls the Tempus `CCUATH` or `CCCEDIT` service.|
+|CCReverse|`Payment/CCReverse`|Calls the Tempus `CCREVERSE` service to reverse a transaction.|
+|CCVoid|`Payment/CCVoid`|Calls the Tempus `CCVOID` service to void a transaction.|
+|CCReceipt|`Payment/CCReceipt`|Call the Tempus `CCRECEIPTRETRIEVE` to fetch a transaction receipt.|
+
+## PaymentMethod-specific endpoints include:
+
+|Service|Endpoint|Description|
+|-|-|-|
+|CCSave|`PaymentMethod/CCSave`|Calls Tempus' `PPCUSTADDPAYMENTCARD`, and binds the `REPTOKEN` to a QBO `PaymentMethod` for future transactions.|
+|CCDelete|`PaymentMethod/CCDelete`|Calls Tempus' `PPDELETEPAYMENTMETHOD`, and binds the `REPTOKEN` to a QBO `PaymentMethod` for future transactions.|
+
+> `PaymentMethods` must be bound to a `Contact`-derived class (`Contact`, `Organization`, etc.) for these endpoints to work property. This enables QBO to sync a QBO `Contact` record with a Tempus `Customer` records, so that QBO `PaymentMethod` records correlate to Tempus `Customer Payment Method` records.
+
+
 ## Analysis of all four API documents
 The Repository API is mostly deals with payment method persistence, with the addition of being able to auth a card/check. All would live in qbo.PaymentMethod with their guid REPTOKEN received when a card/check is added.
 
