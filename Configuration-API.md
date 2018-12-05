@@ -400,3 +400,23 @@ This can be used with a dropdown behavior:
   <option value="">-- None --</option>
 </select>
 ```
+
+Commonly used calls include:
+
+``` http
+// Get a list of all IService plugins
+Application/ObjectConfiguration.ashx/TypeList?Type=qbo.Application.Interfaces.IService
+// Get a list of all IQueue plugins
+Application/ObjectConfiguration.ashx/TypeList?Type=qbo.Application.Interfaces.IQueue
+// Get a list of all IMethodListener plugins
+Application/ObjectConfiguration.ashx/TypeList?Type=qbo.Application.Interfaces.IMethodListener
+
+// Get a list of all IFileObject plugins
+Application/ObjectConfiguration.ashx/TypeList?Type=qbo.Attachment.Interfaces.IFileObject
+// Get a list of all IGenerator plugins
+Application/ObjectConfiguration.ashx/TypeList?Type=qbo.Attachment.Interfaces.IGenerator
+
+// Get a list of all IScore plugins
+Application/ObjectConfiguration.ashx/TypeList?Type=qbo.Score.Interfaces.IScore
+
+```
