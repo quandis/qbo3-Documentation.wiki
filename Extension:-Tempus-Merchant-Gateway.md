@@ -22,19 +22,11 @@ And therefore, for whichever we decide, make a method/endpoint for each transact
 - Tempus.CCAuth => qbo.Payment
 ...
 
-### REPTOKEN 
-
-When calling `PaymentMethod/TempusSave`, QBO will accept credit or debit card information, pass it to Tempus' `REPADDDATA` service, and store the corresponding `REPTOKEN` in PaymentMethod.AccountNumberEncrypted.  Technically, this is not an encrypted account number, but the token returned by Tempus so that QBO may remain PCI compliant.
-
-### REPCUSTIDENT
-
-When calling `Contact/TempusSave`, QBO will call Tempus' `PPCUSTADDUPDATE` service, essentially copying QBO `Contact` data to Tempus. 
-
-> This is typically not necessary unless you are using Tempus' customer portal for non-QBO use cases.
-
-### TRANIDENTGUID
-
-When calling `Payment/TempusSave`, QBO will generate a GUID to pass to Tempus' TRANIDENTGUID,and persist that same GUID to an object subscription row associated with the Payment, using the pattern `www.tempusapi.com-Payment-{Guid}`. This enables reconciling any payment transactions made in Tempus as a result of QBO API calls.
+|Tempus Term|QBO Mapping|
+|-|-|
+|REPTOKEN|When calling `PaymentMethod/TempusSave`, QBO will accept credit or debit card information, pass it to Tempus' `REPADDDATA` service, and store the corresponding `REPTOKEN` in PaymentMethod.AccountNumberEncrypted.  Technically, this is not an encrypted account number, but the token returned by Tempus so that QBO may remain PCI compliant.|
+|REPCUSTIDENT|When calling `Contact/TempusSave`, QBO will call Tempus' `PPCUSTADDUPDATE` service, essentially copying QBO `Contact` data to Tempus.|
+|TRANIDENTGUID|When calling `Payment/TempusSave`, QBO will generate a GUID to pass to Tempus' TRANIDENTGUID,and persist that same GUID to an object subscription row associated with the Payment, using the pattern `www.tempusapi.com-Payment-{Guid}`. This enables reconciling any payment transactions made in Tempus as a result of QBO API calls.|
 
 ## Repository API
 
