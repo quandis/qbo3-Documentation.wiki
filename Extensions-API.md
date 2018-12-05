@@ -6,7 +6,7 @@ The QBO API can be extended by power users or developers via:
 
 The QBO framework evaluates a method signature via a waterfall evaluation. Given a method signature call in the form:
 
-```
+``` http
 {Class}/{Operation}?{Parameters}
 ```
 
@@ -28,7 +28,7 @@ Table=Contact
 
 Once this statement has been created, the following method signatures is valid:
 
-```
+``` http
 GET /Contact/Contact.ashx/MyCustomStatement
 GET /Contact/Contact.ashx/MyCustomStatement?Output=Xml
 GET /Contact/Contact.ashx/MyCustomStatement?Output=Json
@@ -42,7 +42,7 @@ Statement may leverage several patterns implements by the QBO `SqlPattern` class
 
 The `{Where.Basic}` expression will match a method signature's `{Parameters}` to class properties, generating an appropriate `WHERE` clause:
 
-```
+``` http
 Contact/Search?LastName=Patr%&ContactTemplateID=&Status=Valid&Status=Invalid
 ```
 
@@ -113,7 +113,7 @@ SELECT * FROM OPENROWSET('Microsoft.ACE.OLEDB.12.0', 'Excel 12.0;Database={Param
 
 For tables containing XML columns (such as `ImportForm.XmlData`), the `{Where.Basic}` clause support search and order by using SQL XML expressions.
 
-```
+``` http
 ImportForm.ashx/Search?ImportFormTemplateID=22&XmlData.MyCustomField=SomeValue&OrderBy=XmlData.AnotherCustomField
 ```
 
@@ -171,7 +171,7 @@ INSERT INTO SkipTrace (SkipTrace, ..., ProcessID) VALUES (@SkipTrace, ..., SCOPE
 
 An entire statement can be omitted from the formatted results by configuring the `DbStatement` with `RequireParameters=true`. For example:
 
-```
+``` http
 /SkipTrace/Update?SubjectFound=1/1/2012&Status=Found&ID=18
 ```
 
@@ -184,7 +184,7 @@ UPDATE SkipTrace SET SubjectFound=@SubjectFound WHERE SkipTraceID IN (18)
 
 However, if there are no columns specified for the SkipTrace table:
 
-```
+``` http
 /SkipTrace/Update?Status=Found&ID=18
 ```
 
@@ -212,7 +212,7 @@ Statements support query output caching, particularly useful for dashboard or ot
 
 When a `DataSet` is saved to cached, it is stored with a dynamically created key loosely based on `{ClassName}/{Operation}_{CacheKey}?{Parameters}`. Parameters are rendered in whatever order they are passed on the query string, so the following URLs will result in different cache entries:
 
-```
+``` http
 Valuation.ashx/Dashboard?Dimension=Status,CreatedDate&SqlFilters=Active
 Valuation.ashx/Dashboard?SqlFilters=Active&Dimension=Status,CreatedDate
 ```
@@ -266,13 +266,13 @@ We can narrow this result set by defining a filter called "Active" like this:
 
 and then modifying the Search statement to include:
 
-```
+``` sql
 SELECT ... FROM {From.ForeignKey} WHERE {Where.Basic} AND {Where.Active} {Extranet.Default} ORDER BY {OrderBy.Parameters}
 ```
 
 From there, each class can use the standard `Active` filter by default, or can override the definition of `Active`. `Foreclosure` might look like this:
 
-```
+``` xml
 <Filter Name="Active" Clause="Process.DateClosed IS NULL"/>
 ```
 
@@ -308,7 +308,7 @@ Taking the Smart Worklist Member class as an example, we can define the followin
 
 At this point, one can invoke:
 
-```
+``` http
 -- everything assigned to admin@quandis.com
 SmartWorklistMember/Search?AssignedPersonID=1 
 -- everything part of an active worklist assigned to admin@quandis.com
@@ -329,7 +329,7 @@ If you want to apply the `Active` filter by default, you may define the "default
 
 This modifies the system behavior as follows:
 
-```
+``` http
 -- everything part of an active worklist assigned to admin@quandis.com
 SmartWorklistMember/Search?AssignedPersonID=1 
 -- same as above
@@ -350,7 +350,7 @@ If a `Filter` includes `Parameters`, and each of the specified parameters is pre
 
 With such a filter, the following URL will limit results to `ImportForm` records that are part of workflow with ID 2401:
 
-```
+``` http
 ImportForm/Search?InDecisonID=2401
 ```
 
@@ -397,13 +397,13 @@ Generating cubes and pivot tables in QBO is a snap. Examples are available in al
 
 The standard `Dashboard` statement handles a huge amount of work for you. It will handle N number of dimensions, and return the results as a `SQL CUBE`. You can simply invoke the following:  
 
-```
+``` http
 {ClassName}/Dashboard?Dimension={Dimension1},{Dimension2},...,{DimensionN}&{Other Parameters}
 ```
 
 #### Dashboard example: get a count of workflows by template
 
-```
+``` http
 Decision.ashx/Dashboard?Dimension=DecisionTemplateID&Output=Xml
 ```
 
@@ -483,7 +483,7 @@ The `SmartSearch` method enables Google-like searching across records based on s
 
 Assume loan #987654321 includes a John Smith living at 123 Main Street.  Calling:
 
-```
+``` http
 Loan/SmartSearch?SmartSearch=Smith 123 Main Street
 ```
 
@@ -578,7 +578,7 @@ For security reasons, it may be useful to email a user each time their password 
   * Methods: PasswordReset
   * MethodSignature: 
 
-```
+``` http
 Message/Send?Template=Password Change Email&Object=Person&ObjectID={PersonID}&ToAddress={Person}
 ```
 
@@ -592,7 +592,7 @@ When an import is successfully complete, we may wish to send an email an adminis
   * Parameters: Status=Complete
   * MethodSignature: 
 
-```
+``` http
 Message/Send?ToAddress=admin@acme.com&Subject=Import {ImportFile} Completed on {UpdatedDate}&BodyText=All
 ```
 
@@ -626,7 +626,7 @@ Please see our [IService walkthough](https://github.com/quandis/qbo3-Documentati
 
 Valuations systems can order appraisals from LPS via QDS as follows:
 
-```
+``` http
 Valuation/LPSAppraisal?ID={ValuationID}
 ```
 
@@ -639,7 +639,7 @@ An appraisal order is not an instantaneous product; it will typically be a long 
 
 From the perspective of the third party, they should be able to submit data to QBO in an easy to understand RESTful manner, like this:
 
-```
+``` http
 {some url}/Confirmation?{some parameters}
 {some url}/Message?{some parameters}
 {some url}/Product?{some parameters}
@@ -687,7 +687,7 @@ To support these classes, we created the following:
 
 Using the LCI IService plugin:
 
-```
+``` http
 -- Calling LCI directly from a QBO website with an ad-hoc user
 Contact/LCIBKSearchRead?FirstName=John&LastName=Doe&USSSN=123456789&Address=123 Main Street&City=Anywhere&State=Ca&PostalCode=90210&Output=Xml
 
@@ -903,7 +903,7 @@ Class libraries comprise at least two partial class files:
 
 Class libraries can be generated from: 
 
-```
+``` http
 -- Base class
 /Application/Database.ashx/Class?Table={Table}&Namespace={Namespace}
 -- Fields: 
