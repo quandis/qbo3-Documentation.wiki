@@ -334,7 +334,69 @@ Parameter name: keyName
 
 To get this test to pass, you must set an AzureStorageUsername secret:
 
-```
+``` powershell
 Set-Secret -keyName 'AzureStorageUsername' -keyValue '{username from your Azure account}'
 Set-Secret -keyName 'AzureStoragePassword' -keyValue '{password from your Azure account}'
+```
+
+## Reflection
+
+Each QBO instance may have different sets of modules and plugins. It is frequently useful to determine the set of installed modules and plugins programmatically. The following API calls assist with such discovery.
+
+### Type List
+
+Calling `ObjectConfiguration.ashx/TypeList?TypeName={some base type}` will serve up a list of all non-abstract classes that are assignable from that type. For example:
+
+``` http
+-- Get a List of IFileObject plugins installed
+Application/ObjectConfiguration.ashx/TypeList?TypeName=qbo.Attachment.Interfaces.IFileObject,qbo.Attachment
+```
+
+with results similar to:
+
+``` xml
+<ClassCollection>
+  <KeyValuePairOfstringstring xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.datacontract.org/2004/07/System.Collections.Generic">
+    <key>BlobStorage</key>
+    <value>qbo.Attachment.Azure.BlobStorage, qbo.Attachment.Azure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </KeyValuePairOfstringstring>
+  <KeyValuePairOfstringstring xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.datacontract.org/2004/07/System.Collections.Generic">
+    <key>CachedFile</key>
+    <value>qbo.Attachment.FileObjects.CachedFile, qbo.Attachment, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </KeyValuePairOfstringstring>
+  <KeyValuePairOfstringstring xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.datacontract.org/2004/07/System.Collections.Generic">
+    <key>DistributedFile</key>
+    <value>qbo.Attachment.FileObjects.DistributedFile, qbo.Attachment, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </KeyValuePairOfstringstring>
+  <KeyValuePairOfstringstring xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.datacontract.org/2004/07/System.Collections.Generic">
+    <key>S3FileObject</key>
+    <value>qbo.Attachment.Amazon.S3FileObject, qbo.Attachment.Amazon, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </KeyValuePairOfstringstring>
+  <KeyValuePairOfstringstring xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.datacontract.org/2004/07/System.Collections.Generic">
+    <key>sFtpFile</key>
+    <value>qbo.Attachment.Rebex.sFtpFile, qbo.Attachment.Rebex, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </KeyValuePairOfstringstring>
+  <KeyValuePairOfstringstring xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.datacontract.org/2004/07/System.Collections.Generic">
+    <key>TemplateFile</key>
+    <value>qbo.Attachment.FileObjects.TemplateFile, qbo.Attachment, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </KeyValuePairOfstringstring>
+  <KeyValuePairOfstringstring xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.datacontract.org/2004/07/System.Collections.Generic">
+    <key>UNCFile</key>
+    <value>qbo.Attachment.FileObjects.UNCFile, qbo.Attachment, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </KeyValuePairOfstringstring>
+</ClassCollection>
+```
+
+This can be used with a dropdown behavior:
+
+``` html
+<select name="Handler" data-behavior="Dropdown" data-dropdown-options="{{'url': 
+  'Application/ObjectConfiguration.ashx/TypeList?Output=Json', 
+  'jsonEval': 'ClassNameCollection.ClassNameItem', 
+  'value': 'value', 
+  'text': 'key', 
+  'selected': '{@Handler}', 
+  'data': {{ 'TypeName': 'qbo.Attachment.Interfaces.IFileObject,qbo.Attachment' }} }}">
+  <option value="">-- None --</option>
+</select>
 ```
