@@ -15,7 +15,7 @@ And therefore, for whichever we decide, make a method/endpoint for each transact
 
 
 
-## KEY MAPPINGS
+## Key Mappings
 
 - Tempus.Customer => qbo.Contact
 - Tempus.AddPaymentCard => qbo.PaymentMethod
