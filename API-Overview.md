@@ -7,7 +7,7 @@ QBO's data tier comprises over 100 classes (tables), each of which has a matchin
 
 Every class support a common set of RESTful operations. For example:
 
-```
+``` http
 -- Persists contact information to the Contact table
 /Contact/Contact.ashx/Save?FirstName=Abby&LastName=Adams
 
@@ -66,7 +66,7 @@ or, more abstractly:
 
 QBO's Import module supports processing QBO method signature via XML:
 
-```
+``` xml
 <ContactCollection>
   <!-- Save a new Contact -->
   <ContactItem>
