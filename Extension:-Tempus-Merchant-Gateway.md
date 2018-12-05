@@ -1,4 +1,4 @@
-The Tempus Merchant Gateway plugin enables credit, credit and ACH transactions via QBO.
+The Tempus Merchant Gateway plugin enables credit, debit and ACH transactions via QBO.
 
 ## Payment-specific endpoints include:
 
@@ -32,14 +32,15 @@ Therefore it boils down to the question, do we want to add the functionality to 
 
 And therefore, for whichever we decide, make a method/endpoint for each transaction type?
 
+## Terminology Mapping
 
+|QBO|Tempus|Comments|
+|-|-|-|
+|Payment|Transaction|This includes Tempus' `CCAuth`, `CCCredit`, `CCReverse` and related transactions.|
+|PaymentMethod|PaymentMethod|QBO uses Tempus to store credit card numbers, and retains a token (`REPTOKEN`) in the QBO's `PaymentMethod.AccountNumberEncrypted` property.|
+|Contact|Customer|`PaymentMethods` are bound to a parent record in both systems. Tempus' `REPCUSTIDENT` identifier will be bound to QBO's `Contact` record via a [`SubscriberID`](https://github.com/quandis/qbo3-Documentation/wiki/API-Overview#subscriberid-pattern).|
 
 ## Key Mappings
-
-- Tempus.Customer => qbo.Contact
-- Tempus.AddPaymentCard => qbo.PaymentMethod
-- Tempus.CCAuth => qbo.Payment
-...
 
 |Tempus Term|QBO Mapping|
 |-|-|
