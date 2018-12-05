@@ -619,6 +619,8 @@ Use cases include:
 * Invoke an IService from a workflow
 * Invoke an IService from a batch import
 
+Please see our [IService walkthough](https://github.com/quandis/qbo3-Documentation/wiki/Extension:-IService) for more details.
+
 ### Use Case: LPS Appraisal Order
 
 Valuations systems can order appraisals from LPS via QDS as follows:
@@ -710,36 +712,6 @@ Contact/LCIBKSearch?ID={ContactID}&ParentObject=Loan&ParentObjectID={LoanID}
 -- Let's schedule a monthly sweep of all our contacts that don't have an existing BK
 Contact/Contact.ashx/Schedule/BatchQueue?Filter=NoActiveBK&Operation=LCIBKSearch&Schedule=Monthly on the 1st at 3:00amasdf
 ```
-
-### IService Configuration
-
-`IService` configuration classes comprise the following properties:
-
-|Property|Definition|
-|--|--|
-|Name|Name of the service (e.g. 'LPSAppraisal')|
-|BaseService|Name of a another Service to copy settings from|
-|Type|`System.Type` (assembly) that implements the IService interface (i.e. the 'plugin' to use)|
-|RequestMethod|Method to invoke to get data prior to transmitting a request|
-|RequestTransform|Relative path to a transform (XSLT) file use to transform the output of RequestMethod prior to passing to a third party|
-|LogData|`Boolean`: if true, plugins should use verbose logging; otherwise clients should use minimal logging|
-|ImportFileTemplate|Name of an Import File Template to process inbound data against|
-|ReturnType| `OperationReturnType` of the initial call to the Service (Object|DataReader|XmlReader|Void)|
-|Async|`Boolean`: true if the operation is async, false otherwise.|
-
-`IServiceStep` configuration classes comprise the following properties:
-
-|Property|Definition|
-|--|--|
-|ServiceStep|Defines a postback operation for a third party to make for asynchonous operations|
-|Name|Name of a postback step (e.g. 'Confirmation')|
-|Type|`System.Type` of an assembly that implements the IService interface (i.e. the 'plugin' to us)|
-|Method|Method to invoke with the postback data|
-|Parameters|Query string to pass to Method (leverage string substitution)|
-|Listeners|Reserved for future use.|
-|ImportFileTemplate|Name of an Import File Template to process inbound data against|
-|ResponseMethod|Method signature to run for responding to the postback (e.g. return the results of an import)|
-|CompleteStep|`Boolean`: true to mark an async operation complete|
 
 ### Async Method Calls
 
