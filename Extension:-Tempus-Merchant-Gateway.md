@@ -16,7 +16,7 @@ The Tempus Merchant Gateway plugin enables credit, debit and ACH transactions vi
 |CCSave|`PaymentMethod/CCSave`|Calls Tempus' `PPCUSTADDPAYMENTCARD`, and binds the `REPTOKEN` to a QBO `PaymentMethod` for future transactions.|
 |CCDelete|`PaymentMethod/CCDelete`|Calls Tempus' `PPDELETEPAYMENTMETHOD`, and binds the `REPTOKEN` to a QBO `PaymentMethod` for future transactions.|
 
-> `PaymentMethods` must be bound to a `Contact`-derived class (`Contact`, `Organization`, etc.) for these endpoints to work property. This enables QBO to sync a QBO `Contact` record with a Tempus `Customer` records, so that QBO `PaymentMethod` records correlate to Tempus `Customer Payment Method` records.
+> `PaymentMethods` must be bound to a `Contact`-derived class (`Contact`, `Organization`, etc.) for these endpoints to work properly. This enables QBO to sync a QBO `Contact` record with a Tempus `Customer` records, so that QBO `PaymentMethod` records correlate to Tempus `Customer Payment Method` records.
 
 
 ## Analysis of all four API documents
