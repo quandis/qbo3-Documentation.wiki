@@ -1,4 +1,4 @@
-The QBO Application Programming Interface (API) is implemented as a REST-like interface. QBO is typically used as a service layer over existing systems, injecting functionality in instances where a company's existing systems are lacking.
+The QBO Application Programming Interface (API) is implemented as a RESTful interface. QBO is typically used as a service layer over existing systems, injecting functionality in instances where a company's existing systems are lacking.
 
 QBO's data tier comprises over 100 classes (tables), each of which has a matching REST endpoint ({.ashx handler). For example:
 
