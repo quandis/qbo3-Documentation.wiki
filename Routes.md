@@ -103,6 +103,30 @@ Aliases of QBO classes can be implement with custom routes, and include standard
 <CustomRoute Name="Projects" Url="projects/{operation}" MethodSignature="Process/{operation}"/>
 ```
 
+## Posting sensitive data
+
+Most examples we provide demonstrate passing parameters via the query string. QBO supports parameters via `GET` (on the query string) or `POST` (as form URL encoded, XML, or JSON).
+
+For example:
+
+``` http
+Contact/Save?FirstName=John&LastName=Doe&USSSN=123-45-6789
+```
+
+is an easy-to-read example, but bad practice, since sensitive data is being included in the URL, and will thus appear in logs and other inappropriate places.  Instead:
+
+``` http
+POST https://qbo.acmefinancial.com/Contact/Save HTTP/1.1
+Accept: application/javascript
+Content-type: application/x-www-form-urlencoded; charset=UTF-8
+Cookie: ...
+
+FirstName=John&LastName=Doe&USSSN=123-45-6789
+```
+
+This will ensure that the name and USSSN are encrypted in transit, and not be subject to logging plain text.
+
+
 ## Pluralizing a QBO object
 
 The decision to make RESTful URLs from nouns that are singular or plural is a [bit](https://stackoverflow.com/questions/6845772/rest-uri-convention-singular-or-plural-name-of-resource-while-creating-it) of a [religious](https://github.com/kubernetes/kubernetes/issues/18622) [war](https://blog.mwaysolutions.com/2014/06/05/10-best-practices-for-better-restful-api/). The [W3C REST protocol](https://www.w3.org/2001/sw/wiki/REST) does not dictate best practice either way.
