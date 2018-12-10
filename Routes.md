@@ -157,7 +157,8 @@ POST https://qbo.acmefinancial.com/Contact/Save HTTP/1.1
 Accept: application/javascript
 Content-type: text/xml; charset=UTF-8
 Cookie: ...
-
+```
+``` xml
 <ContactCollection>
   <ContactItem>
     <FirstName>John</FirstName>
