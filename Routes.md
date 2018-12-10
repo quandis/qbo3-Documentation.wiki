@@ -89,6 +89,8 @@ api/Decision/34567/DecisionStep/Search
 
 This pattern simply translates the method signature to `{class}/{operation}?Object={Object}&ObjectID={ObjectID}`.
 
+> QBO uses a pattern of `Object/ObjectID`(aka `Object/ID`) to identify a 'soft' parent key. For example, our `Message` class can be a child of any QBO class, such as `Organization`, `Contact`, `Property`, `Loan`, `Policy`, etc. 
+
 ### Singleton operations
 
 ```
