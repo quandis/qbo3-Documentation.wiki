@@ -25,11 +25,11 @@ Routes can be defined from Design > Configuration > Routes.
 
 |Property|Required|Description|
 |-|-|-|
-|Name|yes|Name of the route. Routes are loaded in alphabetic order by Name.|
-|Url|yes|Url to match route to. Parameters may be specified in the route name with curly braces.|
-|Defaults|no|Default parameters to add to any requests.|
-|MethodSignature|no|QBO method signature to invoke; defaults to `{class}/{operation}` if not defined.|
-|Handle|no|Offers a hook for returning an alternate `IQboHttpHandler`, to hook custom functionality into a route.|
+|`Name`|yes|Name of the route. Routes are loaded in alphabetic order by Name.|
+|`Url`|yes|Url to match route to. Parameters may be specified in the route name with curly braces.|
+|`Defaults`|no|Default parameters to add to any requests.|
+|`MethodSignature`|no|A [method signature](https://github.com/quandis/qbo3-Documentation/wiki/api-overview#method-signatures) to invoke; defaults to `{class}/{operation}` if not defined.|
+|`Handle`|no|Offers a hook for returning an alternate `IQboHttpHandler`, to hook custom functionality into a route.|
 
 ### Route Parameters
 
