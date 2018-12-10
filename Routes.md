@@ -12,11 +12,35 @@ POST /Message/Message.ashx/Delete?ID=1
 Custom routes can be used to support a standard RESTful API, like this:
 
 ```
-PUT /messages?Subject=My First Message
-GET /messages/1
-POST /messages/Send?To=someone@acme.com&Subject=Hello World
-DELETE /messages/1
+PUT /message?Subject=My First Message
+GET /message/1
+POST /message/Send?To=someone@acme.com&Subject=Hello World
+DELETE /message/1
 ```
+## Route Configuration
+
+Routes can be defined from Design > Configuration > Routes. 
+
+### Route Properties
+
+|Property|Required|Description|
+|-|-|-|
+|Name|yes|Name of the route. Routes are loaded in alphabetic order by Name.|
+|Url|yes|Url to match route to. Parameters may be specified in the route name with curly braces.|
+|Defaults|no|Default parameters to add to any requests.|
+|MethodSignature|no|QBO method signature to invoke; defaults to `{class}/{operation}` if not defined.|
+|Handle|no|Offers a hook for returning an alternate `IQboHttpHandler`, to hook custom functionality into a route.|
+
+### Route Parameters
+
+The `QboRouteHandler` requires two parameters:
+
+|Parameter|Description|
+|-|-|
+|`class`|Name of the class to be invoked. E.g. `Attachment`, `Message`, `Organization`, etc.|
+|`operation`|Name of the operation (method, service, or statement) to be invoked.|
+
+These parameters may be define in the `Url`, as a `DefaultParameter`, or as part of the `MethodSignature`. All other route parameters will be passed as parameters to the method signature being invoked.
 
 ## Standard Routes
 
@@ -107,8 +131,6 @@ Aliases of QBO classes can be implement with custom routes, and include standard
 
 Most examples we provide demonstrate passing parameters via the query string. QBO supports parameters via `GET` (on the query string) or `POST` (as form URL encoded, XML, or JSON).
 
-For example:
-
 ``` http
 Contact/Save?FirstName=John&LastName=Doe&USSSN=123-45-6789
 ```
@@ -126,6 +148,22 @@ FirstName=John&LastName=Doe&USSSN=123-45-6789
 
 This will ensure that the name and USSSN are encrypted in transit, and not be subject to logging plain text.
 
+### Posting XML data
+
+``` http
+POST https://qbo.acmefinancial.com/Contact/Save HTTP/1.1
+Accept: application/javascript
+Content-type: text/xml; charset=UTF-8
+Cookie: ...
+
+<ContactCollection>
+  <ContactItem>
+    <FirstName>John</FirstName>
+    <LastName>Doe</LastName>
+    <USSSN>123-45-6789</USSSN>
+  </ContactItem>
+</ContactCollection>
+```
 
 ## Pluralizing a QBO object
 
