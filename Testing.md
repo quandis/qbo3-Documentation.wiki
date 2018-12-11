@@ -1,0 +1,96 @@
+QBO uses several tools to automate testing:
+
+* `Microsoft.VisualStudio.TestTools.UnitTesting` for unit an integration testing of server-side components
+* [`Jasmine`](https://jasmine.github.io/) for integration testing of client configuration and the user experience (UX), and
+* [`loader.io`](https://loader.io/) for load and concurrency testing of server farms
+
+Quandis strives for 100% unit test coverage of server-side components developed and maintained by Quandis. These tests are part of our CI/CD architecture. Integration testing is more problematic, as QBO is typically used as a service layer for coordinating multiple systems, leaving QBO beholden to the 'testability' of third party systems. We approach testing of third party interfaces on a case-by-case basis.
+
+Quandis strongly recommends that QBO clients who take ownership of their own QBO configuration create QBO Jasmine tests to cover their specific configuration (workflows, documents, etc.), and includes these Jasmine tests as part of their own CI/CD process.
+
+## Server-side Tests
+
+Server-side unit and integration tests should derive from the `qbo.Test.Helpers.BaseTest` class:
+
+``` csharp
+[TestClass]
+public class SomeClass: BaseTest
+{
+  [TestClass]
+  public class SomeMethod: SomeClass 
+  {
+    [TestMethod]
+    public async Task SomeExpectation() 
+    {
+      // test code goes here
+    }
+  }
+}
+```
+
+In order to leverage `BaseTest`, you must have:
+
+- a local installation of a QBO system located in `c:\inetpub\wwwroot`
+- a working QBO database (installed from the `qbo.Db.sln`)
+- IIS running a website against `c:\inetpub\wwwroot`
+
+`BaseTest` provides sugar to facilitate testing. QBO test projects use post-build execution scripts to copy the configuration settings for the QBO site configured at `c:\inetpub\wwwroot`, including `connectionStrings.config` so we have a known database to test against.
+
+> It is possible to run a local website using a remote database (on another subnet, like AWS or Azure). Don't - the latency will drive you batty. Installing a SqlExpress copy of qbo.Db.sln should take you no more than 5 minutes.
+
+### TransactionScope: Data Cleanup
+
+The `BaseTest` class creates a `TransactionScope` on initialization, and issues a rollback on tear down, meaning that any data you write to the QBO database during the course of testing will be rolled back.
+
+There are use cases where the `TransactionScope` presents a problem, such as reading from Excel using ADO.NET (Excel does not support transactions).  In such cases, you can disable the transaction scoping for the portion of test code that present the problem:
+
+``` csharp
+using (var scope = new TransactionScope(TransactionScopeOption.Suppress))
+{
+  // test code that does not support transactions
+}
+```
+
+### Mocking Configuration
+
+Frequently, tests need custom configuration settings. `BaseTest` provides sugar for this:
+
+``` csharp
+MockConfiguration<T>(DbConfigurationElementCollection<T> collection, T instance, string name = null)
+```
+where `T` can be any configuration element based on QBO's `DbConfigurationElementCollection` pattern, including:
+
+- Credentials
+- Statements
+- Services (plugins)
+- Filters
+- EncryptionKeys
+- FileObjects
+
+#### Mock Credential
+
+``` csharp
+// Add a mock credential that QBO plugins can use
+var config = ConfigurationManager.GetSection("qbo/Credentials") as CredentialConfiguration;
+var credential = MockConfiguration(config.CredentialCache, new Application.Configuration.Credential() { 
+  UriPrefix = "http://some.thirdparty.api.io/", 
+  Username = "someUserName", 
+  Password = "someSecret", 
+  AuthType = "Basic" 
+});
+```
+
+#### Mock Encryption Key
+
+``` csharp
+var section = BaseConfiguration<EncryptionKeyConfiguration>.Load("qbo/EncryptionKeys");
+var keyName = GetRandomString();
+MockConfiguration(section.EncryptionKeys, new EncryptionKey()
+{
+  Name = keyName,
+  KeyUri = "mock_secret",
+  Type = typeof(MockEncryptionKey)
+}, keyName);
+
+```
+
