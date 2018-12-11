@@ -142,9 +142,9 @@ var factory = mockResponse.SetupMockResponse(uri, body, headers);
 ``` 
 
 ## Exercising mock responses
-The factory object returned by mock response must be exercised using the `Create()` method.
+The factory object returned by mock response must be exercised using the `Create()` method, which returns a mock Request object.
 
-The factory object then responds to either `GetResponseAsync()` in the case of an asynchronous response, or `GetResponse()` in the case of a synchronous response.
+The mock Request object then responds to either `GetResponseAsync()` in the case of an asynchronous response, or `GetResponse()` in the case of a synchronous response.
 
 ### Examples:
 The following examples demonstrate the use of these mock objects in actual test cases:
