@@ -94,3 +94,19 @@ MockConfiguration(section.EncryptionKeys, new EncryptionKey()
 
 ```
 
+### Mocking Application Settings
+
+Application settings can be mocked in memory for unit testing:
+
+``` csharp
+ApplicationSettingsBase.Override(string property, object current, object desired)
+```
+
+Examples:
+
+``` csharp
+// Override the Attachment module's AppendFileObject setting
+Properties.Settings.Default.Override("AppendFileObject", Properties.Settings.Default.AppendFileObject, "MyFileObject");
+// Override the Message module's SetTextFromHtml boolean setting
+Properties.Settings.Default.Override("SetTextFromHtml", Properties.Settings.Default.SetTextFromHtml, true);
+``` 
