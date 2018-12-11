@@ -110,4 +110,22 @@ Properties.Settings.Default.Override("AppendFileObject", Properties.Settings.Def
 // Override the Message module's SetTextFromHtml boolean setting
 Properties.Settings.Default.Override("SetTextFromHtml", Properties.Settings.Default.SetTextFromHtml, true);
 ``` 
-### Mock Web Responses
+### Mocking Web Responses
+Web responses can be mocked using two classes from qbo.Test.Helpers: `MockSyncResponse` and `MockAsyncResponse`.
+MockSyncResponse provides a mocked synchronous response, and MockAsyncResponse provides a mocked asynchronous response.
+
+Each class has a `SetupMockResponse()` method that returns a fake WebRequest factory object.
+
+`SetupMockResponse' has 3 parameters:
+* uri: a string containing the URI that will prompt the fake response
+* responseText: a string containing the Body to be returned by the fake response
+* headers: a WebHeaderCollection containing the Headers to be returned by the fake response
+
+Examples:
+``` csharp
+//Create a mock synchronous response with only a Body
+string uri = "www.google.com";
+string expectedResult = "testing";
+MockAsyncResponse mockResponse = new MockAsyncResponse();
+var factory = mockResponse.SetupMockResponse(uri, expectedResult, null);
+``` 
