@@ -10,6 +10,7 @@
 - [Routes](https://github.com/quandis/qbo3-Documentation/wiki/Routes)
 - [Behaviors](https://github.com/quandis/qbo3-Documentation/wiki/behaviors)
 - [Custom UI](https://github.com/quandis/qbo3-Documentation/wiki/custom-ui)
+- [Testing](https://github.com/quandis/qbo3-Documentation/wiki/Testing)
 ***
 **Core API**
 - [Overview](https://github.com/quandis/qbo3-Documentation/wiki/api-overview)
