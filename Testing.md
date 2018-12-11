@@ -117,7 +117,7 @@ MockSyncResponse provides a mocked synchronous response, and MockAsyncResponse p
 ## Creating Mock Responses
 Each class has a `SetupMockResponse()` method that returns a fake WebRequest factory object.
 
-`SetupMockResponse' has 3 parameters:
+`SetupMockResponse` has 3 parameters:
 * uri: a string containing the URI that will prompt the fake response
 * responseText: a string containing the Body to be returned by the fake response
 * headers: a WebHeaderCollection containing the Headers to be returned by the fake response
