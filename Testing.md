@@ -114,6 +114,7 @@ Properties.Settings.Default.Override("SetTextFromHtml", Properties.Settings.Defa
 Web responses can be mocked using two classes from qbo.Test.Helpers: `MockSyncResponse` and `MockAsyncResponse`.
 MockSyncResponse provides a mocked synchronous response, and MockAsyncResponse provides a mocked asynchronous response.
 
+## Creating Mock Responses
 Each class has a `SetupMockResponse()` method that returns a fake WebRequest factory object.
 
 `SetupMockResponse' has 3 parameters:
@@ -121,11 +122,69 @@ Each class has a `SetupMockResponse()` method that returns a fake WebRequest fac
 * responseText: a string containing the Body to be returned by the fake response
 * headers: a WebHeaderCollection containing the Headers to be returned by the fake response
 
-Examples:
+### Examples:
 ``` csharp
-//Create a mock synchronous response with only a Body
+//Create a mock asynchronous response with only a Body
 string uri = "www.google.com";
 string expectedResult = "testing";
 MockAsyncResponse mockResponse = new MockAsyncResponse();
 var factory = mockResponse.SetupMockResponse(uri, expectedResult, null);
+
+//Create a mock asynchronous response with Headers and a Body
+string uri = "www.google.com";
+string body = "testing";
+string headerName = "ContentType";
+string expectedHeaderValue = "text / html";
+WebHeaderCollection headers = new WebHeaderCollection();
+headers.Add(headerName, expectedHeaderValue);
+MockAsyncResponse mockResponse = new MockAsyncResponse();
+var factory = mockResponse.SetupMockResponse(uri, body, headers);
 ``` 
+
+## Exercising mock responses
+The factory object returned by mock response must be exercised using the `Create()` method.
+
+The factory object then responds to either `GetResponseAsync()` in the case of an asynchronous response, or `GetResponse()` in the case of a synchronous response.
+
+### Examples:
+The following examples demonstrate the use of these mock objects in actual test cases:
+
+Insert, exercise, and capture mock Header data from a synchronous response:
+``` csharp
+//Arrange
+string uri = "www.google.com";
+string body = "testing";
+string contentTypeKey = "ContentType";
+string contentTypeValue = "text / html";
+WebHeaderCollection headers = new WebHeaderCollection();
+headers.Add(contentTypeKey, contentTypeValue);
+MockSyncResponse mockResponse = new MockSyncResponse();
+var factory = mockResponse.SetupMockResponse(uri, body, headers);
+
+//Act
+var actualHeaders = factory.Create(uri).GetResponse().Headers;
+
+//Assert
+Assert.AreEqual(contentTypeValue, actualHeaders.Get(contentTypeKey));
+```
+
+Insert, exercise, and capture mock Header data from an asynchronous response:
+``` csharp
+//Arrange
+string uri = "www.google.com";
+string body = "testing";
+string headerName = "ContentType";
+string expectedHeaderValue = "text / html";
+WebHeaderCollection headers = new WebHeaderCollection();
+headers.Add(headerName, expectedHeaderValue);
+MockAsyncResponse mockResponse = new MockAsyncResponse();
+var factory = mockResponse.SetupMockResponse(uri, body, headers);
+
+//Act
+var actualRequest = factory.Create(uri);
+var response = await actualRequest.GetResponseAsync();
+var actualContentTypeValue = response.Headers.Get(headerName);
+
+//Assert
+Assert.AreEqual(expectedHeaderValue, actualContentTypeValue);
+```
