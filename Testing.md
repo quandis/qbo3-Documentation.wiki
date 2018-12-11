@@ -188,3 +188,86 @@ var actualContentTypeValue = response.Headers.Get(headerName);
 //Assert
 Assert.AreEqual(expectedHeaderValue, actualContentTypeValue);
 ```
+
+Insert, exercise, and capture a Body from an asynchronous response:
+``` csharp
+    public class AsyncTestData : MockAsyncResponse
+    {
+        public static async Task<String> InvokeWebService(string uri, IHttpWebRequestFactory factory)
+        {
+            var actualRequest = factory.Create(uri);
+            var response = await actualRequest.GetResponseAsync();
+            string result = null;
+            using (var stream = response.GetResponseStream())
+            {
+                using (var reader = new StreamReader(stream))
+                {
+                    result = await reader.ReadToEndAsync();
+                }
+            }
+            return result;
+        }
+    }
+
+    [TestClass]
+    public class MockAsyncResponseTests
+    {
+        [TestMethod]
+        public async Task MockResponseShouldReturnExpectedBodyAsync()
+        {
+            //Arrange
+            string uri = "www.google.com";
+            string expectedResult = "testing";
+            MockAsyncResponse mockResponse = new MockAsyncResponse();
+            var factory = mockResponse.SetupMockResponse(uri, expectedResult, null);
+
+            //Act
+            var actualResult = default(string);
+            actualResult = await AsyncTestData.InvokeWebService(uri, factory);
+
+            //Assert
+            Assert.AreEqual(expectedResult, actualResult);
+        }
+    }
+```
+
+Insert, exercise, and capture a Body from a synchronous response:
+``` csharp
+    public class SyncTestData : MockSyncResponse
+    {
+        public static string InvokeWebService(string uri, IHttpWebRequestFactory factory)
+        {
+            var actualRequest = factory.Create(uri);
+            actualRequest.Method = WebRequestMethods.Http.Get;
+            string actual;
+            using (var httpWebResponse = (HttpWebResponse)actualRequest.GetResponse())
+            {
+                using (var streamReader = new StreamReader(httpWebResponse.GetResponseStream()))
+                {
+                    actual = streamReader.ReadToEnd();
+                }
+            }
+            return actual;
+        }
+    }
+
+    [TestClass]
+    public class MockSyncResponseTests
+    {
+        [TestMethod]
+        public void MockResponseShouldReturnExpectedBodySync()
+        {
+            //Arrange
+            string uri = "www.google.com";
+            string expectedResult = "testing";
+            MockSyncResponse mockResponse = new MockSyncResponse();
+            var factory = mockResponse.SetupMockResponse(uri, expectedResult, null);
+
+            //Act
+            var actualResult = SyncTestData.InvokeWebService(uri, factory);
+
+            //Assert
+            Assert.AreEqual(actualResult, expectedResult);
+        }
+    }
+```
