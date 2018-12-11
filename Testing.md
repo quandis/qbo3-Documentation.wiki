@@ -1,6 +1,6 @@
 QBO uses several tools to automate testing:
 
-* `Microsoft.VisualStudio.TestTools.UnitTesting` for unit an integration testing of server-side components
+* `Microsoft.VisualStudio.TestTools.UnitTesting` for unit and integration testing of server-side components
 * [`Jasmine`](https://jasmine.github.io/) for integration testing of client configuration and the user experience (UX), and
 * [`loader.io`](https://loader.io/) for load and concurrency testing of server farms
 
@@ -110,3 +110,4 @@ Properties.Settings.Default.Override("AppendFileObject", Properties.Settings.Def
 // Override the Message module's SetTextFromHtml boolean setting
 Properties.Settings.Default.Override("SetTextFromHtml", Properties.Settings.Default.SetTextFromHtml, true);
 ``` 
+### Mock Web Responses
