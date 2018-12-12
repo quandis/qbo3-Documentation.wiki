@@ -1,5 +1,5 @@
 # Strategy
-Connectivity to Azure services, na[aa](wwww)rom application code, requires a level of authentication that needs to be addressed in a best-practices manner.
+Connectivity to Azure services, namely from application code, requires a level of authentication that needs to be addressed in a best-practices manner.
 # Tactics
 The namespace and NuGet package [Microsoft.Azure.Services.AppAuthentication](https://www.nuget.org/packages/Microsoft.Azure.Services.AppAuthentication) contains the class **AzureServiceTokenProvider**. It's usage and details are documented [here](https://docs.microsoft.com/en-us/azure/key-vault/service-to-service-authentication). 
 
