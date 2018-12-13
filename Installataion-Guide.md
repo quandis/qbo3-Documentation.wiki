@@ -143,6 +143,10 @@ For an initial installation, a 'base' version of web.config will be created. Set
 * `loggingConfiguration / listeners`: modify this to use the Enterprise Library or custom logging sinks you prefer
 * `system.web / machinekey`: ensure that all servers in a server farm use the same machine key
 
+##### Custom or Plugin Web Projects
+
+> When including custom web projects, ensure that any web.config files are set with a Build Action of None, so that deployment does not overwrite a target's image web.config file.
+
 #### ConnectionStrings.config
 
 For an initial installation, copy the ConnectionStrings.config found in qbo.Core > Web tier > qbo.ApplicationWeb > Config to your web application's Config folder.
