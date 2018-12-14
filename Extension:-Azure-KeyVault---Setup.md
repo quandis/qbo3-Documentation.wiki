@@ -18,7 +18,7 @@
 
 We want to take advantage of managed identities for Azure resources, so we can connect to our KeyVault and other resources from our code running on an Azure virtual machine.
 
-[This document](https://qbodev.vault.azure.net/keys/devqboKey/36952ccca5654c7ebee4097652cd135f) describes Managed identities in detail.
+[This document](https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/overview) describes Managed identities in detail.
 
 **Enable the managed identity for an Azure VM:**
 1. Select Identity when viewing the resource
