@@ -43,4 +43,22 @@ Now we need to set up the website to use qbo.Encryption.Azure with our new Key i
 
 **EncryptionKeys.Config**
 
-Use the following template to generate a new EncryptionKeys.Config file, and deploy it to the environment.
+Using EncryptionKeys.Base.Config, create a new EncryptionKeys.Config by adding a new child of Keys as
+
+`
+<EncryptionKey Name="Unique Key Name" KeyUri="Complete url to new key" Type=" 'Class, assembly' like: qbo.Encryption.Azure.KvEncryptionKey, qbo.Encryption.Azure">
+`
+
+**SystemDefault addition**
+
+Create a system default to override qbo.Application.Properties.Settings.Default.DefaultEncryptionKey and set it to the unique key name of the new EncryptionKey in EncryptionKeys.Config.
+
+## Verification
+
+When the previous steps have been taken on an environment, credentials should now be making use of your new EncryptionKey. When the application loads its credentials, it will recognize we have an EncryptionKey set up and make use of it.
+
+You can use the following to work with Credentials: 
+
+**Application/Credential.ashx/CredentialSearch?Output=Xml&nocache** - View credentials on your environment.
+
+**Application/Credential.ashx/CredentialSave?UriPrefix=&AuthType=&Username=&Password=&Domain=&Name=** - Save a new credential (requires an application reset to reload your new credential into memory).
