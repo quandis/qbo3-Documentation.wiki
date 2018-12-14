@@ -41,4 +41,15 @@ We now need to give permissions to our VM/Application
 
 Now we need to set up the website to use qbo.Encryption.Azure with our new Key in the Key Vault.
 
+**EncryptionKeys.Config**
+Use the following template to generate a new EncryptionKeys.Config file, and deploy it to the environment.
 
+`<?xml version="1.0"?>
+<EncryptionKeys>
+	<Keys>
+		<EncryptionKey Name="Unique Name For Key" 
+		KeyUri="Complete URL to our key to use in the vault" 
+		Type="qbo.Encryption.Azure.KvEncryptionKey, qbo.Encryption.Azure"> <!-- Class, Assembly -->
+		</EncryptionKey>
+	</Keys>
+</EncryptionKeys>`
