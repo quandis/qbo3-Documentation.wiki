@@ -1,4 +1,3 @@
-### _Work In Progress_
 ## Initial Setup
 **Create a KeyVault using the Azure Portal interface:**
 
