@@ -36,7 +36,7 @@ If your code simply needs a key, but you don't care which key is used, leverage 
 
 ## Azure Key Vault Configuration
 
-### An Azure Key Vault can be created and managed by using the [Azure Portal](https://docs.microsoft.com/en-us/azure/key-vault/quick-create-portal) front end through a browser, or through a command line interface using the [Azure CLI](https://docs.microsoft.com/en-us/azure/key-vault/key-vault-manage-with-cli2) tool set.
+### An Azure Key Vault can be created and managed by using the [Azure Portal](https://docs.microsoft.com/en-us/azure/key-vault/quick-create-portal) front end through a browser, or through a command line interface using the [Azure CLI](https://docs.microsoft.com/en-us/azure/key-vault/key-vault-manage-with-cli2) tool set. More information is available [here](https://github.com/quandis/qbo3-Documentation/wiki/Extension:-Azure-KeyVault---Setup).
 
 Regardless of which tool you want to use, the following must be done:
 1. Create the KeyVault
