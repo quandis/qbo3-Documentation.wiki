@@ -989,7 +989,7 @@ QBO's core framework includes the following interfaces:
 |-|-|-|
 |ICacheProvider|qbo.Application|A caching implementation such as Redis.|
 |IEncryption|qbo.Application|An asymmetric encryption provider. SecureBlackBox is our recommended plugin.|
-|IEncryptionKey|qbo.Application|A symmetric encryption provider. AWS KMS is our recommended plugin.|
+|[IEncryptionKey](https://github.com/quandis/qbo3-Documentation/wiki/Extension:-IEncryptionKey)|qbo.Application|A symmetric encryption provider. AWS KMS is our recommended plugin.|
 |IMethodListener|qbo.Application|Plugin is called synchronously when QBO events are raised in the application tier.|
 |IPerson|qbo.Application|Interface to represent a user.|
 |IQueue|qbo.Application|A queuing provider, such as AWS SQS, Azure ServiceBus, or SQL Service Broker.|
