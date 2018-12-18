@@ -54,10 +54,4 @@ Create a system default to override qbo.Application.Properties.Settings.Default.
 
 ## Verification
 
-When the previous steps have been taken on an environment, credentials should now be making use of your new EncryptionKey. When the application loads its credentials, it will recognize we have an EncryptionKey set up and make use of it.
-
-You can use the following to work with Credentials: 
-
-**Application/Credential.ashx/CredentialSearch?Output=Xml&nocache** - View credentials on your environment.
-
-**Application/Credential.ashx/CredentialSave?UriPrefix=&AuthType=&Username=&Password=&Domain=&Name=** - Save a new credential (requires an application reset to reload your new credential into memory).
+When the previous steps have been taken on an environment, credentials should now be making use of your new EncryptionKey. When the application uses its credentials, it will recognize we have an EncryptionKey set up and make use of it.
