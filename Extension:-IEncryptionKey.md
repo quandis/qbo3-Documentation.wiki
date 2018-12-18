@@ -48,6 +48,8 @@ After these steps have been completed, we can configure an EncryptionKey in our 
 
 ### Helpful command line instructions
 
+The full reference of KeyVault is available [here](https://docs.microsoft.com/en-us/cli/azure/keyvault?view=azure-cli-latest).
+
 _Register Key Vault to the subscription. Only needs to be ran once per subscription._
 
 `az provider register -n Microsoft.KeyVault`
