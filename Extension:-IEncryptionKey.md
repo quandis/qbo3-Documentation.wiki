@@ -36,7 +36,54 @@ If your code simply needs a key, but you don't care which key is used, leverage 
 
 ## Azure Key Vault Configuration
 
+An Azure Key Vault can be created and managed by using the [Azure Portal](https://docs.microsoft.com/en-us/azure/key-vault/quick-create-portal) front end through a browser, or through a command line interface using the [Azure CLI](https://docs.microsoft.com/en-us/azure/key-vault/key-vault-manage-with-cli2) tool set.
 
+Regardless of which tool you want to use, the following must be done:
+1. Create the KeyVault
+2. Create a key in the KeyVault
+2. Register the subject application/vm with Azure AD
+3. Assign an access policy on the KeyVault for our application/vm (in other words, give it permissions).
 
+After these steps have been completed, we can configure an EncryptionKey in our qbo environment to encrypt and decrypt credentials using our new KeyVault and Key.
+
+**The following commands are useful when choosing to work with the command line:**
+
+_Register Key Vault to the subscription. Only needs to be ran once per subscription._
+
+`az provider register -n Microsoft.KeyVault`
+
+_Create the KeyVault, will return - name: name of vault; vaultUri: base uri for new vault._
+
+`az keyvault create --name 'Name Of Vault' --resource-group 'Name of ResourceGroup to Use' --location 'East US'`
+
+_Create a key in the vault. Leave protection as software._
+_Can reference the key now with KeyVault uri base + /keys/KeyName_
+_such as https://NameOfVault.vault.azure.net/keys/NameOfKey_
+_or a specific version https://NameOfVault.vault.azure.net/keys/NameOfKey/cgacf4f763ar42ffb0a1gca546aygd87_
+
+`az keyvault key create --vault-name 'Name Of Vault' --name 'Name Of Key' --protection software`
+
+_List our keys if needed_
+
+`az keyvault key list --vault-name 'Name of Vault'`
+
+_For our VM/Application_
+_Create a service principal and configure its access to Azure resources._
+_If you don't specify a password, one will be created for you._
+_Need the 'appId' returned from this which identifies our application in Azure AD_
+
+`az ad sp create-for-rbac -n "MyApp" --password 'Pa$$w0rd' --skip-assignment`
+
+_Now that our application is registered, we can assign it permissions to use in the KeyVault_
+
+`az keyvault set-policy --name 'NameOfVault' --spn 'Replace following with Azure AD appId related to previous command'8f8c4bbd-485b-45fd-98f7-ec6300b7b4ed --key-permissions 'IEncryption requires the following'get decrypt`
+
+_Delete a vault_
+
+`az keyvault delete --name 'NameOfVault'`
+
+_Delete a key_
+
+`az keyvault key delete --vault-name 'NameOfVault' --name 'NameOfKey'`
 
 
