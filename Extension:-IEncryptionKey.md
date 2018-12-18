@@ -36,7 +36,7 @@ If your code simply needs a key, but you don't care which key is used, leverage 
 
 ## Azure Key Vault Configuration
 
-An Azure Key Vault can be created and managed by using the [Azure Portal](https://docs.microsoft.com/en-us/azure/key-vault/quick-create-portal) front end through a browser, or through a command line interface using the [Azure CLI](https://docs.microsoft.com/en-us/azure/key-vault/key-vault-manage-with-cli2) tool set.
+### An Azure Key Vault can be created and managed by using the [Azure Portal](https://docs.microsoft.com/en-us/azure/key-vault/quick-create-portal) front end through a browser, or through a command line interface using the [Azure CLI](https://docs.microsoft.com/en-us/azure/key-vault/key-vault-manage-with-cli2) tool set.
 
 Regardless of which tool you want to use, the following must be done:
 1. Create the KeyVault
@@ -46,7 +46,7 @@ Regardless of which tool you want to use, the following must be done:
 
 After these steps have been completed, we can configure an EncryptionKey in our qbo environment to encrypt and decrypt credentials using our new KeyVault and Key.
 
-**The following commands are useful when choosing to work with the command line:**
+### Helpful command line instructions
 
 _Register Key Vault to the subscription. Only needs to be ran once per subscription._
 
