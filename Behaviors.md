@@ -6,7 +6,7 @@ QBO's javascript library leverages the Mootools framework, which includes a very
 
 For example:
 
-```
+``` html
 <input type="text" name="PaidDate" data-behavior="Date" data-date-options={"some options"}>
 ```
 
@@ -35,7 +35,7 @@ QBO offers many behaviors, including:
 
 Behaviors are implemented as follows:
 
-```
+``` javascript
 Behavior.addGlobalFilter(function(element, api) {
   var something = new SomeObject(...);
   var myOption = api.get('someOption');
@@ -57,13 +57,13 @@ Behavior.addGlobalFilter(function(element, api) {
 
 If DOM content is created dynamically (either by an AJAX call or via javascript), one should apply behaviors with:
 
-```
+``` javascript
 qbo3.behavior.apply(element);
 ```
 
 For example, creating a new data control with javascript could be done with:
 
-```
+``` javascript
 myDate = new Element('input', {
   'type': 'text',
   'name': 'myDate',
@@ -76,7 +76,7 @@ qbo3.behavior.apply(myDate);
 
 HTML `select` elements can be rendered from the database using the `Dropdown` behavior:
 
-```
+``` html
 <select id="Status" name="Status" data-behavior="Dropdown" data-dropdown-options="{{
   'url': 'Application/ObjectStatus.ashx/List?output=Json', 
   'jsonEval': 'ObjectStatusCollection.ObjectStatusItem', 
@@ -106,7 +106,7 @@ The `qbo3.DropdownType` object contains the standard options for commonly used d
 
 To leverage these predefined options, specify a 'type' in the behavior options. For example:
 
-```
+``` html
 <select id="Status" name="Status" data-behavior="Dropdown" data-dropdown-options="{{ 
   'type': 'ObjectStatus' , 
   'data': {{ 'Object': 'Loan' }} }}">
@@ -119,19 +119,19 @@ The `ObjectBind` behavior is used to bind an HTML element (typically a `div` tag
 
 ### Render a Decision Search panel:
 
-```
+``` html
 <div id="search" class="tab-pane" data-behavior="ObjectBind" data-objectbind-options="{{ 'class': 'qbo3.DecisionObject', 'method': 'Search', 'render': false, 'listen': ['search'], 'cacheKey': 'Decision.Home.Search' }}">.</div>
 ```
 
 ### Render a Contact Select panel:
 
-```
+``` html
 <div id="select" class="span12" data-behavior="ObjectBind" data-objectbind-options="{{ 'class': 'qbo3.ContactObject', 'method': 'Select', 'remember': false, 'data': {{'ID': '{ContactID}' }} }}">.</div>
 ```
 
 ### Render a Smart Worklist Dashboard:
 
-```
+``` html
 <div data-behavior="ObjectBind" data-objectbind-options="{{ 'class': 'qbo3.SmartWorklistMemberObject', 'cacheKey': 'SmartWorklistHome-Current', 'method': 'Dashboard', 'listen': ['refreshAll'], 'data': {{'Dimension': 'SmartWorklistID', 'Transform': 'SmartWorklistMember.Dashboard.xslt', 'SortBy': 'SmartWorklist'}} }}">.</div>
 ```
 
@@ -162,7 +162,7 @@ The `Labels` behavior will display label (`CollectionMember`) rows based on an A
 
 For an select panel, add a div tag like this:
 
-```
+``` html
 <div class="control-group">
   <label>Labels</label>
   <div class="controls">
@@ -177,7 +177,7 @@ Note that the `div` tag containing the behavior includes both `data-labels-optio
 
 For a search panel, add the label behavior to the `tbody`, and a `data-label` tag to each row:
 
-```
+``` html
 <tbody data-behavior="Selectable Labels" data-labels-options="{{'object': 'Organization'}}" data-selectable-options="...">
 ...
   <tr>
@@ -214,7 +214,7 @@ Popup windows are typically used to perform quick editing functions on web pages
 
 For such purposes the `qbo3.Popup` class and corresponding `Popup` behavior is used to render the popup. It can be used as follows:
 
-```
+``` javascript
 // Create a popup with script directly
 // Note we store and cache popups with a global Popup object: qbo3.Popups
 var popup = qbo3.Popups.get('myPopupDivTag');
@@ -281,7 +281,7 @@ The `qbo3.AbstractObject` javascript class provides `popup`, `popupSave`, `popup
 
 Deleting items is usually accomplished from a list of records (e.g. a Search page), by adding a menu item like this:
 
-```
+``` html
 <li onclick="qbo3.getObject(this).popup('Confirm', {{method: 'Delete', addIds: true }});">
 ```
 
@@ -298,7 +298,7 @@ Items to note:
 
 Copying a template is usually accomplished from a Summary page, by adding a menu item like this:
 
-```
+``` html
 <li onclick="qbo3.getObject(this).popup(
   'Theme.ashx/Render?Transform=Templates/Decision/DecisionTemplate.Copy.xslt&amp;ID={DecisionTemplateID}', {{
     'method': 'Copy', 
@@ -333,7 +333,7 @@ The `MatrixLookup` behavior sets a form element value based on an AJAX call to `
 
 From here, we can create a `form` containing a Consultant `select` element, an Activity `select` element, and a Rate `input` element:
 
-```
+``` html
 <form>
   <select class="dimension" name="Consultant">...</select>
   <select class="dimension" name="Activity>...</select>
@@ -367,7 +367,7 @@ Soft validators require the field meet the validator data conditions, but will a
 
 It is common for an input to have both hard and soft validators.  For instance, an input can be a date field, requiring a hard money validation, and it can be required, which is a soft validation.  
 
-```
+``` html
 <form data-behavior="Validator">
   <input name="MyField" class="required qbo-money"/> 
   <button type="submit" class="pause">Pause</button>
