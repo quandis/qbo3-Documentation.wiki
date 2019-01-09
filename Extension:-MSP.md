@@ -1,0 +1,1 @@
+The `qbo.MSP` plugin enabled communication with BFKS's MSP platform.
