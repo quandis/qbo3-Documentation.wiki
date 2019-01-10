@@ -15,8 +15,15 @@ From Design > Configuration > Modules, choose a module to extend with a Service 
 
 Once configured, you may call `Loan/MSPFAV?Output=Xml` 
 
-## FlexAccountView entitlement
-### FlexAccountView configuration
+## FlexAccountView Entitlement
+### MSPFAV - FlexAccountView Configuration
+
+Configured service entry in QBO as Loan/MSPMSPFAV with: 
+* Endpoint - FlexAccountView/v2.15/FlexAccountViewRead
+* RequestTransform - Templates/Mortgage/MSP/MSP.FlexAccountViewRead.Request.xslt
+* RequestTransform Parameters - Optional Element param which can be overridden by supplying `Element` when invoking the endpoint
+* ResponseTransform - Templates/Mortgage/MSP/MSP.QBO.Response.xslt     
+
 ``` xml
 <ConfigurationEntryItem>
       <ConfigurationEntry>MSPFAV</ConfigurationEntry>
@@ -40,7 +47,7 @@ Once configured, you may call `Loan/MSPFAV?Output=Xml`
     </ConfigurationEntryItem>
 ```
 
-### FlexAccountView parameters
+### MSPFAV Parameters
 
 |Parameter|Description|Required/Optional|
 |-|-|-|
@@ -49,7 +56,7 @@ Once configured, you may call `Loan/MSPFAV?Output=Xml`
 |ViewName|View configured previously in MSP which will return set of elements|optional|  
 
 
-### FlexAccountView Request
+### MSPFAV Request
 
 ``` http
 POST /Mortgage/Loan.ashx/MSPFAV
@@ -62,4 +69,56 @@ Loan=123456789
 &Output=Xml
 ```
 
+## LoanActivity Entitlement
+### MSPLoanActivity - LoanActivity Configuration
 
+Configured service entry in QBO as Loan/MSPLoanActivity with: 
+* Endpoint - LoanActivity/v1.0/LoanActivityRead
+* RequestTransform - Templates/Mortgage/MSP/MSP.LoanActivityRead.Request.xslt
+* ResponseTransform - Templates/Mortgage/MSP/MSP.QBO.Response.xslt     
+
+``` xml
+    <ConfigurationEntryItem>
+      <ConfigurationEntry>MSPLoanActivity</ConfigurationEntry>
+      <Source>Loan.config</Source>
+      <ConfigurationType>qbo.Application.Configuration.ServiceCollection</ConfigurationType>
+      <ConfigurationKey>MSPLoanActivity</ConfigurationKey>
+      <ConfigurationXml>
+        <Service Name="MSPLoanActivity" 
+                 Type="qbo.MSP.MSP, qbo.MSP, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" 
+                 ReturnType="XmlReader" 
+                 RequestTransform="Templates/Mortgage/MSP/MSP.LoanActivityRead.Request.xslt" 
+                 ResponseTransform="Templates/Mortgage/MSP/MSP.QBO.Response.xslt" 
+                 EndPoint="LoanActivity/v1.0/LoanActivityRead" 
+                 Async="False" 
+                 RequireStream="False" 
+                 CompleteStep="False"
+                 LogData="True" 
+                 Repeatable="OneActive" 
+                 AllowInheritance="True" />
+      </ConfigurationXml>
+    </ConfigurationEntryItem>
+```
+
+
+### MSPLoanActivity Parameters
+
+|Parameter|Description|Required/Optional|Possible Values|
+|-|-|-|-|
+|Loan|Loan number|required||
+|Filters|Enumerated filter options.  At maximum comma delimited list of 4 filters are allowed|optional|CustomerServiceActivity, CommentLogs, LetterWriterAndLossMitigation, Tasks, CollectionLogs|
+
+### MSPLoanActivity Request
+
+``` http
+POST /Mortgage/Loan.ashx/MSPLoanActivity 
+Loan=123456789
+&Output=Xml
+
+POST /Mortgage/Loan.ashx/MSPLoanActivity 
+Loan=123456789
+&Filters=CustomerServiceActivity,CommentLogs
+&Output=Xml
+
+
+```
