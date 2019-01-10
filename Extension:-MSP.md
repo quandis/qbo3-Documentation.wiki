@@ -69,6 +69,68 @@ Loan=123456789
 &Output=Xml
 ```
 
+### MSPFAV SOAP Request
+``` xml
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tns="http://www.fnfis.com/services/Services-Common/FlexAccountView/2.15" xmlns:qbo="http://services.quandis.com/MSP/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <soapenv:Body>
+    <tns:FlexAccountViewRead>
+      <RequestContext>
+        <CorrelationId></CorrelationId>
+        <UserCompany>Acme</UserCompany>
+        <UserId>TestSystem</UserId>
+        <Credentials>
+          <MSPCredentialList>
+            <SystemId>TestSystem</SystemId>
+            <MSPCredential>
+              <ClientId>123</ClientId>
+              <MSPId>MWSTest</MSPId>
+              <RACFId>TestUserName</RACFId>
+              <RACFPassword>TestCredential</RACFPassword>
+            </MSPCredential>
+          </MSPCredentialList>
+        </Credentials>
+        <ApplicationId>123</ApplicationId>
+        <Provider>TestProvier</Provider>
+        <Locale>
+          <ISOCountryCode>US</ISOCountryCode>
+          <ISOLanguageCode>en</ISOLanguageCode>
+        </Locale>
+        <EchoRequestContextFlag>0</EchoRequestContextFlag>
+      </RequestContext>
+      <FlexAccountViewReadRq>
+        <RequestBody>
+          <ClientId>123</ClientId>
+          <LoanNumber>0000107481</LoanNumber>
+          <Element>CurrentPrincipalBalance</Element>
+          <Element>CurrentPaymentOutstandingBalance</Element>
+        </RequestBody>
+      </FlexAccountViewReadRq>
+    </tns:FlexAccountViewRead>
+  </soapenv:Body>
+</soapenv:Envelope>
+```
+### MSPFAV MSP Response
+``` xml
+
+<?xml version="1.0" encoding="utf-8"?>
+<LoanCollection>
+	<Results>
+		<ResponseHeader>
+			<Status>
+				<StatusCode>Success</StatusCode>
+				<ResultCode>0</ResultCode>
+			</Status>
+		</ResponseHeader>
+		<ResponseBody>
+			<ClientId>414</ClientId>
+			<LoanNumber>0000107481</LoanNumber>
+			<CurrentPrincipalBalance>8821.33</CurrentPrincipalBalance>
+			<CurrentPaymentOutstandingBalance>8581.64</CurrentPaymentOutstandingBalance>
+		</ResponseBody>
+	</Results>
+</LoanCollection>
+```
+
 ## LoanActivity Entitlement
 ### MSPLoanActivity - LoanActivity Configuration
 
