@@ -9,9 +9,53 @@ From Design > Configuration > Modules, choose a module to extend with a Service 
 - Name: MSPFAV
 - Return Type: XmlReader
 - Plugin Type: qbo.MSP.MSP, qbo.MSP
-- Endpoint: FlexAccountView/v2.15/FlexAccountViewRead  ** Soap action from entitlement's schema
-- RequestTransform: Templates/Mortgage/MSP/MSP.FlexAccountViewRead.Request.xslt?Element=LoanActiveStatusFlag,LoanCreditQualityPreviousCode,CurrentPaymentOutstandingBalance
-- ResponseTransform: Templates/Mortgage/MSP/MSP.QBO.Response.xslt ** Generic QBO transform that returns `ResponseHeader` and `ResponseBody` XML nodes
+- Endpoint: Soap Action based on endpoints schema `FlexAccountView/v2.15/FlexAccountViewRead`
+- RequestTransform: XSLT to create the outbound SOAP request `Templates/Mortgage/MSP/MSP.FlexAccountViewRead.Request.xslt?Element=LoanActiveStatusFlag,LoanCreditQualityPreviousCode,CurrentPaymentOutstandingBalance`
+- ResponseTransform: XSLT to transform the results from MSP `Templates/Mortgage/MSP/MSP.QBO.Response.xslt`
 
-Once configured, you may call `Loan/MSPFAV` and pass Output=Xml to view the results on the browser. 
+Once configured, you may call `Loan/MSPFAV?Output=Xml` 
+
+## FlexAccountView entitlement
+### FlexAccountView configuration
+``` xml
+<ConfigurationEntryItem>
+      <ConfigurationEntry>MSPFAV</ConfigurationEntry>
+      <Source>Loan.config</Source>
+      <ConfigurationType>qbo.Application.Configuration.ServiceCollection</ConfigurationType>
+      <ConfigurationKey>MSPFAV</ConfigurationKey>
+      <ConfigurationXml>
+        <Service Name="MSPFAV" 
+                 Type="qbo.MSP.MSP, qbo.MSP, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" 
+                 ReturnType="XmlReader" 
+                 RequestTransform="Templates/Mortgage/MSP/MSP.FlexAccountViewRead.Request.xslt?Element=LoanActiveStatusFlag,LoanCreditQualityPreviousCode,LoanCurrentYearPaymentReceivedTable,LoanDischargeDate,LoanInterestInAdvanceCode,LoanLossReserveFlatAmount,LoanLossReservePercentage" 
+                 ResponseTransform="Templates/Mortgage/MSP/MSP.QBO.Response.xslt" 
+                 EndPoint="FlexAccountView/v2.15/FlexAccountViewRead" 
+                 Async="False" 
+                 RequireStream="False" 
+                 CompleteStep="False" 
+                 LogData="True" 
+                 Repeatable="OneActive" 
+                 AllowInheritance="True" />
+      </ConfigurationXml>
+    </ConfigurationEntryItem>
+```
+
+### FlexAccountView parameters
+
+|Parameter|Description|Required/Optional|
+|-|-|-|
+|Loan|Loan number|required|
+|Element|Elements submitted when invoking the endpoint will overwrite any default element listed in the service config Request Transform|optional|  
+|ViewName|View configured previously in MSP which will return set of elements|optional|  
+
+
+### Calling FlexAccountView 
+
+``` http
+POST /Mortgage/Loan.ashx/MSPFAV
+Loan=123456789
+&Element=CurrentPrincipalBalance
+&Output=Xml
+```
+
 
