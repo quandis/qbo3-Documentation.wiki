@@ -49,12 +49,16 @@ Once configured, you may call `Loan/MSPFAV?Output=Xml`
 |ViewName|View configured previously in MSP which will return set of elements|optional|  
 
 
-### Calling FlexAccountView 
+### FlexAccountView Request
 
 ``` http
 POST /Mortgage/Loan.ashx/MSPFAV
 Loan=123456789
 &Element=CurrentPrincipalBalance
+&Output=Xml
+
+POST /Mortgage/Loan.ashx/MSPFAV
+Loan=123456789
 &Output=Xml
 ```
 
