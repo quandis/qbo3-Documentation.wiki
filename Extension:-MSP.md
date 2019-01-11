@@ -24,6 +24,9 @@ Configured service entry in QBO as Loan/MSPMSPFAV with:
 * RequestTransform Parameters - Optional Element param which can be overridden by supplying `Element` when invoking the endpoint
 * ResponseTransform - Templates/Mortgage/MSP/MSP.QBO.Response.xslt     
 
+The Element node in RequestTransform gives you the ability to create custom views to extract different elements from MSP.  
+A service config entry can be created for MSPFAVDetails which would have one set of elements listed giving you a detailed view into the Loan.  An additional service config entry could be configured for MSPFAVDefault which would give you default related elements.  This give you the ability to control the elements being accessed by different roles.
+
 ``` xml
 <ConfigurationEntryItem>
       <ConfigurationEntry>MSPFAV</ConfigurationEntry>
