@@ -105,7 +105,7 @@ Loan=123456789
       <FlexAccountViewReadRq>
         <RequestBody>
           <ClientId>123</ClientId>
-          <LoanNumber>0000107481</LoanNumber>
+          <LoanNumber>0000000123</LoanNumber>
           <Element>CurrentPrincipalBalance</Element>
           <Element>CurrentPaymentOutstandingBalance</Element>
         </RequestBody>
@@ -186,6 +186,80 @@ POST /Mortgage/Loan.ashx/MSPLoanActivity
 Loan=123456789
 &Filters=CustomerServiceActivity,CommentLogs
 &Output=Xml
+```
 
 
+### MSPLoanActivity SOAP Request
+``` xml
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ns="http://www.fnfis.com/services/Services-Common" xmlns:tns="http://www.fnfis.com/services/Services-Common/LoanActivityRead/1.0" xmlns:qbo="http://services.quandis.com/MSP/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<soapenv:Body>
+		<ns:LoanActivityRead>
+			<RequestContext>
+				<CorrelationId></CorrelationId>
+				<UserCompany>Acme</UserCompany>
+				<UserId>TestSystem</UserId>
+				<Credentials>
+					<MSPCredentialList>
+						<SystemId>TestSystem</SystemId>
+						<MSPCredential>
+							<ClientId>123</ClientId>
+							<MSPId>MWSTest</MSPId>
+							<RACFId>TestUserName</RACFId>
+							<RACFPassword>TestCredential</RACFPassword>
+						</MSPCredential>
+					</MSPCredentialList>
+				</Credentials>
+				<ApplicationId>123</ApplicationId>
+				<Provider>TestProvier</Provider>
+				<Locale>
+					<ISOCountryCode>US</ISOCountryCode>
+					<ISOLanguageCode>en</ISOLanguageCode>
+				</Locale>
+				<EchoRequestContextFlag>0</EchoRequestContextFlag>
+			</RequestContext>
+			<LoanActivityReadRq>
+				<RequestBody>
+					<ClientId>123</ClientId>
+					<LoanNumber>0000000123</LoanNumber>
+				</RequestBody>
+			</LoanActivityReadRq>
+		</ns:LoanActivityRead>
+	</soapenv:Body>
+</soapenv:Envelope>
+```
+### MSPLoanActivity MSP Response
+``` xml
+<?xml version="1.0" encoding="utf-8"?>
+<LoanCollection>
+	<Results>
+		<ResponseHeader>
+			<Status>
+				<StatusCode>Success</StatusCode>
+				<ResultCode>0</ResultCode>
+			</Status>
+		</ResponseHeader>
+		<ResponseBody>
+			<ClientId>123</ClientId>
+			<LoanNumber>0000000123</LoanNumber>
+			<LoanActivity>
+				<ActivityType>LET</ActivityType>
+				<ActivityDate>2018-12-31</ActivityDate>
+				<ActivityUserID>***</ActivityUserID>
+				<CommentLogCode>YE018</CommentLogCode>
+				<ActivityDescriptions>
+					<ActivityDescription>A00 - ARMINDA O CERRUTO</ActivityDescription>
+				</ActivityDescriptions>
+			</LoanActivity>
+			<LoanActivity>
+				<ActivityType>LET</ActivityType>
+				<ActivityDate>2018-07-26</ActivityDate>
+				<ActivityUserID>NCI</ActivityUserID>
+				<CommentLogCode>ST799</CommentLogCode>
+				<ActivityDescriptions>
+					<ActivityDescription>001 - ARM Adjustment LTR 07/25/18</ActivityDescription>
+				</ActivityDescriptions>
+			</LoanActivity>
+		</ResponseBody>
+	</Results>
+</LoanCollection>
 ```
