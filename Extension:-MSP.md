@@ -268,3 +268,34 @@ Loan=123456789
 ### MSPLoanSearch - LoanSearch Configuration
 
 Configured service entry in QBO as Loan/MSPLoanSearch with: 
+* Endpoint - LoanSearch/v3.04/LoanSearchRead
+* RequestTransform - Templates/Mortgage/MSP/MSP.LoanSearchRead.Request.xslt?MultiClientSearchFlag=false&MaxReturnSize=25
+* ResponseTransform - Templates/Mortgage/MSP/MSP.QBO.Response.xslt     
+
+RequestTransform can have optional parameters:
+* MultiClientSearchFlag - Boolean flag to indicates if all all Client Numbers for the MSP customer are searched
+* MaxReturnSize - Number of rows to return.  Max size is 500
+
+
+``` xml
+    <ConfigurationEntryItem>
+      <ConfigurationEntry>MSPLoanSearchRequest</ConfigurationEntry>
+      <Source>Loan.config</Source>
+      <ConfigurationType>qbo.Application.Configuration.ServiceCollection</ConfigurationType>
+      <ConfigurationKey>MSPLoanSearchRequest</ConfigurationKey>
+      <ConfigurationXml>
+        <Service Name="MSPLoanSearchRequest"
+                 Type="qbo.MSP.MSP, qbo.MSP, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+                 ReturnType="XmlReader"
+                 RequestTransform="Templates/Mortgage/MSP/MSP.LoanSearchRead.Request.xslt?MultiClientSearchFlag=false&amp;MaxReturnSize=25"
+                 ResponseTransform="Templates/Mortgage/MSP/MSP.QBO.Response.xslt"
+                 EndPoint="LoanSearch/v3.04/LoanSearchRead"
+                 Async="False"
+                 RequireStream="False"
+                 CompleteStep="False"
+                 LogData="True"
+                 Repeatable="OneActive"
+                 AllowInheritance="True" />
+      </ConfigurationXml>
+    </ConfigurationEntryItem>
+```
