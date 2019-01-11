@@ -308,11 +308,18 @@ The following categories can be used to search loans in MSP
 * Key Loan Identifiers
 * Credit Card Information
 
-|Parameter|Description|Required/Optional|Possible Values|
-|-|-|-|-|
-|BorrowerType|Type of contact being searched|optional|Borrower, CoBorrower, EitherBorrower|
-|LastName|Last name of borrower|optional||
-|FirstName|First name of borrower|optional||
-|SSN|Loan Search will not identify loans that have TIN as opposed to a SSN assigned (Max Len 16) |optional||
-|AddressType|Type of property searched|optional|Mailing, Property, REO_LossMitt, PropertyOrMailing|
-|Address|Street number and street name portion of the property or mailing address|optional||
+|Parameter|Search Category|Description|Required/Optional|Possible Values|
+|-|-|-|-|-|
+|BorrowerType|Borrower|Type of contact being searched|optional|Borrower, CoBorrower, EitherBorrower|
+|LastName|Borrower|Last name of borrower|optional||
+|FirstName|Borrower|First name of borrower|optional||
+|SSN|Borrower|Loan Search will not identify loans that have TIN as opposed to a SSN assigned (Max Len 16) |optional||
+|AddressType|Address|Type of property searched|optional|Mailing, Property, REO_LossMitt, PropertyOrMailing|
+|Address|Address|Street number and street name portion of the property or mailing address|optional||
+|City|Address|City name|optional||
+|State|Address|State abbreviation|optional||
+|PostalCode|Address|Address postal code|optional||
+|Element|Key Identifier|Enumerated key field that will be used for searching|optional|LoanNumber, OldLoanNumber, PropertyTaxID,TaxServicerNumber, FHANumber, BankruptcyCaseNumber, PreExpandedLoanNumber, HELOCLoanNumber, HELOCBankAccountNumber, HazardPolicyNumber, InvestorLoanNumber, VALoanNumber, PMIGuarantyNumber, MERSMinNumber, HELOCLinkNumber, PhoneOrFaxNumber, EmailAddress |
+|Value|Key Identifier|Value to search for when Element Key is used|optional||
+|CCNumber|Credit Card|Credit Card number search|optional||
+
