@@ -314,6 +314,5 @@ The following categories can be used to search loans in MSP
 |LastName|Last name of borrower|optional||
 |FirstName|First name of borrower|optional||
 |SSN|Loan Search will not identify loans that have TIN as opposed to a SSN assigned (Max Len 16) |optional||
-
 |AddressType|Type of property searched|optional|Mailing, Property, REO_LossMitt, PropertyOrMailing|
 |Address|Street number and street name portion of the property or mailing address|optional||
