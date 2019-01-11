@@ -299,3 +299,12 @@ RequestTransform can have optional parameters:
       </ConfigurationXml>
     </ConfigurationEntryItem>
 ```
+
+### MSPLoanSearch Parameters
+
+The following categories can be used to search loans in MSP
+* Borrower/CoBorrower
+* Property/Mailing/REO Addresses
+* Key Loan Identifiers
+* Credit Card Information
+
