@@ -323,3 +323,38 @@ The following categories can be used to search loans in MSP
 |Value|Key Identifier|Value to search for when Element Key is used|optional||
 |CCNumber|Credit Card|Credit Card number search|optional||
 
+### MSPLoanSearch Request
+
+``` http
+POST /Mortgage/Loan.ashx/MSPLoanSearch
+BorrowerType=Borrower
+&LastName=SMITH
+&Output=Xml
+
+POST /Mortgage/Loan.ashx/MSPLoanSearch
+BorrowerType=CoBorrower
+&SSN=000112222
+&Output=Xml
+
+POST /Mortgage/Loan.ashx/MSPLoanSearch
+AddressType=Property
+&Address=Thomas Ave
+&Output=Xml
+
+POST /Mortgage/Loan.ashx/MSPLoanSearch
+AddressType=Mailing
+&Address=Thomas Ave
+&City=Rancho Santa Margarita
+&State=CA
+&Output=Xml
+
+POST /Mortgage/Loan.ashx/MSPLoanSearch
+Element=LoanNumber
+&Value=0000000123
+&Output=Xml
+
+POST /Mortgage/Loan.ashx/MSPLoanSearch
+Element=PhoneOrFaxNumber
+&Value=9495500000
+&Output=Xml
+```
