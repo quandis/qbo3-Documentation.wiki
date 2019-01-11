@@ -358,3 +358,121 @@ Element=PhoneOrFaxNumber
 &Value=9495500000
 &Output=Xml
 ```
+
+### MSPLoanSearch SOAP Request
+``` xml
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ns="http://www.fnfis.com/services/Services-Common" xmlns:tns="http://www.fnfis.com/services/Services-Common/LoanSearch/3.04" xmlns:qbo="http://services.quandis.com/MSP/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<soapenv:Body>
+		<tns:LoanSearchRead>
+			<RequestContext>
+				<CorrelationId></CorrelationId>
+				<UserCompany>Acme</UserCompany>
+				<UserId>TestSystem</UserId>
+				<Credentials>
+					<MSPCredentialList>
+						<SystemId>TestSystem</SystemId>
+						<MSPCredential>
+							<ClientId>123</ClientId>
+							<MSPId>MWSTest</MSPId>
+							<RACFId>TestUserName</RACFId>
+							<RACFPassword>TestCredential</RACFPassword>
+						</MSPCredential>
+					</MSPCredentialList>
+				</Credentials>
+				<ApplicationId>123</ApplicationId>
+				<Provider>TestProvier</Provider>
+				<Locale>
+					<ISOCountryCode>US</ISOCountryCode>
+					<ISOLanguageCode>en</ISOLanguageCode>
+				</Locale>
+				<EchoRequestContextFlag>0</EchoRequestContextFlag>
+			</RequestContext>
+			<LoanSearchReadRq>
+				<RequestBody>
+					<ClientId>123</ClientId>
+					<MultiClientSearchFlag>false</MultiClientSearchFlag>
+					<MaxReturnSize>25</MaxReturnSize>
+					<SearchCriteria>
+						<NameSearchInfo>
+							<BorrowerIndicator>Borrower</BorrowerIndicator>
+							<LastName>LASTY</LastName>
+						</NameSearchInfo>
+					</SearchCriteria>
+				</RequestBody>
+			</LoanSearchReadRq>
+		</tns:LoanSearchRead>
+	</soapenv:Body>
+</soapenv:Envelope>
+```
+### MSPLoanSearch MSP Response
+``` xml
+<?xml version="1.0" encoding="utf-8"?>
+<LoanCollection>
+	<Results>
+		<ResponseHeader>
+			<Status>
+				<StatusCode>Success</StatusCode>
+				<ResultCode>0</ResultCode>
+			</Status>
+		</ResponseHeader>
+		<ResponseBody>
+			<RecordCount>2</RecordCount>
+			<LoanSearchResults>
+				<LoanSearchResult>
+					<ClientId>123</ClientId>
+					<LoanNumber>0000000123</LoanNumber>
+					<Name>
+						<BorrowerIndicator>Borrower</BorrowerIndicator>
+						<LastName>LASTY</LastName>
+						<FirstName>FIRSTY</FirstName>
+						<MiddleName>O</MiddleName>
+					</Name>
+					<Address>
+						<AddressType>Mailing</AddressType>
+						<StreetName>111 COLD STREET</StreetName>
+						<CityName>TACOMA</CityName>
+						<StateAbbreviation>WA</StateAbbreviation>
+						<PostalCode>98407</PostalCode>
+					</Address>
+					<Address>
+						<AddressType>Property</AddressType>
+						<StreetName>12345 DEEPWOOD CREEK DR</StreetName>
+						<CityName>OKLAHOMA CITY</CityName>
+						<StateAbbreviation>OK</StateAbbreviation>
+						<PostalCode>73142</PostalCode>
+					</Address>
+				</LoanSearchResult>
+				<LoanSearchResult>
+					<ClientId>123</ClientId>
+					<LoanNumber>0000000456</LoanNumber>
+					<Name>
+						<BorrowerIndicator>Borrower</BorrowerIndicator>
+						<LastName>LASTY</LastName>
+						<FirstName>RONALD</FirstName>
+						<MiddleName>Q</MiddleName>
+					</Name>
+					<Name>
+						<BorrowerIndicator>CoBorrower</BorrowerIndicator>
+						<LastName>BLAD</LastName>
+						<FirstName>OSCAR</FirstName>
+					</Name>
+					<Address>
+						<AddressType>Mailing</AddressType>
+						<StreetName>12545 SW HARVEST BERRY LNDG</StreetName>
+						<CityName>SPOKANE</CityName>
+						<StateAbbreviation>WA</StateAbbreviation>
+						<PostalCode>99207</PostalCode>
+					</Address>
+					<Address>
+						<AddressType>Property</AddressType>
+						<StreetName>4580 NARROWS RD N</StreetName>
+						<CityName>STATEN ISLAND</CityName>
+						<StateAbbreviation>NY</StateAbbreviation>
+						<PostalCode>10305</PostalCode>
+					</Address>
+				</LoanSearchResult>
+			</LoanSearchResults>
+		</ResponseBody>
+	</Results>
+</LoanCollection>
+```
