@@ -10,7 +10,10 @@ From Design > Configuration > Modules, choose a module to extend with a Service 
 - Return Type: XmlReader
 - Plugin Type: qbo.MSP.MSP, qbo.MSP
 - Endpoint: Soap Action based on endpoints schema `FlexAccountView/v2.15/FlexAccountViewRead`
-- RequestTransform: XSLT to create the outbound SOAP request `Templates/Mortgage/MSP/MSP.FlexAccountViewRead.Request.xslt?Element=LoanActiveStatusFlag,LoanCreditQualityPreviousCode,CurrentPaymentOutstandingBalance`
+- RequestTransform: XSLT to create the outbound SOAP request; e.g.: 
+``` http
+Templates/Mortgage/MSP/MSP.FlexAccountViewRead.Request.xslt?Element=LoanActiveStatusFlag,LoanCreditQualityPreviousCode,CurrentPaymentOutstandingBalance
+```
 - ResponseTransform: XSLT to transform the results from MSP `Templates/Mortgage/MSP/MSP.QBO.Response.xslt`
 
 Once configured, you may call `Loan/MSPFAV?Output=Xml` 
