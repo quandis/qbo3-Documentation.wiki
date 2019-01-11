@@ -263,3 +263,8 @@ Loan=123456789
 	</Results>
 </LoanCollection>
 ```
+
+## LoanSearch Entitlement
+### MSPLoanSearch - LoanSearch Configuration
+
+Configured service entry in QBO as Loan/MSPLoanSearch with: 
