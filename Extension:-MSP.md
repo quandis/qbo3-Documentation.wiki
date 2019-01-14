@@ -476,3 +476,167 @@ Element=PhoneOrFaxNumber
 	</Results>
 </LoanCollection>
 ```
+
+## PropertyProfile Entitlement
+### MSPProperty - PropertyProfile Configuration
+
+Configured service entry in QBO as Loan/MSPProperty with: 
+* Endpoint - PropertyProfile/v4.0/PropertyProfileRead
+* RequestTransform - Templates/Mortgage/MSP/MSP.PropertyProfileRead.Request.xslt
+* ResponseTransform - Templates/Mortgage/MSP/MSP.QBO.Response.xslt     
+
+
+``` xml
+    <ConfigurationEntryItem>
+      <ConfigurationEntry>MSPProperty</ConfigurationEntry>
+      <Source>Loan.config</Source>
+      <ConfigurationType>qbo.Application.Configuration.ServiceCollection</ConfigurationType>
+      <ConfigurationKey>MSPProperty</ConfigurationKey>
+      <ConfigurationXml>
+        <Service Name="MSPProperty" 
+                 Type="qbo.MSP.MSP, qbo.MSP, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" 
+                 ReturnType="XmlReader" 
+                 RequestTransform="Templates/Mortgage/MSP/MSP.PropertyProfileRead.Request.xslt" 
+                 ResponseTransform="Templates/Mortgage/MSP/MSP.QBO.Response.xslt" 
+                 EndPoint="PropertyProfile/v4.0/PropertyProfileRead" 
+                 Async="False" 
+                 RequireStream="False" 
+                 CompleteStep="False" 
+                 LogData="True" 
+                 Repeatable="OneActive" 
+                 AllowInheritance="True" />
+      </ConfigurationXml>
+    </ConfigurationEntryItem>
+```
+
+### MSPProperty Parameters
+
+
+|Parameter|Description|Required/Optional|Possible Values|
+|-|-|-|-|
+|Loan|Loan number|required||
+|Exclude|Comma delimited list of information to exlude|optional|ExcludePropertyAddressInfo, ExcludePropertyConditionInfo​, ExcludePropertyDwellingInfo​, ExcludePropertyFloodInfo​, ExcludePropertyLocationInfo​, ExcludePropertyOccupancyInfo​, ExcludePropertyValueInfo​, ExcludeMortgageRecordingInfo​, ExcludePropertyCondoInsuranceInfooptional
+
+### MSPProperty Request
+
+``` http
+POST /Mortgage/Loan.ashx/MSPProperty
+Loan=0000000123
+&Output=Xml
+
+POST /Mortgage/Loan.ashx/MSPProperty
+Loan=0000000123
+&Exclude=ExcludePropertyAddressInfo,ExcludePropertyDwellingInfo
+&Output=Xml
+
+```
+
+### MSPProperty SOAP Request
+``` xml
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ns="http://www.fnfis.com/services/Services-Common/PropertyProfile/4.0" xmlns:tns="http://www.fnfis.com/services/Services-Common/PropertyProfileRead/1.0" xmlns:qbo="http://services.quandis.com/MSP/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<soapenv:Body>
+		<ns:PropertyProfileRead>
+			<RequestContext>
+				<CorrelationId></CorrelationId>
+				<UserCompany>Acme</UserCompany>
+				<UserId>TestSystem</UserId>
+				<Credentials>
+					<MSPCredentialList>
+						<SystemId>TestSystem</SystemId>
+						<MSPCredential>
+							<ClientId>123</ClientId>
+							<MSPId>MWSTest</MSPId>
+							<RACFId>TestUserName</RACFId>
+							<RACFPassword>TestCredential</RACFPassword>
+						</MSPCredential>
+					</MSPCredentialList>
+				</Credentials>
+				<ApplicationId>123</ApplicationId>
+				<Provider>TestProvier</Provider>
+				<Locale>
+					<ISOCountryCode>US</ISOCountryCode>
+					<ISOLanguageCode>en</ISOLanguageCode>
+				</Locale>
+				<EchoRequestContextFlag>0</EchoRequestContextFlag>
+			</RequestContext>
+			<PropertyProfileReadRq>
+				<RequestBody>
+					<ClientId>123</ClientId>
+					<LoanNumber>00000123</LoanNumber>
+					<ExcludePropertyAddressInfo>true</ExcludePropertyAddressInfo>
+					<ExcludePropertyDwellingInfo>true</ExcludePropertyDwellingInfo>
+				</RequestBody>
+			</PropertyProfileReadRq>
+		</ns:PropertyProfileRead>
+	</soapenv:Body>
+</soapenv:Envelope>
+```
+### MSPProperty MSP Response
+``` xml
+<?xml version="1.0" encoding="utf-8"?>
+<LoanCollection>
+	<Results>
+		<ResponseHeader>
+			<Status>
+				<StatusCode>Success</StatusCode>
+				<ResultCode>0</ResultCode>
+				<InformationalMessage>-=SPOC=-                               LOAN PAST DUE   3 MONTHS</InformationalMessage>
+				<InformationalMessage>30 DAYS PAST INSPECTION REQUEST</InformationalMessage>
+			</Status>
+		</ResponseHeader>
+		<ResponseBody>
+			<ClientId>123</ClientId>
+			<LoanNumber>0000000123</LoanNumber>
+			<PropertyFloodInfo>
+				<FIRMInfo>
+					<CommunityParticipationStartDate>1974-07-02</CommunityParticipationStartDate>
+					<CommunityNumber>530148</CommunityNumber>
+					<PanelNumber>0005</PanelNumber>
+					<MapSuffixNumber>B</MapSuffixNumber>
+					<PanelEffectiveDate>1983-12-01</PanelEffectiveDate>
+					<ProgramType>R</ProgramType>
+				</FIRMInfo>
+				<LOMA_R>
+					<LetterOfMapChangeCode>N</LetterOfMapChangeCode>
+					<LOMADeterminationDate>2013-09-17</LOMADeterminationDate>
+					<Zone>C</Zone>
+					<PartialZoneCode>N</PartialZoneCode>
+					<ContractType>L</ContractType>
+					<ComplianceCompanyPartyID>FARET</ComplianceCompanyPartyID>
+					<MappingCompany>FARET</MappingCompany>
+					<MappingFeeAmount>5.00</MappingFeeAmount>
+					<CertificateNumber>1309689632</CertificateNumber>
+				</LOMA_R>
+			</PropertyFloodInfo>
+			<PropertyLocationInfo>
+				<LegalDescriptions>
+					<ExtendedLegalDescriptionCompleteFlag>false</ExtendedLegalDescriptionCompleteFlag>
+					<PrimaryLegalDescription>
+						<MultiplePropertyFlag>false</MultiplePropertyFlag>
+					</PrimaryLegalDescription>
+				</LegalDescriptions>
+				<StateAndCountyCodesInfo>
+					<IBMStateCode>46</IBMStateCode>
+					<IBMCountyCode>053</IBMCountyCode>
+					<IBMCityCode>0750</IBMCityCode>
+					<SMSACode>8200</SMSACode>
+					<SMSACensusTractCode>0006.03</SMSACensusTractCode>
+					<FIPSStateCode>53</FIPSStateCode>
+				</StateAndCountyCodesInfo>
+			</PropertyLocationInfo>
+			<PropertyOccupancyInfo>
+				<OccupancyInfo>
+					<CurrentOccupancyPurpose>1</CurrentOccupancyPurpose>
+					<CurrentOccupancyStatus>1</CurrentOccupancyStatus>
+					<MasterOccupancyStatusCode>1</MasterOccupancyStatusCode>
+					<MasterOccupancyStatusCodeDescription>ORIGINAL OWNER</MasterOccupancyStatusCodeDescription>
+				</OccupancyInfo>
+			</PropertyOccupancyInfo>
+			<PropertyValueInfo>
+				<OriginalPropertyAndLandValueAmount>115000</OriginalPropertyAndLandValueAmount>
+				<CurrentPropertyAndLandValueAmount>115000</CurrentPropertyAndLandValueAmount>
+			</PropertyValueInfo>
+		</ResponseBody>
+	</Results>
+</LoanCollection>
+```
