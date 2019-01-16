@@ -1,6 +1,7 @@
 The qbo.Security.Azure plugin assembly provides a new endpoint (/Security/Azure.ashx) and logic to allow users to authenticate and log in to QBO by signing in to their specified Azure Active Directory tenant.
 
 **Azure Active Directory Setup**
+
 1. Log in to Azure Portal.
 2. Open the Azure Active Directory tab.
 3. Select App registrations.
@@ -15,6 +16,7 @@ https://local.quandis.net/Security/Azure.ashx/Authenticate
 9. Hit Settings, Reply URLs, and ensure that the value used for the sign on URL is present.
 
 **Plugin Setup**
+
 1. Include Azure.Targets in your build script, and ensure the qbo.Security.Azure assembly is built and deployed.
 2. Create new SystemDefault rows for qbo.Security.Azure.Properties.Settings.AzureTenantID with the specific Tenant ID, and qbo.Security.Azure.Properties.Settings.AzureClientID with the client ID of the application's registration in the previous tenant's Azure Active Directory instance.
 3. Modify Web.Config to allow anonymous access to our new endpoint by adding the following location element. In normal web.config files, there should be similar entries for Theme.ashx and Security/Login.ashx:
@@ -29,11 +31,11 @@ https://local.quandis.net/Security/Azure.ashx/Authenticate
 ```
 
 **Login Button Setup**
+
 The functionality is designed to be invoked using a new button on the login page. The theme.Servicemac solution has an example with its override of theme.xslt. The button needs to point to Security/Azure.ashx/Authenticate which is the entry point for users to authenticate with Azure Active Directory:
 ```xml
 <a href="Security/Azure.ashx/Authenticate">
-	<img
-                    src="https://docs.microsoft.com/en-us/azure/active-directory/develop/media/howto-add-branding-in-azure-ad-apps/ms-symbollockup_signin_light.png"
+	<img src="https://docs.microsoft.com/en-us/azure/active-directory/develop/media/howto-add-branding-in-azure-ad-apps/ms-symbollockup_signin_light.png"
                     height="41" width="215" />
 </a>
 ```
