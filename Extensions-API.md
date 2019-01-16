@@ -1020,6 +1020,7 @@ QBO's core framework includes the following interfaces:
 |[IService](https://github.com/quandis/qbo3-Documentation/wiki/Extension:-IService)|Walkthough of creating a basic `IService` plugin.|
 |[SqlService](https://github.com/quandis/qbo3-Documentation/wiki/Extension:-SqlService)|Read and/or write data on remote databases.|
 |[Recipe](https://github.com/quandis/qbo3-Documentation/wiki/Extension:-Recipe)|Wrap multiple QBO methods into a single transaction.|
+|[Azure](https://github.com/quandis/qbo3-Documentation/wiki/Extension:-Azure)|Leverage Azure cloud services for documents, queues, authentication and more.|
 
 ## Fintech  Extensions
 
