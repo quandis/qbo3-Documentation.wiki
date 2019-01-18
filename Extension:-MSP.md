@@ -687,6 +687,21 @@ The following categories can be used when supplying parameters to update propert
 |-|-|-|-|-|
 |Loan||Loan number|required||
 |PropertyAddressInfo.HouseNumber|PropertyAddressInfo|House number for the property address|optional||
+|PropertyAddressInfo.StreetDirectionPrefix|PropertyAddressInfo|Street direction|optional||
+|PropertyAddressInfo.StreetName|PropertyAddressInfo|Street name of property address|optional||
+|PropertyAddressInfo.CityName|PropertyAddressInfo|City of property address|optional||
+|PropertyAddressInfo.StateAbbreviation|PropertyAddressInfo|2 char state abbreviation|optional||
+|PropertyAddressInfo.UnitID|PropertyAddressInfo|Unit identification for property|optional||
+|PropertyAddressInfo.PostalCode|PropertyAddressInfo|Zip code for property|optional||
+|PropertyAddressInfo.PostalCodeSuffix|PropertyAddressInfo|Zip suffix code of the property|optional||
+|PropertyDwellingInfo.Types.YearBuilt|PropertyDwellingInfo.Type|Year property was built|optional||
+|PropertyDwellingInfo.Types.DevelopmentType|PropertyDwellingInfo.Type||optional||
+|PropertyDwellingInfo.Types.OwnerType|PropertyDwellingInfo.Type|Code indicating the type of ownership for the property, such as fee simple, leasehold and installment contract|optional||
+|PropertyDwellingInfo.Types.PropertyType|PropertyDwellingInfo.Type||optional||
+|PropertyDwellingInfo.Types.UserDefiniedProperty|PropertyDwellingInfo.Type|Client-defined code indicating the type of property securing the loan (max len 3)|optional||
+|PropertyDwellingInfo.Types.FNMAProjectType|PropertyDwellingInfo.Type||optional||
+
+
 
 
 ### MSPPropertyUpdate Request
