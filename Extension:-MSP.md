@@ -673,9 +673,20 @@ Configured service entry in QBO as Loan/MSPProperty with:
 ```
 
 ### MSPPropertyUpdate Parameters
-
+The following categories can be used when supplying parameters to update property related information
+* PropertyAddressInfo
+* PropertyDwellingInfo
+* PropertyFloodInfo
+* PropertyLocationInfo
+* PropertyOccupancyInfo
+* PropertyValueInfo
+* MortgageRecordingInfo
+* PropertyCondoInsuranceInfo
 
 |Parameter|Category|Description|Required/Optional|Possible Values|
 |-|-|-|-|-|
+|Loan||Loan number|required||
+|PropertyAddressInfo.HouseNumber|PropertyAddressInfo|House number for the property address|optional||
+
 
 ### MSPPropertyUpdate Request
