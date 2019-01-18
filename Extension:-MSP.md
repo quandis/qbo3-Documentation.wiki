@@ -640,3 +640,42 @@ Loan=0000000123
 	</Results>
 </LoanCollection>
 ```
+
+### MSPPropertyUpdate - PropertyProfileUpdate Configuration
+
+Configured service entry in QBO as Loan/MSPProperty with: 
+* Endpoint - PropertyProfile/v4.0/PropertyProfileUpdate
+* RequestTransform - Templates/Mortgage/MSP/MSP.PropertyProfileUpdate.Request.xslt
+* ResponseTransform - Templates/Mortgage/MSP/MSP.QBO.Response.xslt     
+
+
+``` xml
+    <ConfigurationEntryItem>
+	<ConfigurationEntry>MSPPropertyUpdate</ConfigurationEntry>
+	<Source>Loan.config</Source>
+	<ConfigurationType>qbo.Application.Configuration.ServiceCollection</ConfigurationType>
+	<ConfigurationKey>MSPPropertyUpdate</ConfigurationKey>
+	<ConfigurationXml>
+		<Service Name="MSPPropertyUpdate"
+                 Type="qbo.MSP.MSP, qbo.MSP, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+                 ReturnType="XmlReader"
+                 RequestTransform="Templates/Mortgage/MSP/MSP.PropertyProfileUpdate.Request.xslt"
+                 ResponseTransform="Templates/Mortgage/MSP/MSP.QBO.Response.xslt"
+                 EndPoint="PropertyProfile/v4.0/PropertyProfileUpdate"
+                 Async="False"
+                 RequireStream="False"
+                 CompleteStep="False"
+                 LogData="True"
+                 Repeatable="OneActive"
+                 AllowInheritance="True" />
+	</ConfigurationXml>
+</ConfigurationEntryItem>
+```
+
+### MSPPropertyUpdate Parameters
+
+
+|Parameter|Category|Description|Required/Optional|Possible Values|
+|-|-|-|-|-|
+
+### MSPPropertyUpdate Request
