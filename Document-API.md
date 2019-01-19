@@ -68,7 +68,7 @@ Additional `IFileObjects` may be created for custom imaging systems. etc.
 
 The `Attachment` class supports dynamic compression of files to help manage space consumed and storage costs. When configuring an `IFileObject`, if you specify the `Compression` property to `true`, all files written will be compressed.
 
-> Note: if you change the `Compression` setting after writing files, you may get errors. For example, if you start with `Compression=true`, write `HelloWorld.txt`, change to `Compression=false` and read `HelloWorld.txt`, you will receive the encrypted version. 
+> Note: if you change the `Compression` setting after writing files, you may get errors. For example, if you start with `Compression=true`, write `HelloWorld.txt`, change to `Compression=false` and read `HelloWorld.txt`, you will receive the compressed version. 
 
 #### `IFileObject` Properties
 
