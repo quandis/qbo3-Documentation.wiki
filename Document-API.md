@@ -356,12 +356,14 @@ My monthly payment will be in the amount of U.S. $1,507.55. Payments start on 1/
 
 Create items:
 
-* LoanAmount: `ValueType` is `Money`, `Prompt` is "I promise to pay U.S. ${Value} (this amount is called 'Principle')"
-* InterestRate: `ValueType` is `Float`, `Prompt` is "I will pay interest at a yearly rate of {Value}%."
-* Payment: `ValueType` is `Money`, `Prompt` is "My monthly payment will be in the amount of U.S. ${Value}."
-* StartDate: `ValueType` is `Date`, `Prompt` is "Payments start on {Value}, with late charges starting"
-* Borrower: `ValueType` is `String`, `Prompt` is "Mortgage is issued to {Value}, known as the mortgagor."
-* Insurance: `ValueType` is `Boolean`, ``Prompt`` is "PMI Required: {Value}"
+|Item|ValueType|Prompt|
+|-|-|-|
+|LoanAmount|Money|I promise to pay U.S. ${Value} (this amount is called 'Principle')|
+|InterestRate|Float|I will pay interest at a yearly rate of {Value}%.|
+|Payment|Money|My monthly payment will be in the amount of U.S. ${Value}.|
+|StartDate|Date|Payments start on {Value}, with late charges starting|
+|Borrower|String|Mortgage is issued to {Value}, known as the mortgagor.|
+|Insurance|Boolean|PMI Required: {Value}|
 
 The engine will look for the `Prompt` string of text, where the `{Value}` can be any string matching the item's value type. For example, given the prompt:
 
@@ -371,7 +373,7 @@ the following results would be obtained:
 
 * "I promise to pay U.S. 50,500.25 (this amount is called 'Principle')" => 350000.25
 * "I promise to pay U.S. 50500.25 (this amount is called 'Principle')" => 350000.25
-* "I promise to pay U.S. 505,00.25 (this amount is called 'Principle')" => no match because 3505,00.25 is not a valid monetary amount
+* "I promise to pay U.S. 505,00.25 (this amount is called 'Principle')" => no match because 505,00.25 is not a valid monetary amount
 * "I promise to pay U.S. 2/25/2017 (this amount is called 'Principle')" => no match
 * "I promise to pay U.S. $abc123 (this amount is called 'Principle')" => no match
 * "I promise to pay U.S. 350,500.25 (this amount is called 'Principle')" => no match
