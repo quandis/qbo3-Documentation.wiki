@@ -61,9 +61,6 @@ MockConfiguration<T>(DbConfigurationElementCollection<T> collection, T instance,
 where `T` can be any configuration element based on QBO's `DbConfigurationElementCollection` pattern, including:
 
 - Credentials
-- Statements
-- Services (plugins)
-- Filters
 - EncryptionKeys
 - FileObjects
 
@@ -92,6 +89,21 @@ MockConfiguration(section.EncryptionKeys, new EncryptionKey()
   Type = typeof(MockEncryptionKey)
 }, keyName);
 
+```
+
+### Mocking Object Configuration
+
+The `ObjectConfiguration` class represents a QBO module, and comprises several nested configuration collections, including `Statements`, `Filters`, `Services`, `Children` and more. The `qbo.TestHelpers` modules provides `ObjectConfiguration` extensions to mock these nested configuration elements.
+
+``` csharp
+var contact = new ContactObject(User);
+var statement = contact.Configuration.MockStatement(new DbStatement()
+{
+	Name = "MyMockStatement",
+	Query = "SELECT TOP 1 * FROM Contact; SELECT TOP 1 * FROM ConfigurationEntry",
+	ReturnType = OperationReturnType.DataSet
+});
+var dataset = contact.ExecuteDataSetAsync("MyMockStatement", "".ToProperties());
 ```
 
 ### Mocking Application Settings
