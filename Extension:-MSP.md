@@ -683,25 +683,60 @@ The following categories can be used when supplying parameters to update propert
 * MortgageRecordingInfo
 * PropertyCondoInsuranceInfo
 
-|Parameter|Category|Description|Required/Optional|Possible Values|
-|-|-|-|-|-|
+
+|Parameter|Description|Required/Optional|Possible Values|
+|-|-|-|-|
 |Loan||Loan number|required||
-|PropertyAddressInfo.HouseNumber|PropertyAddressInfo|House number for the property address|optional||
-|PropertyAddressInfo.StreetDirectionPrefix|PropertyAddressInfo|Street direction|optional||
-|PropertyAddressInfo.StreetName|PropertyAddressInfo|Street name of property address|optional||
-|PropertyAddressInfo.CityName|PropertyAddressInfo|City of property address|optional||
-|PropertyAddressInfo.StateAbbreviation|PropertyAddressInfo|2 char state abbreviation|optional||
-|PropertyAddressInfo.UnitID|PropertyAddressInfo|Unit identification for property|optional||
-|PropertyAddressInfo.PostalCode|PropertyAddressInfo|Zip code for property|optional||
-|PropertyAddressInfo.PostalCodeSuffix|PropertyAddressInfo|Zip suffix code of the property|optional||
-|PropertyDwellingInfo.Types.YearBuilt|PropertyDwellingInfo.Type|Year property was built|optional||
-|PropertyDwellingInfo.Types.DevelopmentType|PropertyDwellingInfo.Type||optional||
-|PropertyDwellingInfo.Types.OwnerType|PropertyDwellingInfo.Type|Code indicating the type of ownership for the property, such as fee simple, leasehold and installment contract|optional||
-|PropertyDwellingInfo.Types.PropertyType|PropertyDwellingInfo.Type||optional||
-|PropertyDwellingInfo.Types.UserDefiniedProperty|PropertyDwellingInfo.Type|Client-defined code indicating the type of property securing the loan (max len 3)|optional||
-|PropertyDwellingInfo.Types.FNMAProjectType|PropertyDwellingInfo.Type||optional||
+
+### PropertyAddressInfo Parameters
+|Parameter|Description|Required/Optional|Possible Values|
+|-|-|-|-|
+|PropertyAddressInfo.HouseNumber|House number for the property address|optional||
+|PropertyAddressInfo.StreetDirectionPrefix|Street direction|optional||
+|PropertyAddressInfo.StreetName|Street name of property address|optional||
+|PropertyAddressInfo.CityName|City of property address|optional||
+|PropertyAddressInfo.StateAbbreviation|2 char state abbreviation|optional||
+|PropertyAddressInfo.UnitID|Unit identification for property|optional||
+|PropertyAddressInfo.PostalCode|Zip code for property|optional||
+|PropertyAddressInfo.PostalCodeSuffix|Zip suffix code of the property|optional||
+
+### PropertyDwellingInfo Parameters
+|Parameter|Description|Required/Optional|Possible Values|
+|-|-|-|-|
+|PropertyDwellingInfo.Types.YearBuilt|Year property was built|optional||
+|PropertyDwellingInfo.Types.DevelopmentType||optional||
+|PropertyDwellingInfo.Types.OwnerType|Code indicating the type of ownership for the property, such as fee simple, leasehold and installment contract|optional||
+|PropertyDwellingInfo.Types.PropertyType||optional||
+|PropertyDwellingInfo.Types.UserDefiniedProperty|Client-defined code indicating the type of property securing the loan (max len 3)|optional||
+|PropertyDwellingInfo.Types.FNMAProjectType||optional||
+
+### PropertyFloodInfo Parameters
+|Parameter|Description|Required/Optional|Possible Values|
+|-|-|-|-|
+|PropertyFloodInfo.FIRMInfo.CommunityParticipationStartDate|-|-|-|
+|PropertyFloodInfo.FIRMInfo.CommunityNumber|-|-|-|
+|PropertyFloodInfo.FIRMInfo.PanelNumber|-|-|-|
+|PropertyFloodInfo.FIRMInfo.MapSuffixNumber|-|-|-|
+|PropertyFloodInfo.FIRMInfo.PanelEffectiveDate|-|-|-|
+|PropertyFloodInfo.FIRMInfo.ProgramType|-|-|-|
+|PropertyFloodInfo.LOMA_R.LetterOfMapChangeCode|-|-|-|
+|PropertyFloodInfo.LOMA_R.LOMADeterminationDate|-|-|-|		
+|PropertyFloodInfo.LOMA_R.Zone|-|-|-|
+|PropertyFloodInfo.LOMA_R.PartialZoneCode|-|-|-|
+|PropertyFloodInfo.LOMA_R.ComplianceCompanyPartyID|-|-|-|
+|PropertyFloodInfo.LOMA_R.OutsourcerID|-|-|-|
+|PropertyFloodInfo.LOMA_R.MappingCompany|-|-|-|
 
 
-
+### PropertyLocationInfo Parameters
+|Parameter|Description|Required/Optional|Possible Values|
+|-|-|-|-|
+|PropertyLocationInfo.CommunityInfo.CRACommunityFlag|Flag used to indicate whether or not  the property is located in a Community Reinvestment Act (CRA) community|-|-|
+|PropertyLocationInfo.CommunityInfo.LowIncomeFlag|Flag used to indicate whether or not the property is located in a low income area|-|-|
+|PropertyLocationInfo.CommunityInfo.ModerateIncomeFlag|Flag used to indicate whether or not the property is located in a moderate income area|-|-|
+|PropertyLocationInfo.CommunityInfo.SubstantiallyMinorityFlag|Flag used to indicate whether or not the property is located in a substantially minority populated area.|-|-|
+|PropertyLocationInfo.LegalDescriptions.ExtendedLegalDescriptionCompleteFlag|Flag used to indicate whether or not the legal description is complete or not|-|-|
+|PropertyLocationInfo.LegalDescriptions.MetesAndBoundsExtendedLegalDescription|Metes and bounds as described in the legal documents (deed or mortgage) which secure the Note; part of a property's legal description|-|-|
+|PropertyLocationInfo.LegalDescriptions.PrimaryLegalDescription|-|-|-|
 
 ### MSPPropertyUpdate Request
