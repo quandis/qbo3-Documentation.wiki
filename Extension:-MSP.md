@@ -2,11 +2,12 @@ The `qbo.MSP` plugin enables communication with BFKS's MSP platform.
 
 ## MSP Configuration
 * [Service configuration for MSP endpoint](#service-configuration-for-msp-endpoint)
-* [FlexAccountView Entitlement](#flexaccountview-entitlement)
-* [LoanActivity Entitlement](#loanactivity-entitlement)
-* [LoanSearch Entitlement](#loansearch-entitlement)
-* [PropertyProfile Entitlement](#propertyprofile-entitlement)
+* [FlexAccountView](#flexaccountview-entitlement)
+* [LoanActivity](#loanactivity-entitlement)
+* [LoanSearch](#loansearch-entitlement)
+* [PropertyProfile](#propertyprofile-entitlement)
 * [PropertyUpdate](#msppropertyupdate---propertyprofileupdate-configuration)
+* [BorrowerContact](#borrowercontact-entitlement)
 
 To use this plugin you will need to create a service entry that invokes the MSP entitled service.
 
@@ -884,3 +885,158 @@ Loan=123456789
 	</Results>
 </LoanCollection>
 ```
+
+## BorrowerContact Entitlement
+### MSPBorrower - BorrowerContactRead Configuration
+
+Configured service entry in QBO as Loan/MSPBorrower with:
+* Endpoint - BorrowerContact/v1.08/{RequestType}
+* RequestTransform - Templates/Mortgage/MSP/MSP.BorrowerContactRead.Request.xslt
+* ResponseTransform - Templates/Mortgage/MSP/MSP.QBO.Response.xslt
+
+Possible Soap Action calls for MSP BorrowerContact/v1.08/{RequestType}
+* Retrieving information:
+* BorrowerContactRead
+* CoBorrowerContactRead​
+* BorrowerCoBorrowerContactRead​
+* AdditionalBorrowerContactRead​
+* ThirdPartyContactRead​
+* OtherLoanContactRead​
+* AdditionalContactInformationRead​
+* TelephoneMaintenanceHistoryRead
+
+``` xml
+<ConfigurationEntryItem>
+	<ConfigurationEntry>MSPBorrower</ConfigurationEntry>
+	<Source>Loan.config</Source>
+	<ConfigurationType>qbo.Application.Configuration.ServiceCollection</ConfigurationType>
+	<ConfigurationKey>MSPBorrower</ConfigurationKey>
+	<ConfigurationXml>
+		<Service Name="MSPBorrower"
+                 Type="qbo.MSP.MSP, qbo.MSP, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+                 ReturnType="XmlReader"
+                 RequestTransform="Templates/Mortgage/MSP/MSP.BorrowerContactRead.Request.xslt"
+                 ResponseTransform="Templates/Mortgage/MSP/MSP.QBO.Response.xslt"
+                 EndPoint="BorrowerContact/v1.08/BorrowerContactRead"
+                 Async="False"
+                 RequireStream="False"
+                 CompleteStep="False"
+                 LogData="True"
+                 Repeatable="OneActive"
+                 AllowInheritance="True" />
+	</ConfigurationXml>
+</ConfigurationEntryItem>
+```
+
+### MSPBorrower Parameters
+
+|Parameter|Description|Required/Optional|
+|-|-|-|
+|Loan|Loan number|required|
+|RequestType|Category for the type of borrower information you want returned.  This ties to the SoapAction submitted to MSP|required|
+
+
+### MSPBorrower Request
+
+``` http
+POST /Mortgage/Loan.ashx/MSPBorrower
+Loan=123456789
+&RequestType=BorrowerContactRead
+&Output=Xml
+
+POST /Mortgage/Loan.ashx/MSPBorrower
+Loan=123456789
+&RequestType=ThirdPartyContactRead
+&Output=Xml
+```
+
+### MSPBorrower SOAP Request
+``` xml
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tns="http://www.fnfis.com/services/Services-Common/BorrowerContact/1.08" xmlns:qbo="http://services.quandis.com/MSP/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<soapenv:Body>
+		<tns:BorrowerContactRead>
+			<RequestContext>
+				<CorrelationId></CorrelationId>
+				<UserCompany>Acme</UserCompany>
+				<UserId>TestSystem</UserId>
+				<Credentials>
+					<MSPCredentialList>
+						<SystemId>TestSystem</SystemId>
+						<MSPCredential>
+							<ClientId>123</ClientId>
+							<MSPId>MWSTest</MSPId>
+							<RACFId>TestUserName</RACFId>
+							<RACFPassword>TestCredential</RACFPassword>
+						</MSPCredential>
+					</MSPCredentialList>
+				</Credentials>
+				<ApplicationId>123</ApplicationId>
+				<Provider>TestProvier</Provider>
+				<Locale>
+					<ISOCountryCode>US</ISOCountryCode>
+					<ISOLanguageCode>en</ISOLanguageCode>
+				</Locale>
+				<EchoRequestContextFlag>0</EchoRequestContextFlag>
+			</RequestContext>
+			<BorrowerContactReadRq>
+				<RequestHeader />
+				<RequestBody>
+					<ClientId>123</ClientId>
+					<LoanNumber>0000000123</LoanNumber>
+				</RequestBody>
+			</BorrowerContactReadRq>
+		</tns:BorrowerContactRead>
+	</soapenv:Body>
+</soapenv:Envelope>
+```
+### MSPBorrower Response
+``` xml
+
+<?xml version="1.0" encoding="utf-8"?>
+<LoanCollection>
+	<Results>
+		<ResponseHeader>
+			<Status>
+				<StatusCode>Success</StatusCode>
+				<ResultCode>0</ResultCode>
+			</Status>
+		</ResponseHeader>
+		<ResponseBody>
+			<ClientId>123</ClientId>
+			<LoanNumber>0000000123</LoanNumber>
+			<BorrowerFullName>
+				<LastOrOrganizationName>CERRUTO</LastOrOrganizationName>
+				<FirstName>ARMINDA</FirstName>
+				<MiddleName>O</MiddleName>
+			</BorrowerFullName>
+			<TelecomInfo>
+				<PrimaryTelecomNumber>9496032481</PrimaryTelecomNumber>
+				<SecondaryTelecomNumber>0000000000</SecondaryTelecomNumber>
+				<FAXNumber>0000000000</FAXNumber>
+			</TelecomInfo>
+			<EmailAddress>scrubbed.email@notreal.net</EmailAddress>
+			<MoveMailingToBillingAddress>true</MoveMailingToBillingAddress>
+			<MailingAddress>
+				<Domestic>
+					<Street> 65204 S COLD PIONEER HBRS</Street>
+					<CityName>TACOMA</CityName>
+					<StateAbbreviation>WA</StateAbbreviation>
+					<PostalCode>98407</PostalCode>
+					<PostalCodeSuffix>1328</PostalCodeSuffix>
+				</Domestic>
+			</MailingAddress>
+			<BillingAddress>
+				<Domestic>
+					<Street> 65204 S COLD PIONEER H</Street>
+					<CityName>TACOMA</CityName>
+					<StateAbbreviation>WA</StateAbbreviation>
+					<PostalCode>98407</PostalCode>
+				</Domestic>
+			</BillingAddress>
+		</ResponseBody>
+	</Results>
+</LoanCollection>
+```
+
+
+
