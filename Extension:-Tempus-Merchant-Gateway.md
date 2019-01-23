@@ -1,3 +1,51 @@
+# Work In Progress
+## Notes:
+Possibly break this up more if they actually split endpoint paths
+Barely out of scope but keep in mind: using the jsencryption api for perhaps the actual entering of data.
+NOTE: use their verification methods in their docs.
+NOTE: Make note of the vendor specific datapoints at the end of the card api doc, as well as see if you need to utilize some error code parsing for the tables in the same location.
+NOTE: Making use of the simple tempus tokens. There exists a seemingly more secure Tempus Token 
+TRANSACTIONTYPE derived from docs:
+
+REPADDDATA -  Transaction should be used when enrolling a card or check account into the repository
+REPLOOKUP -  Transaction accepts a parameter of either REPTOKEN or REPCUSTIDENT to retrieve token details
+REPDELETE -  Transaction accepts a parameter of either REPTOKEN or REPCUSTIDENT to remove a token from the repository
+PPCUSTADDUPDATE -  Used to add or update a customer account. Updates require CUSTGUID to be passed.
+PPCUSTADDCHILD -  Used to add or update a child record of a customer account. Updates require CHILDGUID to be passed.
+PPCUSTGETCHILDREN -  Used to query all available children (Sub accounts) on a CUSTGUID
+PPCUSTADDPAYMENTCARD -  Used to add or update a card payment method. Updates require PAYMENTGUID to be passed.
+PPCUSTADDPAYMENTCHECK -  Used to add or update a check payment method. Updates require PAYMENTGUID to be passed.
+PPCUSTADDSCHEDULE -  Used to add or update a payment schedule. Updates require PAYMENTSCHEDGUID to be passed.
+PPCUSTCANCELSCHEDULE -  Used to cancel a payment schedule. Requires PAYMENTSCHEDGUID to be passed.
+PPDELETEPAYMENTMETHOD -  Used to delete a payment method. Requires PAYMENTGUID to be passed.
+PPGETCUSTPAYMENTMETHODS -  Used to query for payment methods for a given customer. Requires CUSTGUID to be passed.
+PPGETCUSTPAYSCHED -  Used to query for customer payment schedules. Requires CUSTGUID to be passed.
+PPREQUESTPAYMENT -  Used to create a Session for a user or to send payment invitation to a user
+PPAUTHENTICATEUSER -  Used to authenticate user and retrieve CUSTGUID. Requires EMAIL and PASSWORD to be passed.
+PPSENDNOTIFICATION -  Used to send predefined emails to users. Requires CUSTGUID and NOTIFICATIONNAME to be passed.
+PPGETSESSIONVALUES -  Used to retrieve predefined session variables. Requires SESSIONID to be passed.
+CCTATOKENIZE -  Used to get the token and related data without running a payment on a card. This data can be stored for future transaction.
+CCAUTH -  Used for card authorizations. Should be used in conjunction with CCAUTHTYPE.
+CCCREDIT -  Used to issue credits to a card. This transaction should be used to issue a credit referencing a previous transaction and therefore should use the CCLOOKUPSYSTEMCODE tag. If you choose to have your linked credits (i.e. credits issued by using a system code) limited to the amount of the initial authorization, your CCCREDIT transaction will return a TRANSUCCESS of FALSE once you have reached the amount of the initial authorization.
+CCVOID -  Undo a transaction prior to batch time by sending this transaction with a SYSTEMCODE. May take up to 7 business days to restore open to buy fund on the consumer’s bank account.
+CCREVERSE -  Undo a transaction prior to batch time by sending this transaction with a SYSTEMCODE and optionally a CCREVERSEAMT that is lower than the initial amount. A reverse should immediately restore open to buy funds in the consumer’s account as opposed to a void which may take up to 7 days. In the scenario that the consumer’s bank does not support reversals, the reverse will be treated as a void. Additional processor fees may apply.
+CCRECEIPTRETRIEVE -  Used to retrieve a receipt based on a CCSYSTEMCODE
+CCFORCEAUTH -  Used to convert a CCAUTHTYPE=AUTH transaction into a CCAUTHTYPE=SALE transaction
+CCFORCE -  This transaction can be used to insert a voice authorized transaction into the batch. This would be used in scenarios when the processor (i.e. FDMS, Chase, BAMS, etc…) and the Tempus gateway are unable to communicate
+CCTIPADJ -  Following an authorization that was ran as credit, a tip can be added to the transaction prior to settlement. This is not possible on a debit transaction.
+GETBINDETAIL -  Used to retrieve BIN Detail from our BIN Database supplied to us from our processing partners. Returns one or more sections in the TAG.
+CCRPTUPDT -  Used to update any of the stored values: TRANIDENT, STATIONIDENT, CUSTIDENT, EMPIDENT from a previous transaction. A CCSYSTEMCODE or CCTRANIDENTGUID must be used to reference the previous transaction.
+CCSIGATTACH -  Used to attach a Signature to a previous transaction.
+CCINCAUTH -  Used to increment a pre-auth. Passing a CCAUTHTYPE of AUTH will keep it in a pre-auth state. Passing a CCAUTHTYPE of SALE will convert the pre-auth record and consider it for settlement.
+
+Object Subscriptions:
+
+Contact - REPCUSTIDENT(qbo generated) PPCUSTIDENT(qbogenerated), CUSTGUID(tempus generated), CUSTIDENT(qbo generated),
+PaymentMethod - REPTOKEN(tempus generated)/PAYMENTGUID(tempus generated)?
+Payment - CCSYSTEMCODE, SYSTEMCODE, CCTRANIDENTGUID?, TRANIDENT
+
+These things are everywhere, however I believe some consolidation can come into play if REPCUSTIDENT = CUSTIDENT etc.
+## Old Mapping:
 The Tempus Merchant Gateway plugin enables credit, debit and ACH transactions via QBO.
 
 ## Payment-specific endpoints include:
