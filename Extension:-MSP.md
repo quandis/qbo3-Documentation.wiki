@@ -763,3 +763,85 @@ The following categories can be used when supplying parameters to update propert
 |-|-|-|-|
 
 ### MSPPropertyUpdate Request
+
+``` http
+POST /Mortgage/Loan.ashx/MSPPropertyUpdate
+Loan=123456789
+&PropertyAddressInfo.HouseNumber=111111
+&Output=Xml
+
+POST /Mortgage/Loan.ashx/MSPPropertyUpdate
+Loan=123456789
+&PropertyDwellingInfo.Types.YearBuilt=1942
+&Output=Xml
+
+POST /Mortgage/Loan.ashx/MSPPropertyUpdate
+Loan=123456789
+&PropertyDwellingInfo.Types.YearBuilt=1942
+&PropertyAddressInfo.HouseNumber=111111
+&Output=Xml
+
+POST /Mortgage/Loan.ashx/MSPPropertyUpdate
+Loan=123456789
+&PropertyLocationInfo.LegalDescriptions.PrimaryLegalDescription.LotNumber=45
+&Output=Xml
+```
+
+### MSPPropertyUpdate SOAP Request
+``` xml
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ns="http://www.fnfis.com/services/Services-Common/PropertyProfile/4.0" xmlns:tns="http://www.fnfis.com/services/Services-Common/PropertyProfileUpdate/1.0" xmlns:qbo="http://services.quandis.com/MSP/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<soapenv:Body>
+		<ns:PropertyProfileUpdate>
+			<RequestContext>
+				<CorrelationId></CorrelationId>
+				<UserCompany>ServiceMac</UserCompany>
+				<UserId>414system1</UserId>
+				<Credentials>
+					<MSPCredentialList>
+						<SystemId>P2</SystemId>
+						<MSPCredential>
+							<ClientId>414</ClientId>
+							<MSPId>MWS</MSPId>
+							<RACFId>STMWS</RACFId>
+							<RACFPassword>mws1234@</RACFPassword>
+						</MSPCredential>
+					</MSPCredentialList>
+				</Credentials>
+				<ApplicationId>311</ApplicationId>
+				<Provider>ServiceMac</Provider>
+				<Locale>
+					<ISOCountryCode>US</ISOCountryCode>
+					<ISOLanguageCode>en</ISOLanguageCode>
+				</Locale>
+				<EchoRequestContextFlag>0</EchoRequestContextFlag>
+			</RequestContext>
+			<PropertyProfileUpdateRq>
+				<RequestBody>
+					<ClientId>414</ClientId>
+					<LoanNumber>0000107481</LoanNumber>
+					<PropertyLocationInfo>
+						<LegalDescriptions>
+							<PrimaryLegalDescription>
+								<LotNumber>45</LotNumber>
+							</PrimaryLegalDescription>
+						</LegalDescriptions>
+					</PropertyLocationInfo>
+				</RequestBody>
+			</PropertyProfileUpdateRq>
+		</ns:PropertyProfileUpdate>
+	</soapenv:Body>
+</soapenv:Envelope>
+```
+### MSPPropertyUpdate MSP Response
+``` xml
+<LoanCollection>
+	<Results>
+		<ResponseHeader>
+			<Status>
+				<StatusCode>Success</StatusCode>
+				<ResultCode>0</ResultCode>
+			</Status>
+		</ResponseHeader>
+	</Results>
+</LoanCollection>
+```
