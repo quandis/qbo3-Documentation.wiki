@@ -777,14 +777,19 @@ The following categories can be used when supplying parameters to update propert
 ### PropertyValueInfo Parameters
 |Parameter|Description|Required/Optional|Possible Values|
 |-|-|-|-|
+|PropertyValueInfo.OriginalAppraisalDate||{Real Estate Owned Original Appraisal Date}  Date of the appraisal done at loan origination.|-|-|
+|PropertyValueInfo.OriginalPropertyAndLandValueAmount|{Loan Original Combined Property and Land Value Amount}  Dollar amount of the combined land/structure appraisal at the time of loan origination.|-|-|
+|PropertyValueInfo.OriginalLandOnlyValueAmount|{Loan Original Land Value Amount}  Dollar amount of the land only appraisal at the time of loan origination.|-|-|
+|PropertyValueInfo.CurrentAppraisalDate|{Loan Current Appraisal Date}  Date of the most recent appraisal.|-|-|
+|PropertyValueInfo.CurrentPropertyAndLandValueAmount|{Loan Current Combined Property and Land Value Amount}  Dollar amount of the most recent combined land/structure appraisal.|-|-|
+|PropertyValueInfo.CurrentLandOnlyValueAmount|{Loan Current Land Value Amount}  Dollar amount of the most recent land only appraisal.|-|-|
 
 ### MortgageRecordingInfo Parameters
 |Parameter|Description|Required/Optional|Possible Values|
 |-|-|-|-|
-
-### PropertyCondoInsuranceInfo Parameters
-|Parameter|Description|Required/Optional|Possible Values|
-|-|-|-|-|
+|MortgageRecordingInfo.BookNumberRecorded||-|-|
+|MortgageRecordingInfo.PageNumberRecorded||-|-|
+|MortgageRecordingInfo.DateRecorded||-|-|
 
 ### MSPPropertyUpdate Request
 
