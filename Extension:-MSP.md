@@ -749,6 +749,30 @@ The following categories can be used when supplying parameters to update propert
 ### PropertyOccupancyInfo Parameters
 |Parameter|Description|Required/Optional|Possible Values|
 |-|-|-|-|
+|PropertyOccupancyInfo.OccupancyInfo.OriginalOccupancyPurpose|Code identifying the intended use of the property at the time the loan was closed, such as occupied, not occupied, or investment property. Do not use for loan purpose. Also known as Original Occupancy Code|-|-|
+|PropertyOccupancyInfo.OccupancyInfo.OccupancyStatusDescription|Description of the property occupancy status|-|-|
+|PropertyOccupancyInfo.OccupancyInfo.CurrentOccupancyPurpose|Code indicating the current intended use of the property, such as occupied, not occupied, or investment property|-|-|
+|PropertyOccupancyInfo.OccupancyInfo.CurrentOccupancyStatus|Code that indicates who is living in the property, if the property is secured or not secured, or if it is partially vacant (multi-family dwelling).|-|-|
+|PropertyOccupancyInfo.OccupancyInfo.MasterOccupancyStatusCode|Code used to designate the current occupancy status|-|-|
+|PropertyOccupancyInfo.OccupancyInfo.MasterOccupancyStatusCodeDescription|Description for the corresponding Occupancy Status Code that indicates who is living in the property, whether or not the property is secured, not secured, or if the property is partially vacant (multi-family dwelling)|-|-|
+|PropertyOccupancyInfo.OccupancyInfo.OccupancyVerifiedComment|Indicates how the property occupancy was verified|-|-|
+|PropertyOccupancyInfo.OccupancyInfo.FirstKnownVacancyDate|Date the occupants vacated the property|-|-|
+|PropertyOccupancyInfo.OccupancyInfo.FirstTimeVacantCode|Code used to indicate whether or not the property has been vacated for the first time|-|-|
+|PropertyOccupancyInfo.OccupancyInfo.AsOfVacancyDate|Date the servicer received the first report giving notice that the dwelling was vacant|-|-|
+|PropertyOccupancyInfo.TenantInfo.LeasingCompanyID|The name and address identifier indicating the company handling the lease.|-|-|
+|PropertyOccupancyInfo.TenantInfo.LeasingCompanyName|{Leasing Company Name}  Name of the company administering the lease.|-|-|
+|PropertyOccupancyInfo.TenantInfo.LeasingCompanyPhoneNumber|Telephone number of the company administering the lease.|-|-|
+|PropertyOccupancyInfo.TenantInfo.LeaseStartDate|{Lease Start Date}  Start date of the lease.|-|-|
+|PropertyOccupancyInfo.TenantInfo.LeaseEndDate|{Lease End Date}  End date of the lease.|-|-|
+|PropertyOccupancyInfo.TenantInfo.LeasePeriod|{Lease Period}  The length of the lease in days.|-|-|
+|PropertyOccupancyInfo.TenantInfo.TenantID|{Tenant ID}  The name and address identifier for the tenant.|-|-|
+|PropertyOccupancyInfo.TenantInfo.TenantName|{Tenant Name}  Name of the tenant.|-|-|
+|PropertyOccupancyInfo.TenantInfo.TenantPhoneNumber|{Tenant Telephone Number}  Telephone number of the tenant.|-|-|
+|PropertyOccupancyInfo.TenantInfo.TenantFollowUpDate|{Tenant Follow Up Date}  The date chosen to follow up on this item|-|-|
+|PropertyOccupancyInfo.TenantInfo.TenantFollowUpCompletedDate|{Tenant Follow Up Completed Date}  Date that the follow-up was completed.|-|-|
+|PropertyOccupancyInfo.TenantInfo.LeaseSecurityDepositAmount|{Lease Security Deposit Amount}  The amount of security deposit paid.|-|-|
+|PropertyOccupancyInfo.TenantInfo.MonthlyRentAmount|{Monthly Rent Amount}  Amount of the monthly rent payment.|-|-|
+|PropertyOccupancyInfo.TenantInfo.NextRentDueDate|{Next Rent Due Date}  Due date of the next rent payment.|-|-|
 
 ### PropertyValueInfo Parameters
 |Parameter|Description|Required/Optional|Possible Values|
