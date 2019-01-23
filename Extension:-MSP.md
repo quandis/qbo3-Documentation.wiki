@@ -737,6 +737,29 @@ The following categories can be used when supplying parameters to update propert
 |PropertyLocationInfo.CommunityInfo.SubstantiallyMinorityFlag|Flag used to indicate whether or not the property is located in a substantially minority populated area.|-|-|
 |PropertyLocationInfo.LegalDescriptions.ExtendedLegalDescriptionCompleteFlag|Flag used to indicate whether or not the legal description is complete or not|-|-|
 |PropertyLocationInfo.LegalDescriptions.MetesAndBoundsExtendedLegalDescription|Metes and bounds as described in the legal documents (deed or mortgage) which secure the Note; part of a property's legal description|-|-|
-|PropertyLocationInfo.LegalDescriptions.PrimaryLegalDescription|-|-|-|
+|PropertyLocationInfo.LegalDescriptions.PrimaryLegalDescription.SubdivisionAndFHLMCClassDescription|Name of the subdivision (as described in the legal documents (deed or mortgage)|-|-|
+|PropertyLocationInfo.LegalDescriptions.PrimaryLegalDescription.LegalSection|Section description as described in the legal documents (deed or mortgage) which secure the Note;|-|-|
+|PropertyLocationInfo.LegalDescriptions.PrimaryLegalDescription.LegalBlock|Block description as described in the legal documents (deed or mortgage) which secure the Note;|-|-|
+|PropertyLocationInfo.LegalDescriptions.PrimaryLegalDescription.LotNumber|Lot number of the property as defined in the deed|-|-|
+|PropertyLocationInfo.LegalDescriptions.PrimaryLegalDescription.MultiplePropertyFlag|Flag used to indicate whether or not more than one property or parcel exists on the loan|-|-|
+|PropertyLocationInfo.LegalDescriptions.PrimaryLegalDescription.ANSICode|A seven digit numeric code used to identify the census-designated place|-|-|
+|PropertyLocationInfo.LegalDescriptions.PrimaryLegalDescription.AdditionalLegalDescriptions||-|-|
+
+
+### PropertyOccupancyInfo Parameters
+|Parameter|Description|Required/Optional|Possible Values|
+|-|-|-|-|
+
+### PropertyValueInfo Parameters
+|Parameter|Description|Required/Optional|Possible Values|
+|-|-|-|-|
+
+### MortgageRecordingInfo Parameters
+|Parameter|Description|Required/Optional|Possible Values|
+|-|-|-|-|
+
+### PropertyCondoInsuranceInfo Parameters
+|Parameter|Description|Required/Optional|Possible Values|
+|-|-|-|-|
 
 ### MSPPropertyUpdate Request
