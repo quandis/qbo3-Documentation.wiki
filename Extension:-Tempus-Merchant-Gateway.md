@@ -55,15 +55,16 @@ Payment - CCSYSTEMCODE, SYSTEMCODE, CCTRANIDENTGUID?, TRANIDENT
 
 These things are everywhere, however I believe some consolidation can come into play if REPCUSTIDENT = CUSTIDENT etc.
 
-|Current ServiceMac Requirements|
-|-|
-|Add support for registering a debit card|
-|Add support for making a one-time payment with a debit card|
-|Add support for removing a debit card|
-|*Add support for making a payment with a registered debit card|
-|*Add support for fetching the details about a card to display to user to verify which card it is|
+|Current ServiceMac Requirements|Notes|
+|-|-|
+|Add support for registering a debit card|Used with GETBINDETAIL as true so we can verify debit card.|
+|Add support for making a one-time payment with a debit card||
+|Add support for removing a debit card||
+|*Add support for making a payment with a registered debit card|We want to make use of the debit cards we store in Tempus.|
+|*Add support for fetching the details about a card to display to user to verify which card it is|Necessary to verify REPTOKEN, and perhaps provide non sensitive data to users to pick the right registered debit card to act on.|
+|*Add support for voiding and/or reversing a debit card payment|Used when BINDETAILS dictates it is not debit. Rules unknown for this.|
 
-* = Derived. Not actual tickets, but endpoints we probably should provide given the flow of things.
+A * before the requirement mean it is derived. They are not actual tickets, but endpoints we probably should provide given the flow of things.
 
 ## Old Mapping:
 The Tempus Merchant Gateway plugin enables credit, debit and ACH transactions via QBO.
