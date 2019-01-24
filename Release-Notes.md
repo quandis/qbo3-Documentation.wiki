@@ -13,6 +13,6 @@ Note that `HttpAsyncHandler` can convert a native `JsonReader` to `XML` or pass 
 
 Custom routes now support `HttpMethods`, so they can be bound to one or more HTTP methods (`get`, `post`, `put`, `delete`, `patch`).
 
-### SqlService error handling
+### SqlService [exception handling](https://github.com/quandis/qbo3-Documentation/wiki/Extension:-SqlService#exception-handling)
 
 If a SQL query raises an exception, the `SqlService` can map the exception to a native .NET exception, leveraging `HttpAsyncHandler`'s translation of .NET error codes to RESTful HTTP responses.
