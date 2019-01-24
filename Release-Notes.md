@@ -7,6 +7,24 @@ QBO operations (methods, statements and services) may now return a `JsonReader`,
 * IService plugins that pull JSON data from a remote source don't need to convert to an object or XML, and
 * Statements that use SQL's [FOR JSON](https://docs.microsoft.com/en-us/sql/relational-databases/json/format-query-results-as-json-with-for-json-sql-server?view=sql-server-2017) clause
 
+For example, the following SQL can return JSON data:
+
+``` sql
+SELECT Contact.FirstName, Contact.LastName FROM Contact WHERE ContactID=1
+FOR JSON PATH, WITHOUT_ARRAY_WRAPPER
+```
+
+returns
+
+``` json
+{ 
+  'Contact' : {
+    'FisrtName': 'John',
+    'LastName': 'Doe'
+  }
+}
+```
+
 Note that `HttpAsyncHandler` can convert a native `JsonReader` to `XML` or pass to an `XSLT` (by converting to `XML` first).
 
 ### Custom Route HttpMethod property
