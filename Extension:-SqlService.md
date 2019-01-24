@@ -74,3 +74,35 @@ exec sp_executesql N'
 ```
 
 > QBO will generate `sp_executesql` to mitigation SQL injection risks.
+
+## Exception Handling
+
+If the SQL query raises an exception, the `SqlService` can map the exception to one of the following .NET exceptions:
+
+|Exception|Default Code|Formatting Excepted|
+|-|-|-|
+|`ArgumentException`|59999|{parameter}\|[{message}]|
+|`ArgumentOutOfRangeException`|59998|{parameter}\|[{value}]\|[{message}]|
+|`InvalidOperationException`|59997|{message}|
+|`ArgumentNullException`|59996|{parameter}\|{message}|
+|`IndexOutOfRangeException`|59995|{message}|
+|`ItemNotFound`|59994|{message}|
+
+This is useful because `HttpAsyncHandler` will abide by RESTful error conventions when encountering these common .NET errors.
+
+If you wish map different SQL error codes to these .NET exceptions, you can override the `qbo.Application.Properties.Settings.SqlExceptionTranslation` from Design > Configuration > Modules > Matrix. This setting is formatted as:
+
+```
+{SQL error code}={.NET Exception},...
+```
+defaulting to:
+
+``` http
+59999=ArgumentException&59998=ArgumentOutOfRangeException&59997=InvalidOperationException&59996=ArgumentNullException&59995=IndexOutOfRangeException&59994=ItemNotFound
+```
+
+To add a [custom error message](https://docs.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-addmessage-transact-sql?view=sql-server-2017) to MSSQL:
+
+``` sql
+EXEC sp_addmessage {number}, 59999, 'MyArgument|This will raise an ArgumentException.'
+```
