@@ -10,7 +10,9 @@ QBO operations (methods, statements and services) may now return a `JsonReader`,
 For example, the following SQL can return JSON data:
 
 ``` sql
-SELECT Contact.FirstName, Contact.LastName FROM Contact WHERE ContactID=1
+SELECT Contact.FirstName, Contact.LastName 
+FROM Contact 
+WHERE ContactID=1
 FOR JSON PATH, WITHOUT_ARRAY_WRAPPER
 ```
 
