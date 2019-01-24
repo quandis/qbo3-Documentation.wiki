@@ -3,6 +3,7 @@
 **Getting Started**
 - End Users
 - [Power Users](https://github.com/quandis/qbo3-Documentation/wiki/power-user-guide)
+- [Release Notes](https://github.com/quandis/qbo3-Documentation/wiki/release-notes)
 ***
 **Developer Guide**
 - [Installation](https://github.com/quandis/qbo3-Documentation/wiki/installataion-guide)
