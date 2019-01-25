@@ -30,6 +30,16 @@ https://local.quandis.net/Security/Azure.ashx/AuthenticationCallback
 </location>
 ```
 
+_Important Step For Current Environments_
+There is an issue that requires a binding redirect in the target websites' web.config. Please see [this SO post.](https://stackoverflow.com/questions/52526335/contructor-not-found-on-identitymodel-client-tokenclient)
+
+```xml
+      <dependentAssembly>
+        <assemblyIdentity name="System.Net.Http" publicKeyToken="b03f5f7f11d50a3a" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-4.2.0.0" newVersion="4.2.0.0" />
+      </dependentAssembly>
+```
+
 **Login Button Setup**
 
 The functionality is designed to be invoked using a new button on the login page. The theme.Servicemac solution has an example with its override of theme.xslt. The button needs to point to Security/Azure.ashx/Authenticate which is the entry point for users to authenticate with Azure Active Directory:
