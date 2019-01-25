@@ -204,4 +204,4 @@ The standard `POST` operation (`/{class}/{id}`) will invoke QBO's `Save` method,
 
 IIS default settings do not provide for PUT and DELETE operations. [To enable](https://stackoverflow.com/questions/12440277/how-do-i-enable-http-put-and-delete-for-asp-net-mvc-in-iis), go to IIS Manager > Handler Mappings. Find `ExtensionlessUrlHandler-Integrated-4.0`, double click it. Click `Request Restrictions...` button and on `Verbs` tab, add both `DELETE` and `PUT`. 
 
-![Create a Workflow](https://github.com/quandis/qbo3-Documentation/blob/master/images/IIS.Verbs.png)
+![IIS Verbs](https://github.com/quandis/qbo3-Documentation/blob/master/images/IIS.Verbs.png)
