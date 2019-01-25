@@ -9,7 +9,7 @@ The qbo.Security.Azure plugin assembly provides a new endpoint (/Security/Azure.
 5. Enter an application name.
 6. As the sign on URL, add the application's sign on URL to hit the new endpoint like so 
 ```url
-https://local.quandis.net/Security/Azure.ashx/Authenticate
+https://local.quandis.net/Security/Azure.ashx/AuthenticationCallback
 ```
 7. Hit create.
 8. The summary screen should be displayed. Make note of the Application ID (otherwise known as Client ID) to use in later steps.
