@@ -10,7 +10,7 @@ NOTE: Make note of the vendor specific datapoints at the end of the card api doc
 
 NOTE: Making use of the simple tempus tokens. There exists a seemingly more secure Tempus Token called TransArmor token if required.
 
-NOTE: Include bin detail and reject if the bin detail does not dictate being debit card. The criteria of what to actually check for in the detail node is unknown.
+NOTE: Do not inclulde bin detail, make a hit first to see if it is debit/credit with GETBINDETAIL or third party.
 
 TRANSACTIONTYPE derived from docs:
 
