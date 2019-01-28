@@ -8,6 +8,7 @@ The `qbo.MSP` plugin enables communication with BFKS's MSP platform.
 * [PropertyProfile](#propertyprofile-entitlement)
 * [PropertyUpdate](#msppropertyupdate---propertyprofileupdate-configuration)
 * [BorrowerContact](#borrowercontact-entitlement)
+* [MortgageHistory](#mortgagehistory-entitlement)
 
 To use this plugin you will need to create a service entry that invokes the MSP entitled service.
 
