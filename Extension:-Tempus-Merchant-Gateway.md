@@ -63,6 +63,7 @@ These things are everywhere, however I believe some consolidation can come into 
 |*Add support for making a payment with a registered debit card|We want to make use of the debit cards we store in Tempus.|
 |*Add support for fetching the details about a card to display to user to verify which card it is|Necessary to verify REPTOKEN, and perhaps provide non sensitive data to users to pick the right registered debit card to act on.|
 |*Add support for voiding and/or reversing a debit card payment|Used when BINDETAILS dictates it is not debit. Rules unknown for this.|
+|*Add support for verifying a card is a debit card.|This is our GETBINDETAIL call.|
 
 A * before the requirement mean it is derived. They are not actual tickets, but endpoints we probably should provide given the flow of things.
 
