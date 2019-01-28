@@ -1037,6 +1037,73 @@ Loan=123456789
 	</Results>
 </LoanCollection>
 ```
+## MortgageHistory Entitlement
+### MSPMortgageHistory - MortgageHistory Configuration
 
+Configured service entry in QBO as Loan/MSPMortgageHistory with:
+* Endpoint - MortgageHistory/v3.01/MortgageHistoryRead
+* RequestTransform - Templates/Mortgage/MSP/MSP.MortgageHistoryRead.Request.xslt
+* ResponseTransform - Templates/Mortgage/MSP/MSP.QBO.Response.xslt
+
+RequestTransform can have optional parameters:
+* ReturnZeroOrBlankActivityDetails - Not an MSP data element only in the Service, defaults to False.  If set to true all elements are returned regardless of the value which is to be returned.  May cause extremely slow response.
+* HistoryRowsRequested - The number of history transactions rows to be returned for a request.  If input the value must be even multiples of 50. If it is not input then up to 1500 transactions for the loan will be returned. Valid values are 50 - 1500 in multiples of 50.
+
+``` xml
+<ConfigurationEntryItem>
+	<ConfigurationEntry>MSPMortgageHistory</ConfigurationEntry>
+	<Source>Loan.config</Source>
+	<ConfigurationType>qbo.Application.Configuration.ServiceCollection</ConfigurationType>
+	<ConfigurationKey>MSPMortgageHistory</ConfigurationKey>
+	<ConfigurationXml>
+		<Service Name="MSPMortgageHistory"
+                 Type="qbo.MSP.MSP, qbo.MSP, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+                 ReturnType="XmlReader"
+                 RequestTransform="Templates/Mortgage/MSP/MSP.MortgageHistoryRead.Request.xslt?HistoryRowsRequested=50"
+                 ResponseTransform="Templates/Mortgage/MSP/MSP.QBO.Response.xslt"
+                 EndPoint="MortgageHistory/v3.01/MortgageHistoryRead"
+                 Async="False"
+                 RequireStream="False"
+                 CompleteStep="False"
+                 LogData="True"
+                 Repeatable="OneActive"
+                 AllowInheritance="True" />
+	</ConfigurationXml>
+</ConfigurationEntryItem>
+```
+
+
+### MSPMortgageHistory Parameters
+
+|Parameter|Description|Required/Optional|Possible Values|
+|-|-|-|-|
+|Loan|Loan number|required||
+|Filters|Enumerated filter options.  At comma delimited list of filters|optional|BalanceAdjustment, CorporateAdvance, DefaultExpenses, Disbursement, Hazard, MI, NonMonetary, Payment, Payoff, Tax, TrustFunds |
+|SelectionRange.SelectionStartDate|The beginning of a date range to search, a required element if a range is entered|optional||
+|SelectionRange.SelectionStopDate|The ending of a date range to search, this defaults to todays date|optional||
+
+
+### MSPMortgageHistory Request
+
+``` http
+POST /Mortgage/Loan.ashx/MSPMortgageHistory
+Loan=123456789
+&Output=Xml
+
+POST /Mortgage/Loan.ashx/MSPMortgageHistory
+Loan=123456789
+&Filters=BalanceAdjustment,CorporateAdvance
+&Output=Xml
+```
+
+
+### MSPMortgageHistory SOAP Request
+``` xml
+
+```
+### MSPMortgageHistory MSP Response
+``` xml
+
+```
 
 
