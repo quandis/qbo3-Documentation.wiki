@@ -1083,7 +1083,6 @@ RequestTransform can have optional parameters:
 |SelectionRange.SelectionStartDate|The beginning of a date range to search, a required element if a range is entered|optional||
 |SelectionRange.SelectionStopDate|The ending of a date range to search, this defaults to todays date|optional||
 
-
 ### MSPMortgageHistory Request
 
 ``` http
@@ -1094,17 +1093,114 @@ Loan=123456789
 POST /Mortgage/Loan.ashx/MSPMortgageHistory
 Loan=123456789
 &Filters=BalanceAdjustment,CorporateAdvance
+&SelectionRange.SelectionStartDate=2019-01-01
+&SelectionRange.SelectionStopDate=2019-01-25
 &Output=Xml
 ```
 
-
 ### MSPMortgageHistory SOAP Request
 ``` xml
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tns="http://www.fnfis.com/services/Services-Common/MortgageHistory/3.01" xmlns:qbo="http://services.quandis.com/MSP/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<soapenv:Body>
+		<tns:MortgageHistoryRead>
+			<RequestContext>
+				<CorrelationId></CorrelationId>
+				<UserCompany>Acme</UserCompany>
+				<UserId>TestSystem</UserId>
+				<Credentials>
+					<MSPCredentialList>
+						<SystemId>TestSystem</SystemId>
+						<MSPCredential>
+							<ClientId>123</ClientId>
+							<MSPId>MWSTest</MSPId>
+							<RACFId>TestUserName</RACFId>
+							<RACFPassword>TestCredential</RACFPassword>
+						</MSPCredential>
+					</MSPCredentialList>
+				</Credentials>
+				<ApplicationId>123</ApplicationId>
+				<Provider>TestProvier</Provider>
+				<Locale>
+					<ISOCountryCode>US</ISOCountryCode>
+					<ISOLanguageCode>en</ISOLanguageCode>
+				</Locale>
+				<EchoRequestContextFlag>0</EchoRequestContextFlag>
+			</RequestContext>
+			<MortgageHistoryReadRq>
+				<RequestBody>
+					<ClientId>123</ClientId>
+					<LoanNumber>0000000123</LoanNumber>
+					<ActivitySelectionGroup>
+						<BalanceAdjustment>true</BalanceAdjustment>
+						<CorporateAdvance>true</CorporateAdvance>
+					</ActivitySelectionGroup>
+					<SelectionRange>
+						<SelectionStartDate>2019-01-01</SelectionStartDate>
+						<SelectionStopDate>2019-01-25</SelectionStopDate>
+					</SelectionRange>
+					<HistoryRowsRequested>50</HistoryRowsRequested>
+				</RequestBody>
+			</MortgageHistoryReadRq>
+		</tns:MortgageHistoryRead>
+	</soapenv:Body>
+</soapenv:Envelope>
 
 ```
 ### MSPMortgageHistory MSP Response
 ``` xml
 
+<?xml version="1.0" encoding="utf-8"?><LoanCollection>
+	<Results>
+		<ResponseHeader>
+			<Status>
+				<StatusCode>Success</StatusCode>
+				<ResultCode>0</ResultCode>
+			</Status>
+		</ResponseHeader>
+		<ResponseBody>
+			<ClientId>123</ClientId>
+			<LoanNumber>0000000123</LoanNumber>
+			<TotalTransInHistory>1</TotalTransInHistory>
+			<TotalTransInSelection>1</TotalTransInSelection>
+			<CurrentLoanInformation>
+				<HistoryOldestTranDate>2019-01-18</HistoryOldestTranDate>
+				<CurrentNextDueDate>2019-01-01</CurrentNextDueDate>
+				<CurrentInterestRate>0.0375000</CurrentInterestRate>
+				<CurrentFirstPrincipalBalance>350275.00</CurrentFirstPrincipalBalance>
+				<CurrentSecondPrincipalBalance>0.00</CurrentSecondPrincipalBalance>
+				<CurrentRestrictedEscrowBalance>0.00</CurrentRestrictedEscrowBalance>
+				<CurrentSuspenseBalance>0.00</CurrentSuspenseBalance>
+				<CurrentEscrowReplaceResrvBalance>0.00</CurrentEscrowReplaceResrvBalance>
+				<CurrentHUD_PartBalance>0.00</CurrentHUD_PartBalance>
+				<NetPaymentAmount>1622.18</NetPaymentAmount>
+				<CurrentPaymentStops>
+					<DoNotProcessStop>0</DoNotProcessStop>
+					<BadCheckStop>0</BadCheckStop>
+					<PaidInFullStop>0</PaidInFullStop>
+					<ForeclosureStop>0</ForeclosureStop>
+					<NoNoticeStop>0</NoNoticeStop>
+					<EscrowAnalysisStop>0</EscrowAnalysisStop>
+					<DisbursementStop>0</DisbursementStop>
+					<LateChargeStop>0</LateChargeStop>
+				</CurrentPaymentStops>
+			</CurrentLoanInformation>
+			<ActivityDetails>
+				<ActivityDetail>
+					<HistoryTransactionCode>142</HistoryTransactionCode>
+					<TranType>1</TranType>
+					<TransactionAppliedDate>2019-01-18</TransactionAppliedDate>
+					<HistoryAppliedDateSequenceNumber>1</HistoryAppliedDateSequenceNumber>
+					<DueDate>2019-01-01</DueDate>
+					<PrincipalPmtAmount>-350275.00</PrincipalPmtAmount>
+					<UnpaidPrincipalBalance>350275.00</UnpaidPrincipalBalance>
+					<Tran600SequenceNumber>00</Tran600SequenceNumber>
+					<HiTypeIndicatorCode>1</HiTypeIndicatorCode>
+					<SequenceNumberFromEditReport>000416167</SequenceNumberFromEditReport>
+					<SuspenseReasonCode>0000</SuspenseReasonCode>
+					<FirstMortgageUnpaidPrincipalBalance>350275.00</FirstMortgageUnpaidPrincipalBalance>
+				</ActivityDetail>
+			</ActivityDetails>
+		</ResponseBody>
+	</Results>
+</LoanCollection>
 ```
-
-
