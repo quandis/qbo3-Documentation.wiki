@@ -1099,6 +1099,7 @@ Loan=123456789
 ```
 
 ### MSPMortgageHistory SOAP Request
+
 ``` xml
 <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tns="http://www.fnfis.com/services/Services-Common/MortgageHistory/3.01" xmlns:qbo="http://services.quandis.com/MSP/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 	<soapenv:Body>
@@ -1144,11 +1145,11 @@ Loan=123456789
 		</tns:MortgageHistoryRead>
 	</soapenv:Body>
 </soapenv:Envelope>
-
 ```
-### MSPMortgageHistory MSP Response
-``` xml
 
+### MSPMortgageHistory MSP Response
+
+``` xml
 <?xml version="1.0" encoding="utf-8"?><LoanCollection>
 	<Results>
 		<ResponseHeader>
@@ -1204,3 +1205,5 @@ Loan=123456789
 	</Results>
 </LoanCollection>
 ```
+
+
