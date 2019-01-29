@@ -394,3 +394,33 @@ You can test these expressions against text using a [regex website](https://www.
 ### Classification
 
 `Matrix/Lookup` is used to evaluated data associated with the document, and return `Attachment` properties such as `AttachmentType` or `AttachmentTemplateID`. Typically, the matrix inputs include `ScoreItem` from the text extracted from the document. This allows you to associated different expressions with different document types.
+
+## IDelivery Plugins
+
+The `IDelivery` interface enables plugins to deal with document delivery by third party vendors. QBO includes a `USPSCertified` plugin that generates certified mailing numbers, which may in turn be used as merge data for producing documents and mailing data for the US Postal Service.
+
+### USPS Certified Mail
+
+The `USPSCertified` delivery creates a unique certified mailing number based on an organizational code received from the post office, and makes that data available in the merge data. When used, the following occurs:
+
+- `Attachment.OutboundTrackingID` is set to be the certified mailing number
+- If a `OutboundTrackingID` column exists in the merge data, it will be overwritten with the certified mailing number
+- If a `CertifiedBarCode` column exists in the merge data, it will be overwritten with a USPS-compliant bar code values
+- A `Contact` record is created and bound to the `Attachment` being created, containing the following information (provided this information is available in the merge data):
+  - `Contact`, `Address`, `City`, `State`, `PostalCode`
+
+Dynamic creation of the certified mailing number during document generation provides the following benefits when compared to most certified mailing providers:
+
+- the certified mailing number may be embedded anywhere in your document; it need not be limited to specific coordinates
+- the data is available in the `Attachment.OutboundTrackingID` immediately, and can thus be used to reconcile final delivery provided by third party print shops
+- persistence of `Contact` records provides an audit trail of every address mailed to
+
+## IPrinter 
+
+The `IPrinter` interface enables creation of plugins to enable QBO to print directly to printers. QBO includes a plugin based on [Google Cloud Print](https://www.google.com/cloudprint/learn/). When configured, users and workflow may invoke:
+
+``` http
+Attachment/Print?ID=X,Y,Z[&Printer=P]
+```
+
+which will stream the documents identified to the specified printer (or the default printer, if no Printer parameter is specified).
