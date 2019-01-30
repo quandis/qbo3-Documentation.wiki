@@ -1,27 +1,34 @@
 # Work In Progress
+
 Merging of old mapping in progress as well.
 
 ## qbo.Tempus Services
+
 Hanging services off of Debt for now.
+
 qbo.Tempus services make use of 0-N TRANSACTIONTYPE Tempus calls.
 
 |qbo.Tempus ServiceName|Status|Description|
 |-|-|-|
-|RegisterDebitCard|Untested|Takes the card details and ContactID of the to-be parent Contact, verifies card is Debit with GetBinDetails, initializes a new PaymentMethod object and passes its generated ID as REPCUSTID in a call to REPADDDATA, and if the REPADDDATA was successful, saves the returned REPTOKEN in an object subscription tied to the new PaymentMethod, and finally saves the PaymentMethod itself.|
+|RegisterDebitCard|Untested|Takes the card details and ContactID of the to-be parent Contact, verifies card is Debit with GetBinDetails, initializes a new PaymentMethod object and passes its generated ID as REPCUSTID in a call to REPADDDATA, and if the REPADDDATA was successful, saves the returned REPTOKEN in an object subscription tied to the new PaymentMethod, and finally saves the PaymentMethod itself. Currently doesn't use CVV in accordance to the Repository documentation on hand, but the Card documentation requires a CVV for a one time payment when swipe data is not present, so likely required for this as well.|
 |DeregisterDebitCard|Untested|Takes a PaymentMethodID, verifies the PaymentMethod object exists and has a REPTOKEN object subscription, calls REPDELETE, and if successful deletes the related PaymentMethod and subscriptions.|
-|AuthorizeDebitCardPayment|Unfinished - result mapping logic unknown|Takes a PaymentMethodID and AuthorizationAmount, verifies the PaymentMethod object exists and has a REPTOKEN object subscription, calls CCAUTH and if successful, **we cannot save a new Payment child to the PaymentMethod used because the Payment table is coupled with, and requires a PaymentSchedule.**|
+|AuthorizeRegisteredDebitCardPayment|Unfinished - result mapping logic unknown|Takes a PaymentMethodID and AuthorizationAmount, verifies the PaymentMethod object exists and has a REPTOKEN object subscription, calls CCAUTH and if successful, **we cannot save a new Payment child to the PaymentMethod used because the Payment table is coupled with, and requires a PaymentSchedule.**|
 |GetRegisteredCard|Untested|Takes a PaymentMethodID, verifies the PaymentMethod object exists and has a REPTOKEN object subscription, calls REPLOOKUP, and if successful returns the XML details of the card. REPLOOKUP details contain a sanitized PAN for safety.|
 |GetBinDetails|Untested|Takes a BIN/IIN number between 6 to 8 digits long, and calls GETBINDETAIL with this number, and returns the XML results of the BIN details.|
-|AuthorizeAdHocDebitCardPayment|Not Implemented||
-|ReverseDebitCardPayment|Not Implemented||
-|VoidDebitCardPayment|Not Implemented||
+|AuthorizeOneTimeDebitCardPayment|Unfinished - result mapping logic unknown|Takes card information, calls CCAUTH, and **if successful... does what?**|
+|ReverseDebitCardPayment|Not Implemented|Takes a SYSTEMCODE**?** and calls CCREVERSE, and **if successful... does what?**|
+|VoidDebitCardPayment|Not Implemented|Takes a SYSTEMCODE**?** and calls CCVOID, and **if successful... does what?**|
 
 ## Key Mappings
 
+The design relationship between REPTOKEN/CUSTIDENT and SYSTEMCODE/TRANIDENT seems to relate to 'our references' vs 'their references', so it would seem best to store both. A primary use case is described in the Tempus documentation in relation to TRANIDENTGUID's, "TRANIDENTGUID is especially useful in maintaining transaction integrity. In the event that your point of sale system experiences a disruption leading to a transaction being in an unknown state (i.e. network timeout, cable disconnect, system crash, exception parsing, etc…) it is best practice to initiate [a reversal with the TRANIDENTGUID] request immediately to ensure funds were not captured."
+
 |Tempus Term|Mapping Notes|
 |-|-|
-|REPTOKEN|1-1 relation to a PaymentMethod. Currently saved as an object subscription. If a PaymentMethod has a REPTOKEN object subscription, then the PaymentMethod represents a saved entry in Tempus's repository. They are safe to store not encrypted: "Tempus Tokens are “Index Tokens” meaning they are not mathematically derived from the PAN. Tempus tokens are NOT one-time pads and therefore do not require secure storage nor do they put systems which handle them into PCI scope."|
-|REPCUSTIDENT|Interchangeable with REPTOKEN for most calls, but most notably, it is not interchangeable when calling CCAUTH (requires REPTOKEN). This value is *required* when enrolling an entry into the Tempus repository with REPADDDATA; the value of the new PaymentMethod's ID is used for this. So, combined with REPTOKEN, we will have a double reference to an entry in the repository. If they did not require this value in REPADDDATA, we could just work with REPTOKENs. Conversely, we could also do away with REPTOKEN storage and just use the PaymentMethodID, calling REPLOOKUP when the token is required.  Using the PaymentMethodID may have issues that arise during testing.|
+|REPTOKEN|Returned from REPADDDATA on success. 1-1 relation to a PaymentMethod. Currently saved as an object subscription. If a PaymentMethod has a REPTOKEN object subscription, then the PaymentMethod represents a saved entry in Tempus's repository. REPTOKENs are safe to store not encrypted: "Tempus Tokens are “Index Tokens” meaning they are not mathematically derived from the PAN. Tempus tokens are NOT one-time pads and therefore do not require secure storage nor do they put systems which handle them into PCI scope."|
+|(REP)CUSTIDENT|The value of the new PaymentMethod's ID. Interchangeable with REPTOKEN for most calls, but most notably, it is not interchangeable when calling CCAUTH (requires REPTOKEN). This value is **required** when enrolling an entry into the Tempus repository with REPADDDATA.|
+|(CC)SYSTEMCODE|Returned from a card transaction. "Unique serial number for the transaction. Usually value is numeric, may be alphanumeric. Value should be stored to later alter the transaction. Store as string". **Store in/on Payment?**|
+|(CC)TRANIDENT(GUID)|The value of **the new Payment's ID?**. Interchangeable with SYSTEMCODE for most calls.|
 
 ## Tempus API
 
