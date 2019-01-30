@@ -1,20 +1,31 @@
 # Work In Progress
-## Notes:
-Possibly break this up more if they actually split endpoint paths
+Merging of old mapping in progress as well.
 
-Barely out of scope but keep in mind: using the jsencryption api for perhaps the actual entering of data.
+## qbo.Tempus Services
+Hanging services off of Debt for now.
+qbo.Tempus services make use of 0-N TRANSACTIONTYPE Tempus calls.
 
-NOTE: use their verification methods in their docs.
+|qbo.Tempus ServiceName|Status|Description|
+|-|-|-|
+|RegisterDebitCard|Untested|Takes the card details and ContactID of the to-be parent Contact, verifies card is Debit with GetBinDetails, initializes a new PaymentMethod object and passes its generated ID as REPCUSTID in a call to REPADDDATA, and if the REPADDDATA was successful, saves the returned REPTOKEN in an object subscription tied to the new PaymentMethod, and finally saves the PaymentMethod itself.|
+|DeregisterDebitCard|Untested|Takes a PaymentMethodID, verifies the PaymentMethod object exists and has a REPTOKEN object subscription, calls REPDELETE, and if successful deletes the related PaymentMethod and subscriptions.|
+|AuthorizeDebitCardPayment|Unfinished - result mapping logic unknown|Takes a PaymentMethodID and AuthorizationAmount, verifies the PaymentMethod object exists and has a REPTOKEN object subscription, calls CCAUTH and if successful, **we cannot save a new Payment child to the PaymentMethod used because the Payment table is coupled with, and requires a PaymentSchedule.**|
+|GetRegisteredCard|Untested|Takes a PaymentMethodID, verifies the PaymentMethod object exists and has a REPTOKEN object subscription, calls REPLOOKUP, and if successful returns the XML details of the card. REPLOOKUP details contain a sanitized PAN for safety.|
+|GetBinDetails|Untested|Takes a BIN/IIN number between 6 to 8 digits long, and calls GETBINDETAIL with this number, and returns the XML results of the BIN details.|
+|AuthorizeAdHocDebitCardPayment|Not Implemented||
+|ReverseDebitCardPayment|Not Implemented||
+|VoidDebitCardPayment|Not Implemented||
 
-NOTE: Make note of the vendor specific datapoints at the end of the card api doc, as well as see if you need to utilize some error code parsing for the tables in the same location.
+## Key Mappings
 
-NOTE: Making use of the simple tempus tokens. There exists a seemingly more secure Tempus Token called TransArmor token if required.
+|Tempus Term|Mapping Notes|
+|-|-|
+|REPTOKEN|1-1 relation to a PaymentMethod. Currently saved as an object subscription. If a PaymentMethod has a REPTOKEN object subscription, then the PaymentMethod represents a saved entry in Tempus's repository. They are safe to store not encrypted: "Tempus Tokens are “Index Tokens” meaning they are not mathematically derived from the PAN. Tempus tokens are NOT one-time pads and therefore do not require secure storage nor do they put systems which handle them into PCI scope."|
+|REPCUSTIDENT|Interchangeable with REPTOKEN for most calls, but most notably, it is not interchangeable when calling CCAUTH (requires REPTOKEN). This value is *required* when enrolling an entry into the Tempus repository with REPADDDATA; the value of the new PaymentMethod's ID is used for this. So, combined with REPTOKEN, we will have a double reference to an entry in the repository. If they did not require this value in REPADDDATA, we could just work with REPTOKENs. Conversely, we could also do away with REPTOKEN storage and just use the PaymentMethodID, calling REPLOOKUP when the token is required.  Using the PaymentMethodID may have issues that arise during testing.|
 
-NOTE: Do not inclulde bin detail, make a hit first to see if it is debit/credit with GETBINDETAIL or third party.
+## Tempus API
 
-TRANSACTIONTYPE derived from docs:
-
-|TRANSACTIONTYPE|Tempus Description|
+|Tempus TRANSACTIONTYPE|Tempus Description|
 |-|-|
 |REPADDDATA|Transaction should be used when enrolling a card or check account into the repository.|
 |REPLOOKUP|Transaction accepts a parameter of either REPTOKEN or REPCUSTIDENT to retrieve token details.|
@@ -47,27 +58,7 @@ TRANSACTIONTYPE derived from docs:
 |CCSIGATTACH|Used to attach a Signature to a previous transaction.|
 |CCINCAUTH|Used to increment a pre-auth. Passing a CCAUTHTYPE of AUTH will keep it in a pre-auth state. Passing a CCAUTHTYPE of SALE will convert the pre-auth record and consider it for settlement.|
 
-Possible Object Subscriptions:
-
-Contact - REPCUSTIDENT(qbo generated) PPCUSTIDENT(qbogenerated), CUSTGUID(tempus generated), CUSTIDENT(qbo generated),
-PaymentMethod - REPTOKEN(tempus generated)/PAYMENTGUID(tempus generated)?
-Payment - CCSYSTEMCODE, SYSTEMCODE, CCTRANIDENTGUID?, TRANIDENT
-
-These things are everywhere, however I believe some consolidation can come into play if REPCUSTIDENT = CUSTIDENT etc.
-
-|Current ServiceMac Requirements|Notes|
-|-|-|
-|Add support for registering a debit card|Used with GETBINDETAIL as true so we can verify debit card.|
-|Add support for making a one-time payment with a debit card||
-|Add support for removing a debit card||
-|*Add support for making a payment with a registered debit card|We want to make use of the debit cards we store in Tempus.|
-|*Add support for fetching the details about a card to display to user to verify which card it is|Necessary to verify REPTOKEN, and perhaps provide non sensitive data to users to pick the right registered debit card to act on.|
-|*Add support for voiding and/or reversing a debit card payment|Used when BINDETAILS dictates it is not debit. Rules unknown for this.|
-|*Add support for verifying a card is a debit card.|This is our GETBINDETAIL call.|
-
-A * before the requirement mean it is derived. They are not actual tickets, but endpoints we probably should provide given the flow of things.
-
-## Old Mapping:
+# -------Old Mapping, delete or merge------
 The Tempus Merchant Gateway plugin enables credit, debit and ACH transactions via QBO.
 
 ## Payment-specific endpoints include:
