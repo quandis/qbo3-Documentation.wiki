@@ -12,12 +12,12 @@ qbo.Tempus services make use of 0-N TRANSACTIONTYPE Tempus calls.
 |-|-|-|
 |RegisterDebitCard|Untested|Takes the card details and ContactID of the to-be parent Contact, verifies card is Debit with GetBinDetails, initializes a new PaymentMethod object and passes its generated ID as REPCUSTID in a call to REPADDDATA, and if the REPADDDATA was successful, saves the returned REPTOKEN in an object subscription tied to the new PaymentMethod, and finally saves the PaymentMethod itself. Currently doesn't use CVV in accordance to the Repository documentation on hand, but the Card documentation requires a CVV for a one time payment when swipe data is not present, so likely required for this as well.|
 |DeregisterDebitCard|Untested|Takes a PaymentMethodID, verifies the PaymentMethod object exists and has a REPTOKEN object subscription, calls REPDELETE, and if successful deletes the related PaymentMethod and subscriptions.|
-|AuthorizeRegisteredDebitCardPayment|Unfinished - result mapping logic unknown|Takes a PaymentMethodID and AuthorizationAmount, verifies the PaymentMethod object exists and has a REPTOKEN object subscription, calls CCAUTH and if successful, **we cannot save a new Payment child to the PaymentMethod used because the Payment table is coupled with, and requires a PaymentSchedule.**|
+|AuthorizeRegisteredDebitCardPayment|Result mapping logic unknown|Takes a PaymentMethodID and AuthorizationAmount, verifies the PaymentMethod object exists and has a REPTOKEN object subscription, calls CCAUTH and if successful, **we cannot save a new Payment child to the PaymentMethod used because the Payment table is coupled with, and requires a PaymentSchedule.**|
+|AuthorizeOneTimeDebitCardPayment|Result mapping logic unknown|Takes card information, calls CCAUTH, and **if successful... does what?**|
 |GetRegisteredCard|Untested|Takes a PaymentMethodID, verifies the PaymentMethod object exists and has a REPTOKEN object subscription, calls REPLOOKUP, and if successful returns the XML details of the card. REPLOOKUP details contain a sanitized PAN for safety.|
 |GetBinDetails|Untested|Takes a BIN/IIN number between 6 to 8 digits long, and calls GETBINDETAIL with this number, and returns the XML results of the BIN details.|
-|AuthorizeOneTimeDebitCardPayment|Unfinished - result mapping logic unknown|Takes card information, calls CCAUTH, and **if successful... does what?**|
-|ReverseDebitCardPayment|Not Implemented|Takes a SYSTEMCODE**?** and calls CCREVERSE, and **if successful... does what?**|
-|VoidDebitCardPayment|Not Implemented|Takes a SYSTEMCODE**?** and calls CCVOID, and **if successful... does what?**|
+|ReverseDebitCardPayment|Result mapping logic unknown|Takes a SYSTEMCODE**?** and calls CCREVERSE, and **if successful... does what?**|
+|VoidDebitCardPayment|Result mapping logic unknown|Takes a SYSTEMCODE**?** and calls CCVOID, and **if successful... does what?**|
 
 ## Key Mappings
 
