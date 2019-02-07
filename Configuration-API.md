@@ -256,6 +256,33 @@ The Design > Configuration > Data Tuning > Entity View > Options > Optimize Summ
 
 This `OptimizeSummary` statement is certainly helpful, but manual input by an experienced power user can contribute to even more tuning. For example, a given system may hang thousands of `Attachment` or `Ledger/LedgerItem` records off an `Organization`. Nominally these records should be part of `Organization/Summary`. However, they do not have to be present in the `Summary` output if they are not being used by the UI or templated configurations like workflows. A power user can manually 'tune' the `Organization/Summary` statement, removing `Attachment` or `Ledger`, with the understanding that future UI or templated configurations won't have `Attachment` or `Ledger` data output by the `Summary` statement.
 
+### Summary Tuning
+
+As noted above, the `Summary` method is intended to return all information related to an object, so that power users don't need to define custom queries for:
+
+* Document generation, 
+* Workflow if/then statements, 
+* Parameter substitution,
+* etc.
+
+where "all information" includes:
+
+* the object itself
+* ancestors
+* descendants
+* siblings (foreign keys)
+
+Thus, the `Summary` method becomes a useful construct for many use cases, including rendering the basic UI for most objects. Ironically, the UI rarely needs to have descendants included in the `Summary` output, because descendants are rendered in panels via AJAX calls. Thus, most calls to the `Summary` method don't use most of the data returned by `Summary`.
+
+The application setting `qbo.Application.Properties.Settings.SummaryDefaultOptions` allows QBO to limit the default behavior of `Summary` for UI operations by intercepting calls to `Summary` from base web handlers, and appending the `SummaryDefaultOptions` to the parameters being passed to `Summary`. Configuring a target system's `SummaryDefaultOptions` to be `DescendantDepth=0` will thus remove descendants from the Summary web page, lightening the load on the database for UI calls.
+
+Note that `Summary` parameters can be overridden by creating a `Summary` statement for any given class. If a custom `Summary` statement exists and includes any of the same parameters included in `SummaryDefaultOptions`, the custom `Summary` statement's parameters 'win'.
+
+For example, assume that the Foreclosure.ashx/Summary UI needed to include key tasks from associated workflows in Foreclosure.Summary.xslt. To optimize the system:
+
+* From Design > Configuration > Modules > Object Status > Settings, configure `SummaryDefaultOptions` to be `DescendantDepth=0`
+* From Design > Configuration > Modules > Mortgage > Statements, add a `Summary` statement with a parameter `DescendantDepth=10`
+
 ### Index Tuning
 
 The `ConfigurationEntry/IndexList` method signature provides a list of indexes recommended for a given system. Recommended indexes include:
