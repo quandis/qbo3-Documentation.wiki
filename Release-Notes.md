@@ -1,3 +1,38 @@
+## 2019 Feb 12
+
+### BaseObjectConfiguration Reading Embedded Resources
+
+The `BaseObjectConfiguration` class has been extended to include a hook to allow derived classes to read configuration information from an embedded resource (`.config` file) instead of from `web.config` / external `.config` files. This allows core configuration files to be deployed with application-tier modules, without needing web.config. This should enabled much better isolation of tests.
+
+To prove this concept, the following steps were taken:
+
+- `FileObject.config` was added to the qbo.Attachment.Configuration folder, with Build Action marked as `Embedded Resource`.
+- `override void FileObjectConfiguration.LoadDefault()` was added to `FileObjectConfiguration.cs`, and reads configuration from the `FileObject.config` embedded resource:
+
+``` c#
+public static System.Reflection.Assembly _assembly = typeof(qbo.Attachment.Configuration.FileObjectConfiguration).Assembly;
+public override void LoadDefault()
+{
+  base.LoadDefault();
+  // the embedded XML file cannot have an XML declaration
+  using (var stream = _assembly.GetManifestResourceStream("qbo.Attachment.Configuration.FileObject.config"))
+  {
+    using (var reader = XmlReader.Create(stream))
+    {
+      DeserializeSection(reader);
+    }
+  }
+}
+```
+
+- `FileObjectCollection.cs` was modified to define the `Source` file, since it's embedded:
+
+``` c#
+public override string Source => "FileObject.config";
+```
+
+> Note that there should be no xml declaration section in embedded configuration files. Microsoft's `ConfigurationSection.DeserializeSection()` method will throw an error if the beginning of the document is not positioned on an element.
+
 ## 2019 Jan 24
 
 ### JsonReader native support
