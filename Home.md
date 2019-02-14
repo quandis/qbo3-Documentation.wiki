@@ -6,7 +6,7 @@ QBO is maintained by “power users”: business experts who are trained to conf
 | --- | --- |
 | [Accounting](https://github.com/quandis/qbo3-Documentation/wiki/accounting-api) | Track money received and spent, integrating with your accounting system. |
 | [Contacts](https://github.com/quandis/qbo3-Documentation/wiki/contacts-api) | Customer relationship management |
-| [Documents](https://github.com/quandis/qbo3-Documentation/wiki/doucment-api) | Centralize document storage, mail merge based on templates, OCR, and classification. |
+| [Documents](https://github.com/quandis/qbo3-Documentation/wiki/document-api) | Centralize document storage, mail merge based on templates, OCR, and classification. |
 | [Import](https://github.com/quandis/qbo3-Documentation/wiki/import-api) | Manage importing data into QBO, from spreadsheets, XML, JSON, or other formats. |
 | [Messaging](https://github.com/quandis/qbo3-Documentation/wiki/message-api) | Add notes, send emails and SMS text messages, monitor inbound email accounts. |
 | [Process](https://github.com/quandis/qbo3-Documentation/wiki/process-api) | Manage business process with internal or external resources, automate launching workflows. |
