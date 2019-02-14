@@ -1,3 +1,13 @@
+## 2019 Feb 14
+
+### AttachmentTemplate PathURLFormat Update
+
+qbo.Attachment has been modified to allow additional granularity when setting Attachment PathURL and FileName. There are use cases that require Attachment.FileName and the filename contained in Attachment.PathURL to be different. 
+
+AttachmentTemplate has been extended to contain PathURLFormat. PathURLFormat replaces the functionality of the existing FileNameFormat column and the purpose is to set a pattern for Attachment.PathURL. AttachmentTemplate.FileNameFormat is now used (for exactly what it indicates which is) to set Attachment.FileName. AttachmentTemplate.FileNameFormat is an optional parameter and Attachment.PathURLFormat is a required value.
+
+This is a **breaking change** for existing systems, a database update **must be run** to set AttachmentTemplate.PathURLFormat to existing AttachmentTemplate.FileNameFormat and then set AttachmentTemplate.FileNameFormat to NULL. qbo.Db.Stardard Pre and Post Deployment scripts have been updated to detect and run a one-time update to AttachmentTemplate. By running the qbo.DB script, Attachment naming will function the same as before.
+
 ## 2019 Feb 12
 
 ### BaseObjectConfiguration Reading Embedded Resources
