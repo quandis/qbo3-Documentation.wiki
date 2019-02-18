@@ -247,7 +247,7 @@ The `ServiceConfig` property is how `IService` plugins are bound to QBO-based ro
 |-|-|
 |Name|Name of the operation to bind the plugin to. In the example above, Organization/StockDaily binds to a `Service` configuration entry named `StockDaily`.|
 |Type|Common assembly name of the class implementing the `IService`; this is used to load the assembly via reflection.|
-|ReturnType|The type of object returned in `IServiceResult.Result` by the `IService.InvokeMethodAsync`. Options include `DataSet`, `DataReader`, `XmlReader`, `Object`, `Collection`, `Scalar` and `Void`.|
+|ReturnType|The type of object returned in `IServiceResult.Result` by the `IService.InvokeMethodAsync`. Options include `DataSet`, `DataReader`, `XmlReader`, `JsonReader`, `Object`, `Collection`, `Scalar` and `Void`.|
 |RequestMethod|The method signature that the plugin may optionally use to gather data from QBO.|
 |RequestTransform|Path to an XSLT that may optionally be used to transform request data.|
 |ResponseMethod|The method signature that the plugin may optionally use to push resulting data into QBO.|
