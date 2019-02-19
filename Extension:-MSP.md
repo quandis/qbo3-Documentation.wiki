@@ -1251,8 +1251,13 @@ Configured service entry in QBO as Loan/MSPRecurringPaymentDrafting with:
 ``` http
 POST /Mortgage/Loan.ashx/MSPRecurringPaymentDrafting
 Loan=123456789
+&CurrentPaymentDraftInformationFlag=true
+&PendingPaymentDraftInformationFlag=true
+&CurrentFlexibleDraftInformationFlag=true
+&PreviousPaymentDraftInformationFlag=true
+&PendingFlexibleDraftInformationFlag=true
+&PreviousFlexibleDraftInformationFlag=true
 &Output=Xml
-
 ```
 
 
