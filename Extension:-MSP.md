@@ -9,6 +9,7 @@ The `qbo.MSP` plugin enables communication with BFKS's MSP platform.
 * [PropertyUpdate](#msppropertyupdate---propertyprofileupdate-configuration)
 * [BorrowerContact](#borrowercontact-entitlement)
 * [MortgageHistory](#mortgagehistory-entitlement)
+* [RecurringPaymentDrafting](#recurringpaymentdrafting-entitlement)
 
 To use this plugin you will need to create a service entry that invokes the MSP entitled service.
 
@@ -1205,5 +1206,156 @@ Loan=123456789
 	</Results>
 </LoanCollection>
 ```
+## RecurringPaymentDrafting Entitlement
+### MSPRecurringPaymentDrafting - RecurringPaymentDrafting Configuration
 
+Configured service entry in QBO as Loan/MSPRecurringPaymentDrafting with: 
+* Endpoint - RecurringPaymentDrafting/v2.0/RecurringPaymentDraftingRead
+* RequestTransform - Templates/Mortgage/MSP/MSP.RecurringPaymentDraftingRead.Request.xslt
+* ResponseTransform - Templates/Mortgage/MSP/MSP.QBO.Response.xslt     
+
+``` xml
+    <!-- MSPRecurringPaymentDrafting -->
+    <ConfigurationEntryItem>
+      <ConfigurationEntry>MSPRecurringPaymentDrafting</ConfigurationEntry>
+      <Source>Loan.config</Source>
+      <ConfigurationType>qbo.Application.Configuration.ServiceCollection</ConfigurationType>
+      <ConfigurationKey>MSPRecurringPaymentDrafting</ConfigurationKey>
+      <ConfigurationXml>
+        <Service Name="MSPRecurringPaymentDrafting"
+                 Type="qbo.MSP.MSP, qbo.MSP, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+                 ReturnType="XmlReader"
+                 RequestTransform="Templates/Mortgage/MSP/MSP.RecurringPaymentDraftingRead.Request.xslt"
+                 ResponseTransform="Templates/Mortgage/MSP/MSP.QBO.Response.xslt"
+                 EndPoint="RecurringPaymentDrafting/v2.0/RecurringPaymentDraftingRead"
+                 Async="False"
+                 RequireStream="False"
+                 CompleteStep="False"
+                 LogData="True"
+                 Repeatable="OneActive"
+                 AllowInheritance="True" />
+      </ConfigurationXml>
+    </ConfigurationEntryItem>
+```
+
+
+### MSPRecurringPaymentDrafting Parameters
+
+|Parameter|Description|Required/Optional|Possible Values|
+|-|-|-|-|
+|Loan|Loan number|required||
+|Filters|Enumerated filter options.  At maximum comma delimited list of 4 filters are allowed|optional|None...|
+
+### MSPRecurringPaymentDrafting Request
+
+``` http
+POST /Mortgage/Loan.ashx/MSPRecurringPaymentDrafting
+Loan=123456789
+&Output=Xml
+
+```
+
+
+### MSPRecurringPaymentDrafting SOAP Request
+``` xml
+ <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tns="http://www.fnfis.com/services/Services-Common/RecurringPaymentDrafting/2.0" xmlns:qbo="http://services.quandis.com/MSP/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <soapenv:Body>
+      <tns:RecurringPaymentDraftingRead>
+        <RequestContext>
+          <CorrelationId></CorrelationId>
+          <UserCompany>Quandis</UserCompany>
+          <UserId>TestMSPUserID</UserId>
+          <Credentials>
+            <MSPCredentialList>
+              <SystemId>TestMSPSystemID</SystemId>
+              <MSPCredential>
+                <ClientId>TestMSPClientID</ClientId>
+                <MSPId>TestMSPID</MSPId>
+                <RACFId>x</RACFId>
+                <RACFPassword>x</RACFPassword>
+              </MSPCredential>
+            </MSPCredentialList>
+          </Credentials>
+          <ApplicationId>1</ApplicationId>
+          <Provider>Quandis</Provider>
+          <Locale>
+            <ISOCountryCode>US</ISOCountryCode>
+            <ISOLanguageCode>en</ISOLanguageCode>
+          </Locale>
+          <EchoRequestContextFlag>0</EchoRequestContextFlag>
+        </RequestContext>
+        <RecurringPaymentDraftingReadRq>
+          <RequestBody>
+            <ClientId>TestMSPClientID</ClientId>
+            <LoanNumber>123456789</LoanNumber>
+            <CurrentPaymentDraftInformationFlag>true</CurrentPaymentDraftInformationFlag>
+            <PendingPaymentDraftInformationFlag>true</PendingPaymentDraftInformationFlag>
+            <PreviousPaymentDraftInformationFlag>true</PreviousPaymentDraftInformationFlag>
+            <CurrentFlexibleDraftInformationFlag>true</CurrentFlexibleDraftInformationFlag>
+            <PendingFlexibleDraftInformationFlag>true</PendingFlexibleDraftInformationFlag>
+            <PreviousFlexibleDraftInformationFlag>true</PreviousFlexibleDraftInformationFlag>
+          </RequestBody>
+        </RecurringPaymentDraftingReadRq>
+      </tns:RecurringPaymentDraftingRead>
+    </soapenv:Body>
+  </soapenv:Envelope>
+```
+### MSPRecurringPaymentDrafting MSP Response
+``` xml
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<LoanCollection>
+	<Results>
+		<ResponseContext>
+			<MessageId>ca19521f-70a4-496b-9ca6-227c0f00285a</MessageId>
+			<SoftwareVersionNumber>7.0.242.5</SoftwareVersionNumber>
+		</ResponseContext>
+		<ResponseHeader>
+			<Status>
+				<StatusCode>Success</StatusCode>
+				<ResultCode>0</ResultCode>
+				<InformationalMessage>LOAN DUE DATE: 01/01/19  MAN CODE: E  PROCESS STOP: 0</InformationalMessage>
+				<InformationalMessage>*** LOAN HAS NO PREVIOUS DRAFTING DATA ***</InformationalMessage>
+			</Status>
+		</ResponseHeader>
+		<ResponseBody>
+			<ClientId>414</ClientId>
+			<LoanNumber>2000198041</LoanNumber>
+			<CurrentPaymentDraftingInformation>
+				<GeneralInformation>
+					<DueDate>2019-01-01</DueDate>
+					<BankInformation>
+						<BankName>BANK NAME IS NOT AVAILABLE</BankName>
+					</BankInformation>
+				</GeneralInformation>
+			</CurrentPaymentDraftingInformation>
+			<CurrentFlexibleDraftingInformation />
+			<CurrentAdditionalDraftingInformation>
+				<CurrentAdditionalDraftingDetails>
+					<AdditionalDueDate>2019-01-01</AdditionalDueDate>
+					<AdditionalDraftActionCode>A</AdditionalDraftActionCode>
+					<AdditionalDraftBankingInformation />
+				</CurrentAdditionalDraftingDetails>
+			</CurrentAdditionalDraftingInformation>
+			<PendingPaymentDraftingInformation>
+				<GeneralInformation>
+					<DueDate>2019-01-01</DueDate>
+					<BankInformation>
+						<BankName>BANK NAME IS NOT AVAILABLE</BankName>
+					</BankInformation>
+				</GeneralInformation>
+			</PendingPaymentDraftingInformation>
+			<PendingFlexibleDraftingInformation />
+			<PendingAdditionalDraftingInformation>
+				<PendingAdditionalDraftingDetails>
+					<AdditionalDueDate>2019-01-01</AdditionalDueDate>
+					<AdditionalDraftActionCode>A</AdditionalDraftActionCode>
+					<AdditionalDraftBankingInformation />
+				</PendingAdditionalDraftingDetails>
+			</PendingAdditionalDraftingInformation>
+		</ResponseBody>
+	</Results>
+</LoanCollection>
+```
 
