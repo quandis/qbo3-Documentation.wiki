@@ -1368,4 +1368,361 @@ Loan=123456789
 	</Results>
 </LoanCollection>
 ```
+### MSPRecurringPaymentDrafting - RecurringPaymentDraftingDelete Configuration
 
+Configured service entry in QBO as Loan/MSPRecurringPaymentDraftingDelete with: 
+* Endpoint - RecurringPaymentDrafting/v2.0/RecurringPaymentDraftingDelete
+* RequestTransform - Templates/Mortgage/MSP/MSP.RecurringPaymentDraftingDelete.Request.xslt
+* ResponseTransform - Templates/Mortgage/MSP/MSP.QBO.Response.xslt     
+
+``` xml
+    <!-- MSPRecurringPaymentDraftingDelete -->
+    <ConfigurationEntryItem>
+      <ConfigurationEntry>MSPRecurringPaymentDraftingDelete</ConfigurationEntry>
+      <Source>Loan.config</Source>
+      <ConfigurationType>qbo.Application.Configuration.ServiceCollection</ConfigurationType>
+      <ConfigurationKey>MSPRecurringPaymentDraftingUpdate</ConfigurationKey>
+      <ConfigurationXml>
+        <Service Name="MSPRecurringPaymentDraftingDelete"
+                 Type="qbo.MSP.MSP, qbo.MSP, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+                 ReturnType="XmlReader"
+                 RequestTransform="Templates/Mortgage/MSP/MSP.RecurringPaymentDraftingDelete.Request.xslt"
+                 ResponseTransform="Templates/Mortgage/MSP/MSP.QBO.Response.xslt"
+                 EndPoint="RecurringPaymentDrafting/v2.0/RecurringPaymentDraftingDelete"
+                 Async="False"
+                 RequireStream="False"
+                 CompleteStep="False"
+                 LogData="True"
+                 Repeatable="OneActive"
+                 AllowInheritance="True" />
+      </ConfigurationXml>
+    </ConfigurationEntryItem>
+```
+
+
+### MSPRecurringPaymentDraftingDelete Parameters
+
+|Parameter|Description|Required/Optional|Possible Values|
+|-|-|-|-|
+|Loan|Loan number|required||
+
+### MSPRecurringPaymentDraftingDelete Request
+
+``` http
+POST /Mortgage/Loan.ashx/MSPRecurringPaymentDraftingDelete
+Loan=123456789
+&GroupCode=U12
+&CurrentPaymentDraftInformationFlag=true
+&PendingPaymentDraftInformationFlag=true
+&DraftCancellationReasonCode=AA
+&Output=Xml
+```
+
+
+### MSPRecurringPaymentDraftingDelete SOAP Request
+``` xml
+ 
+<soapenv:Envelope
+	xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+	xmlns:tns="http://www.fnfis.com/services/Services-Common/RecurringPaymentDrafting/2.0"
+	xmlns:qbo="http://services.quandis.com/MSP/"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<soapenv:Body>
+		<tns:RecurringPaymentDraftingDelete>
+			<RequestContext>
+				<CorrelationId></CorrelationId>
+				<UserCompany>Quandis</UserCompany>
+				<UserId>TestMSPUserID</UserId>
+				<Credentials>
+					<MSPCredentialList>
+						<SystemId>TestMSPSystemID</SystemId>
+						<MSPCredential>
+							<ClientId>TestMSPClientID</ClientId>
+							<MSPId>TestMSPID</MSPId>
+							<RACFId>x</RACFId>
+							<RACFPassword>x</RACFPassword>
+						</MSPCredential>
+					</MSPCredentialList>
+				</Credentials>
+				<ApplicationId>1</ApplicationId>
+				<Provider>Quandis</Provider>
+				<Locale>
+					<ISOCountryCode>US</ISOCountryCode>
+					<ISOLanguageCode>en</ISOLanguageCode>
+				</Locale>
+				<EchoRequestContextFlag>0</EchoRequestContextFlag>
+			</RequestContext>
+			<RecurringPaymentDraftingDeleteRq>
+				<RequestBody>
+					<ClientId>TestMSPClientID</ClientId>
+					<LoanNumber>123456789</LoanNumber>
+				</RequestBody>
+			</RecurringPaymentDraftingDeleteRq>
+		</tns:RecurringPaymentDraftingDelete>
+	</soapenv:Body>
+</soapenv:Envelope>
+```
+
+### MSPRecurringPaymentDraftingDelete MSP Response
+``` xml
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<LoanCollection>
+	<Results>
+		<ResponseContext>
+			<MessageId>6f6275ba-1752-432a-afb1-4255edfabe7d</MessageId>
+			<SoftwareVersionNumber>7.0.242.5</SoftwareVersionNumber>
+		</ResponseContext>
+		<ResponseHeader>
+			<Status>
+				<StatusCode>RequestError</StatusCode>
+				<ResultCode>800-0456-1038</ResultCode>
+				<ErrorMessage>RPC error. Message [*** RPC ERROR - INVALID ACTION WITHOUT DELETING TODAY'S MAINTENANCE **] Return code [1001]</ErrorMessage>
+				<InformationalMessage>LOAN DUE DATE: 01/01/19  MAN CODE: E  PROCESS STOP: 0</InformationalMessage>
+				<InformationalMessage>*** RPC ERROR - INVALID ACTION WITHOUT DELETING TODAY'S MAINTENANCE ***</InformationalMessage>
+			</Status>
+		</ResponseHeader>
+	</Results>
+</LoanCollection>
+```
+### MSPRecurringPaymentDrafting - RecurringPaymentDraftingAdd Configuration
+
+Configured service entry in QBO as Loan/MSPRecurringPaymentDraftingAdd with: 
+* Endpoint - RecurringPaymentDrafting/v2.0/RecurringPaymentDraftingAdd
+* RequestTransform - Templates/Mortgage/MSP/MSP.RecurringPaymentDraftingAdd.Request.xslt
+* ResponseTransform - Templates/Mortgage/MSP/MSP.QBO.Response.xslt     
+
+``` xml
+    <!-- MSPRecurringPaymentDraftingAdd -->
+    <ConfigurationEntryItem>
+      <ConfigurationEntry>MSPRecurringPaymentDraftingAdd</ConfigurationEntry>
+      <Source>Loan.config</Source>
+      <ConfigurationType>qbo.Application.Configuration.ServiceCollection</ConfigurationType>
+      <ConfigurationKey>MSPRecurringPaymentDraftingAdd</ConfigurationKey>
+      <ConfigurationXml>
+        <Service Name="MSPRecurringPaymentDraftingAdd"
+                 Type="qbo.MSP.MSP, qbo.MSP, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+                 ReturnType="XmlReader"
+                 RequestTransform="Templates/Mortgage/MSP/MSP.RecurringPaymentDraftingAdd.Request.xslt"
+                 ResponseTransform="Templates/Mortgage/MSP/MSP.QBO.Response.xslt"
+                 EndPoint="RecurringPaymentDrafting/v2.0/RecurringPaymentDraftingAdd"
+                 Async="False"
+                 RequireStream="False"
+                 CompleteStep="False"
+                 LogData="True"
+                 Repeatable="OneActive"
+                 AllowInheritance="True" />
+      </ConfigurationXml>
+    </ConfigurationEntryItem>
+```
+
+### MSPRecurringPaymentDraftingAdd Parameters
+
+|Parameter|Description|Required/Optional|Possible Values|
+|-|-|-|-|
+|Loan|Loan number|required||
+|TODO: Add other parameters||||
+
+### MSPRecurringPaymentDraftingAdd Request
+
+``` http
+POST /Mortgage/Loan.ashx/MSPRecurringPaymentDraftingAdd
+Loan=123456789
+&PendingPaymentDraftingInformation.GeneralInformation.BankInformation.TransitRoutingNumber=011600033
+&PendingPaymentDraftingInformation.GeneralInformation.BankInformation.BankAccountNumber=1234567890 
+&PendingPaymentDraftingInformation.GeneralInformation.BankInformation.BankAccountName=TestBank 
+&PendingPaymentDraftingInformation.GeneralInformation.BankInformation.BankAccountType=C 
+&PendingPaymentDraftingInformation.GeneralInformation.DraftEffectiveDate=2019-03-01
+
+TODO: Create full sample.
+```
+
+
+### MSPRecurringPaymentDraftingAdd SOAP Request
+``` xml
+ 
+  
+<soapenv:Envelope
+	xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+	xmlns:tns="http://www.fnfis.com/services/Services-Common/RecurringPaymentDrafting/2.0"
+	xmlns:qbo="http://services.quandis.com/MSP/"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<soapenv:Body>
+		<tns:RecurringPaymentDraftingAdd>
+			<RequestContext>
+				<CorrelationId></CorrelationId>
+				<UserCompany>Quandis</UserCompany>
+				<UserId>TestMSPUserID</UserId>
+				<Credentials>
+					<MSPCredentialList>
+						<SystemId>TestMSPSystemID</SystemId>
+						<MSPCredential>
+							<ClientId>TestMSPClientID</ClientId>
+							<MSPId>TestMSPID</MSPId>
+							<RACFId>x</RACFId>
+							<RACFPassword>x</RACFPassword>
+						</MSPCredential>
+					</MSPCredentialList>
+				</Credentials>
+				<ApplicationId>1</ApplicationId>
+				<Provider>Quandis</Provider>
+				<Locale>
+					<ISOCountryCode>US</ISOCountryCode>
+					<ISOLanguageCode>en</ISOLanguageCode>
+				</Locale>
+				<EchoRequestContextFlag>0</EchoRequestContextFlag>
+			</RequestContext>
+			<RecurringPaymentDraftingAddRq>
+				<RequestBody>
+					<ClientId>TestMSPClientID</ClientId>
+					<LoanNumber>123456789</LoanNumber>
+					<PendingPaymentDraftingInformation>
+						<GeneralInformation>
+							<BankInformation>
+								<TransitRoutingNumber>011600033</TransitRoutingNumber>
+								<BankAccountNumber>1234567890</BankAccountNumber>
+								<BankAccountName>TestBank</BankAccountName>
+								<BankAccountType>C</BankAccountType>
+							</BankInformation>
+							<DraftEffectiveDate>2019-03-01</DraftEffectiveDate>
+						</GeneralInformation>
+					</PendingPaymentDraftingInformation>
+				</RequestBody>
+			</RecurringPaymentDraftingAddRq>
+		</tns:RecurringPaymentDraftingAdd>
+	</soapenv:Body>
+</soapenv:Envelope>
+```
+
+### MSPRecurringPaymentDraftingAdd MSP Response
+``` xml
+
+
+TODO: Populate Example
+```
+### MSPRecurringPaymentDrafting - RecurringPaymentDraftingUpdate Configuration
+
+Configured service entry in QBO as Loan/MSPRecurringPaymentDraftingUpdate with: 
+* Endpoint - RecurringPaymentDrafting/v2.0/RecurringPaymentDraftingUpdate
+* RequestTransform - Templates/Mortgage/MSP/MSP.RecurringPaymentDraftingUpdate.Request.xslt
+* ResponseTransform - Templates/Mortgage/MSP/MSP.QBO.Response.xslt     
+
+``` xml
+    <!-- MSPRecurringPaymentDraftingUpdate -->
+    <ConfigurationEntryItem>
+      <ConfigurationEntry>MSPRecurringPaymentDraftingUpdate</ConfigurationEntry>
+      <Source>Loan.config</Source>
+      <ConfigurationType>qbo.Application.Configuration.ServiceCollection</ConfigurationType>
+      <ConfigurationKey>MSPRecurringPaymentDraftingUpdate</ConfigurationKey>
+      <ConfigurationXml>
+        <Service Name="MSPRecurringPaymentDraftingUpdate"
+                 Type="qbo.MSP.MSP, qbo.MSP, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+                 ReturnType="XmlReader"
+                 RequestTransform="Templates/Mortgage/MSP/MSP.RecurringPaymentDraftingUpdate.Request.xslt"
+                 ResponseTransform="Templates/Mortgage/MSP/MSP.QBO.Response.xslt"
+                 EndPoint="RecurringPaymentDrafting/v2.0/RecurringPaymentDraftingUpdate"
+                 Async="False"
+                 RequireStream="False"
+                 CompleteStep="False"
+                 LogData="True"
+                 Repeatable="OneActive"
+                 AllowInheritance="True" />
+      </ConfigurationXml>
+    </ConfigurationEntryItem>
+```
+
+
+### MSPRecurringPaymentDraftingUpdate Parameters
+
+|Parameter|Description|Required/Optional|Possible Values|
+|-|-|-|-|
+|Loan|Loan number|required||
+|TODO: Add other parameters||||
+
+### MSPRecurringPaymentDraftingUpdate Request
+
+``` http
+POST /Mortgage/Loan.ashx/MSPRecurringPaymentDraftingAdd
+Loan=123456789
+&PendingPaymentDraftingInformation.GeneralInformation.BankInformation.TransitRoutingNumber=011600033
+&PendingPaymentDraftingInformation.GeneralInformation.BankInformation.BankAccountNumber=1234567890
+&PendingPaymentDraftingInformation.GeneralInformation.BankInformation.BankAccountName=TestBank
+&PendingPaymentDraftingInformation.GeneralInformation.BankInformation.BankAccountType=C
+&PendingPaymentDraftingInformation.GeneralInformation.DraftEffectiveDate=2019-08-01
+&PendingPaymentDraftingInformation.GeneralInformation.PrintLetterOverrideFlag=true
+&PendingPaymentDraftingInformation.GeneralInformation.PreNoteDate=2019-07-01
+&PendingPaymentDraftingInformation.GeneralInformation.DraftType=M
+&PendingPaymentDraftingInformation.GeneralInformation.GroupCode=U12
+
+TODO: Create full sample.
+```
+
+
+### MSPRecurringPaymentDraftingUpdate SOAP Request
+``` xml
+ 
+  
+  
+<soapenv:Envelope
+	xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+	xmlns:tns="http://www.fnfis.com/services/Services-Common/RecurringPaymentDrafting/2.0"
+	xmlns:qbo="http://services.quandis.com/MSP/"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<soapenv:Body>
+		<tns:RecurringPaymentDraftingUpdate>
+			<RequestContext>
+				<CorrelationId></CorrelationId>
+				<UserCompany>Quandis</UserCompany>
+				<UserId>TestMSPUserID</UserId>
+				<Credentials>
+					<MSPCredentialList>
+						<SystemId>TestMSPSystemID</SystemId>
+						<MSPCredential>
+							<ClientId>TestMSPClientID</ClientId>
+							<MSPId>TestMSPID</MSPId>
+							<RACFId>x</RACFId>
+							<RACFPassword>x</RACFPassword>
+						</MSPCredential>
+					</MSPCredentialList>
+				</Credentials>
+				<ApplicationId>1</ApplicationId>
+				<Provider>Quandis</Provider>
+				<Locale>
+					<ISOCountryCode>US</ISOCountryCode>
+					<ISOLanguageCode>en</ISOLanguageCode>
+				</Locale>
+				<EchoRequestContextFlag>0</EchoRequestContextFlag>
+			</RequestContext>
+			<RecurringPaymentDraftingUpdateRq>
+				<RequestBody>
+					<ClientId>TestMSPClientID</ClientId>
+					<LoanNumber>123456789</LoanNumber>
+					<PendingPaymentDraftingInformation>
+						<GeneralInformation>
+							<GroupCode>U12</GroupCode>
+							<BankInformation>
+								<TransitRoutingNumber>011600033</TransitRoutingNumber>
+								<BankAccountNumber>1234567890</BankAccountNumber>
+								<BankAccountName>TestBank</BankAccountName>
+								<BankAccountType>C</BankAccountType>
+							</BankInformation>
+							<PrintLetterOverrideFlag>true</PrintLetterOverrideFlag>
+							<DraftEffectiveDate>2019-08-01</DraftEffectiveDate>
+							<PreNoteDate>2019-07-01</PreNoteDate>
+							<DraftType>M</DraftType>
+						</GeneralInformation>
+					</PendingPaymentDraftingInformation>
+				</RequestBody>
+			</RecurringPaymentDraftingUpdateRq>
+		</tns:RecurringPaymentDraftingUpdate>
+	</soapenv:Body>
+</soapenv:Envelope>
+```
+
+### MSPRecurringPaymentDraftingUpdate MSP Response
+``` xml
+
+
+TODO: Populate Example
+```
