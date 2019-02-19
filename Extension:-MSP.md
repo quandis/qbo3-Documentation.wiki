@@ -1263,47 +1263,52 @@ Loan=123456789
 
 ### MSPRecurringPaymentDrafting SOAP Request
 ``` xml
- <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tns="http://www.fnfis.com/services/Services-Common/RecurringPaymentDrafting/2.0" xmlns:qbo="http://services.quandis.com/MSP/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <soapenv:Body>
-      <tns:RecurringPaymentDraftingRead>
-        <RequestContext>
-          <CorrelationId></CorrelationId>
-          <UserCompany>Quandis</UserCompany>
-          <UserId>TestMSPUserID</UserId>
-          <Credentials>
-            <MSPCredentialList>
-              <SystemId>TestMSPSystemID</SystemId>
-              <MSPCredential>
-                <ClientId>TestMSPClientID</ClientId>
-                <MSPId>TestMSPID</MSPId>
-                <RACFId>x</RACFId>
-                <RACFPassword>x</RACFPassword>
-              </MSPCredential>
-            </MSPCredentialList>
-          </Credentials>
-          <ApplicationId>1</ApplicationId>
-          <Provider>Quandis</Provider>
-          <Locale>
-            <ISOCountryCode>US</ISOCountryCode>
-            <ISOLanguageCode>en</ISOLanguageCode>
-          </Locale>
-          <EchoRequestContextFlag>0</EchoRequestContextFlag>
-        </RequestContext>
-        <RecurringPaymentDraftingReadRq>
-          <RequestBody>
-            <ClientId>TestMSPClientID</ClientId>
-            <LoanNumber>123456789</LoanNumber>
-            <CurrentPaymentDraftInformationFlag>true</CurrentPaymentDraftInformationFlag>
-            <PendingPaymentDraftInformationFlag>true</PendingPaymentDraftInformationFlag>
-            <PreviousPaymentDraftInformationFlag>true</PreviousPaymentDraftInformationFlag>
-            <CurrentFlexibleDraftInformationFlag>true</CurrentFlexibleDraftInformationFlag>
-            <PendingFlexibleDraftInformationFlag>true</PendingFlexibleDraftInformationFlag>
-            <PreviousFlexibleDraftInformationFlag>true</PreviousFlexibleDraftInformationFlag>
-          </RequestBody>
-        </RecurringPaymentDraftingReadRq>
-      </tns:RecurringPaymentDraftingRead>
-    </soapenv:Body>
-  </soapenv:Envelope>
+ 
+<soapenv:Envelope
+	xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+	xmlns:tns="http://www.fnfis.com/services/Services-Common/RecurringPaymentDrafting/2.0"
+	xmlns:qbo="http://services.quandis.com/MSP/"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<soapenv:Body>
+		<tns:RecurringPaymentDraftingRead>
+			<RequestContext>
+				<CorrelationId></CorrelationId>
+				<UserCompany>Quandis</UserCompany>
+				<UserId>TestMSPUserID</UserId>
+				<Credentials>
+					<MSPCredentialList>
+						<SystemId>TestMSPSystemID</SystemId>
+						<MSPCredential>
+							<ClientId>TestMSPClientID</ClientId>
+							<MSPId>TestMSPID</MSPId>
+							<RACFId>x</RACFId>
+							<RACFPassword>x</RACFPassword>
+						</MSPCredential>
+					</MSPCredentialList>
+				</Credentials>
+				<ApplicationId>1</ApplicationId>
+				<Provider>Quandis</Provider>
+				<Locale>
+					<ISOCountryCode>US</ISOCountryCode>
+					<ISOLanguageCode>en</ISOLanguageCode>
+				</Locale>
+				<EchoRequestContextFlag>0</EchoRequestContextFlag>
+			</RequestContext>
+			<RecurringPaymentDraftingReadRq>
+				<RequestBody>
+					<ClientId>TestMSPClientID</ClientId>
+					<LoanNumber>123456789</LoanNumber>
+					<CurrentPaymentDraftInformationFlag>true</CurrentPaymentDraftInformationFlag>
+					<PendingPaymentDraftInformationFlag>true</PendingPaymentDraftInformationFlag>
+					<PreviousPaymentDraftInformationFlag>true</PreviousPaymentDraftInformationFlag>
+					<CurrentFlexibleDraftInformationFlag>true</CurrentFlexibleDraftInformationFlag>
+					<PendingFlexibleDraftInformationFlag>true</PendingFlexibleDraftInformationFlag>
+					<PreviousFlexibleDraftInformationFlag>true</PreviousFlexibleDraftInformationFlag>
+				</RequestBody>
+			</RecurringPaymentDraftingReadRq>
+		</tns:RecurringPaymentDraftingRead>
+	</soapenv:Body>
+</soapenv:Envelope>
 ```
 ### MSPRecurringPaymentDrafting MSP Response
 ``` xml
