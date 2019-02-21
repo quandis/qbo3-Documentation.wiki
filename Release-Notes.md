@@ -1,3 +1,25 @@
+## 2019 Feb 21
+
+### JSON Serialization
+
+When serializing method signatures to JSON, the default behavior is to omit null values. This default behavior is controlled from a new application setting `qbo.Application.Properties.Settings.Default.JsonSerializeNullValues`. If true, null values will be emitted, otherwise they will be omitted.
+
+On a per-request basis, the setting can be altered by passing a custom header:
+
+``` http
+JsonSerializeNullHeader: true | false
+```
+
+or by passing a custom parameter on a query string:
+
+```
+&JsonSerializeNullHeader=true|false
+```
+
+### ObjectConfiguration as Embedded Resources
+
+The configuration files for `AbstratObject`-derived classes can now be included in application code as embedded resources, and omitted from the web site's `web.config` file. See `qbo.Application.Configuration.ObjectType.config` as an example.
+
 ## 2019 Feb 14
 
 ### AttachmentTemplate PathURLFormat Update
