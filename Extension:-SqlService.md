@@ -75,6 +75,25 @@ exec sp_executesql N'
 
 > QBO will generate `sp_executesql` to mitigation SQL injection risks.
 
+## Request.Body as Stored Procedure Parameters
+
+Most requests to stored procedures involve a small number of parameters, typically triggered by a web form post or simple `CustomRoute` configuration. If you encounter a more complicated use case, you can have QBO pass an entire request body into a single stored procedure parameter.
+
+To have a stored procedure handle Json payloads:
+
+* create a stored procedure parameter `@JsonPayload [n]varchar(max)`, and
+* specifying `RequireStream = true` in the `Service` configuration
+
+For XML payloads:
+
+* create a stored procedure parameter `@XmlPayload xml`, and
+* specifying `RequireStream = true` in the `Service` configuration
+
+These special parameter names are determined by application settings, and may be overridden:
+
+* `qbo.Application.Properties.Settings.SqlServiceJsonPayload` 
+* `qbo.Application.Properties.Settings.SqlServiceXmlPayload` 
+
 ## Exception Handling
 
 If the SQL query raises an exception, the `SqlService` can map the exception to one of the following .NET exceptions:
