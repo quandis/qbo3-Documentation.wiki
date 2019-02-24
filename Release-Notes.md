@@ -1,3 +1,7 @@
+## 2019 Feb 24
+
+Extended the [`SqlService`](https://github.com/quandis/qbo3-Documentation/wiki/Extension:-SqlService#requestbody-as-stored-procedure-parameters) plugin to support passing entire `Request.Body` to a stored procedure.
+
 ## 2019 Feb 21
 
 ### JSON Serialization
