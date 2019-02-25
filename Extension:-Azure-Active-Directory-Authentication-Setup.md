@@ -14,6 +14,10 @@ https://local.quandis.net/Security/Azure.ashx/AuthenticationCallback
 7. Hit create.
 8. The summary screen should be displayed. Make note of the Application ID (otherwise known as Client ID) to use in later steps.
 9. Hit Settings, Reply URLs, and ensure that the value used for the sign on URL is present.
+10. Add the base page as a reply URL as well, like so
+```url
+https://local.quandis.net/
+```
 
 **Plugin Setup**
 
