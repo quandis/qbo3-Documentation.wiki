@@ -43,6 +43,13 @@ The `QboRouteHandler` requires two parameters:
 
 These parameters may be define in the `Url`, as a `DefaultParameter`, or as part of the `MethodSignature`. All other route parameters will be passed as parameters to the method signature being invoked.
 
+Route parameters may have the following type constraints applied:
+
+|Constraint|Example|Description|
+|-|-|
+|int|{userId:int}|Will only bind to the route if the userId parameter is an interger. (Regex \d+)|
+
+
 ## Standard Routes
 
 Below are the standard routes that are part of the core QBO configuration:
@@ -62,7 +69,7 @@ Below are the standard routes that are part of the core QBO configuration:
 
 ### Route Ordering
 
-Route ordering is important; the `CustomRouteConfiguration` will order routes alphabetically. If you wish to add routes that are applied ahead of QBO's default routes, ensure your route name precedes the word 'Default' (e.g 'Custom-*'. If you wish your custom routes to be applied after QBO's default routes, ensure your route name succeed the word 'Default' (e.g. 'Post-*').
+Route ordering is important; the `CustomRouteConfiguration` will order routes alphabetically. If you wish to add routes that are applied ahead of QBO's default routes, ensure your route name precedes the word 'Default' (e.g 'Custom-\*'). If you wish your custom routes to be applied after QBO's default routes, ensure your route name succeed the word 'Default' (e.g. 'Post-\*').
 
 ### Queue routes
 
