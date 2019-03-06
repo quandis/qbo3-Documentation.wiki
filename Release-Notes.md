@@ -1,3 +1,19 @@
+## 2019 Mar 05
+
+Created `IExceptionHandler` interface, and implemented:
+
+- `GenericExceptionHandler`: routes to one of the below handlers, based on `OutputMethod`
+- `HtmlExceptionHandler`: default handler, renders HTML-based exceptions as QBO has always done
+- `XmlExceptionHandler`: renders exceptions as XML if the `OutputMethod == OutputMethod.Xml`
+- `JsonExceptionHandler`: renders exceptions as Json if the `OutputMethod == OutputMethod.Json`
+- `qbo.Msp.ExosExceptionHandler`: provide custom error handling for ServiceLink's Exos applications
+
+Extended `CustomRoutes` to:
+
+- Support route constraints :date and :isodate
+- Support an IExceptionHandler for custom exception handling
+- Added test interface to UI to evaluate a URL and return all matching routes
+
 ## 2019 Feb 24
 
 Extended the [`SqlService`](https://github.com/quandis/qbo3-Documentation/wiki/Extension:-SqlService#requestbody-as-stored-procedure-parameters) plugin to support passing entire `Request.Body` to a stored procedure.
