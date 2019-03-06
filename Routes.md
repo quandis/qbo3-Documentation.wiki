@@ -47,8 +47,8 @@ These parameters may be define in the `Url`, as a `DefaultParameter`, or as part
 Route parameters may have the following type constraints applied:
 
 |Constraint|Example|Description|
-|-|-|
-|int|{userId:int}|Will only bind to the route if the userId parameter is an interger. (Regex \d+)|
+|-|-|-|
+|int|{userId:int}|Will only bind to the route if the userId parameter is an integer. (Regex \d+)|
 |date|{payment:date}|Will only bind to the route if the payment parameter is an date formatted as `YYYY-MM-DD`.|
 |isodate|{created:isodate}|Will only bind to the route if the created parameter is an date formatted as `YYYY-MM-DDTHH:MM:SE`.|
 
