@@ -30,7 +30,8 @@ Routes can be defined from Design > Configuration > Routes.
 |`Defaults`|no|Default parameters to add to any requests.|
 |`HttpMethods`|no|Http methods supported by the route: `get`\|`post`\|`delete`\|`patch`\|`put` (may be comma delimited)|
 |`MethodSignature`|no|A [method signature](https://github.com/quandis/qbo3-Documentation/wiki/api-overview#method-signatures) to invoke; defaults to `{class}/{operation}` if not defined.|
-|`Handle`|no|Offers a hook for returning an alternate `IQboHttpHandler`, to hook custom functionality into a route.|
+|`Handler`|no|Injects an alternate `IQboHttpHandler`, to hook custom functionality into a route.|
+|`ExceptionHandler`|no|Injects an alternate `IExceptionHandler` to handle routes for a route.|
 
 ### Route Parameters
 
@@ -48,6 +49,8 @@ Route parameters may have the following type constraints applied:
 |Constraint|Example|Description|
 |-|-|
 |int|{userId:int}|Will only bind to the route if the userId parameter is an interger. (Regex \d+)|
+|date|{payment:date}|Will only bind to the route if the payment parameter is an date formatted as `YYYY-MM-DD`.|
+|isodate|{created:isodate}|Will only bind to the route if the created parameter is an date formatted as `YYYY-MM-DDTHH:MM:SE`.|
 
 
 ## Standard Routes
