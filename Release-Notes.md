@@ -1,3 +1,9 @@
+## 2019 Mar 19
+
+Configuration sections based on `qbo.Application` now support loading from embedded `.config` resources. This means that the `web.config` file does not need to include explicit references to `Abstract.config`, `Matrix.config`, `Css.config`, etc. To support embedded loading of `EnterpriseLibrary` resources, the `qbo.Exception` project now includes a `EnterpriseLibraryConfiguration` class that will load default `EnterpriseLibrary` configuration from code.
+
+Marked `CacheManager` (based on `EnterpriseLibrary`) as `obsolete`; use `Cache` (based on `qbo.Application.Interfaces.ICache` instead).
+
 ## 2019 Mar 05
 
 Created `IExceptionHandler` interface, and implemented:
