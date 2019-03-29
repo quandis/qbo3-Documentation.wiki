@@ -9,21 +9,21 @@ Version 3.0.6 of qbo3 nuget packages have been released to our public Nuget feed
 
 All core configuration sections are now configured to read from embedded configuration files. This means that `web.config` no longer needs to contain the `qbo` section handler for `ObjectConfiguration`-based config files, such as `Matrix.config`, `Contact.config`, `Person.Config`, etc.
 
-> If `web.config` contains a section for any configuration, that will be used instead of the embedded resource. However, use of external `.config` files should be deprecated in favor of using the embedded configuration files mixed with `ConfigurationEntry` populated by setup packages.
+> If `web.config` contains a section for any configuration, that will be used instead of the embedded configuration. However, use of external `.config` files should be deprecated in favor of using the embedded configuration files mixed with `ConfigurationEntry` populated by setup packages.
 
-Config files such as `Css.config` and `Javascript.config` are available as embedded resources, but the web tier components that load them have yet to be updated to leverage the new embedded resource. To leverage embedded resources, change:
+Config files such as `Css.config` and `Javascript.config` are available as embedded resources, but the web tier components that load them have yet to be updated to leverage the new embedded configuration. Developers wishing to leverage embedded configuration should change:
 
-```
+``` csharp
 ConfigurationManager.GetSection(section) as T
 ```
 
 to
 
-```
+``` csharp
 BaseConfiguration<T>.Load()
 ```
 
-This will be available in the 3.0.7 release.
+Migration of all calls to `ConfigurationManager` to `BaseConfiguration` will be available in the 3.0.7 release.
 
 ## 2019 Mar 19
 
