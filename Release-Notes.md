@@ -1,5 +1,13 @@
 ## 2019 Mar 28
 
+### Attachment/Generate IDisposable Fix
+
+Attachment/Generate has been updated to explicitly Dispose of the data object used when generating documents. In the case of data object invoking an IDataReader, the database connections would stay open and under high concurrency this would ultimately lead to [database timeouts](https://stackoverflow.com/questions/670774/how-can-i-solve-a-connection-pool-problem-between-asp-net-and-sql-server) when the application tries to obtain connections from the connection pool.
+
+This will be available in Version 3.0.7 of qbo3.Attachment and is available now in SVN/Trunk.
+
+## 2019 Mar 28
+
 Version 3.0.6 of qbo3 nuget packages have been released to our public Nuget feed. Key changes include:
 
 - Debug symbols are now included in the qbo3 Nuget packages
