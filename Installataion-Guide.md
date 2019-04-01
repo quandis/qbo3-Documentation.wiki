@@ -1,3 +1,29 @@
+## Developer Installation
+
+### Prerequisites
+
+To get a basic qbo3 installation running locally, ensure you meet the following prerequisites:
+
+- Visual Studio 2017 (or later)
+  - including IIS Express and MSSQL localdb
+- Add `https://nuget.quandis.net/nuget` to available package sources
+
+### Create a Web application
+
+From Visual Studio, create a new, empty Web Application
+
+- From `File > New > Project`, choose `ASP.NET Web Application (.NET Framework)`
+  - Select the `Empty` template and click OK
+- From `Tools > Nuget Package Manager > Manage Nuget Packages for Solution`, and click on the Browse tab
+  - Install `qbo3.Fintech`
+  - Install plugins that you might use, such as `qbo3.Queuing`, `qbo3.Amazon`, `qbo.Azure`, etc.
+- Click on the Debug button using `IIS Express`
+  - log in using the credentials: `admin@quandis.com / PillowClip2004$`
+
+You are now running an instance of qbo3 under IIS Express, with a copy of a qbo3 database running on MSSQL localdb.
+
+## Production Installation
+
 A typical QBO3 installation includes:
 
 * At least 1 MSSQL database,
