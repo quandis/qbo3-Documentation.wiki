@@ -11,6 +11,7 @@ The new Bearer login scheme implemented allows a highly trusted OpenID identity 
 After installation, the following properties can be overridden to enable functionality:
 
 |qbo.Security Property|Function|
+|----|---|
 |BearerLoginEnabled|Master switch, set to true to enable.|
 |BearerLoginAuthorities|Coma delimited list of the authorities to allow and trust to create tokens, such as https://demo.identityserver.io/,https://exampleserver.quandis.net/|
 |BearerLoginRoleClaimType|The exact string that is used for the role claim type from the servers.|
