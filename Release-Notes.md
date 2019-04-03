@@ -1,4 +1,23 @@
-## 2019 Mar 28
+## 2019 Apr 3
+
+### Bearer 'login' authorization , and Basic authorization refactor
+
+Global.asax has been extended to allow a new scheme of authorization revolving around the OpenID specification involving Bearer tokens that come in Authorization HTTP headers. This change involves modification of the Global.asax file itself in qbo.SecurityWeb, a new class structure in qbo.Security to handle header authorization, and a new plugin solution qbo.OpenID which includes a project qbo.Security.OpenID that implements the new scheme.
+
+These are not breaking changes as the plugin calls are via reflection, but in order to use the new functionality, be sure to include the plugin assembly qbo.Security.OpenID and have updated qbo.Security and qbo.SecurityWeb modules as of this date.
+
+The new Bearer login scheme implemented allows a highly trusted OpenID identity server to provide JWT Access tokens for clients that allows the user to either log in to QBO, or automatically create a new user and log them in to QBO, all based on the claims set by the identity server.
+
+After installation, the following properties can be overridden to enable functionality:
+
+|qbo.Security Property|Function|
+|BearerLoginEnabled|Master switch, set to true to enable.|
+|BearerLoginAuthorities|Coma delimited list of the authorities to allow and trust to create tokens, such as https://demo.identityserver.io/,https://exampleserver.quandis.net/|
+|BearerLoginRoleClaimType|The exact string that is used for the role claim type from the servers.|
+|BearerLoginUsernameClaimType|The exact string that is used for the Username claim type from the servers.|
+|BearerLoginRegisterDbStatement|The name of the DbStatement to use to create a user when the user of the value in the username claim is not found. The code will have a PersonID and a comma delimited list of roles as SystemRoleID to pass in to the specific method.|
+
+# 2019 Mar 28
 
 ### Attachment/Generate IDisposable Fix
 
