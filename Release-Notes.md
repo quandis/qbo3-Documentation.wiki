@@ -4,7 +4,7 @@
 
 Global.asax has been extended to allow a new scheme of authorization revolving around the OpenID specification involving Bearer tokens that come in Authorization HTTP headers. This change involves modification of the Global.asax file itself in qbo.SecurityWeb, a new class structure in qbo.Security to handle header authorization, and a new plugin solution qbo.OpenID which includes a project qbo.Security.OpenID that implements the new scheme.
 
-These are not breaking changes as the plugin calls are via reflection, but in order to use the new functionality, be sure to include the plugin assembly qbo.Security.OpenID and have updated qbo.Security and qbo.SecurityWeb modules as of this date.
+These are not breaking changes. Basic authentication works exactly as before, and the plugin calls are via reflection. In order to use the new functionality, be sure to include the plugin assembly qbo.Security.OpenID and have updated qbo.Security and qbo.SecurityWeb modules as of this date.
 
 The new Bearer login scheme implemented allows a highly trusted OpenID identity server to provide JWT Access tokens for clients that allows the user to either log in to QBO, or automatically create a new user and log them in to QBO, all based on the claims set by the identity server.
 
