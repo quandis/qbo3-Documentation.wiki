@@ -31,6 +31,9 @@ The Attachment module's Attachment table is based on the MISMO data dictionary s
 | FileObjectAssembly | string | | An entry from FileObject.config specifying what backing store to use for an attachment. E.g. AmazonS3, UNC, WebDAV, etc. |
 | FinalStatus | string | | |
 | Form | string | | |
+| HashAlgorithm | string | | The algorithm used to determine the hash value of the Attachment's file. |
+| HashValue | binary | | The result of hashing the Attachment's file. |
+| HashDate | datetime | | The date when the Attachment's file was hashed. |
 | InDecisionID | string | | |
 | InImportFileID | string | | |
 | Length | integer | | Size of the attachment file. This is returned via the IFileObject interface, and can be used to estimate total disk storage. |
