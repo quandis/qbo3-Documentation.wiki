@@ -424,3 +424,66 @@ Attachment/Print?ID=X,Y,Z[&Printer=P]
 ```
 
 which will stream the documents identified to the specified printer (or the default printer, if no Printer parameter is specified).
+
+## File Hashing
+
+The qbo.Attachment module has a feature set to calculate, store and make use of the hash values of file data.  With this data, qbo installations can do things such as comparing two attachments to see if their hash values match, and are therefore seen to be duplicates.
+
+### File Hashing Properties
+
+*DefaultFileHasher* - The hashing algorithm to use if not dictated. Must be either one of the default algorithms, or something that was mapped using the new file hasher configuration classes. Please see the list of algorithms at <https://docs.microsoft.com/en-us/dotnet/api/system.security.cryptography.hashalgorithm.create?view=netframework-4.7.2>
+
+*TrySettingFileHashAfterWrite* - Attempt to set the file hash after a write operation is completed. This will not throw exceptions incase anything is awry, but instead will log as a Warning.
+
+*RejectIdenticallyHashedVersions* - For versioning usecases, if a versioned file is to be saved, raise an error if the file hash of the new file matches the old one, therefore interrupting any save or related action. This will attempt to clean up after itself and delete the newly written file before an exception is thrown.
+
+### File Hashing Method Signatures
+
+GetDuplicatesAsync - Given an ID, return any attachment in a list that has an identical file hash value.
+
+Example usage:
+
+`/Attachment/Attachment.ashx/GetDuplicates?ID=6&CompareID=13,27,28,276,277,279,280&Output=Xml`
+
+SaveFileHash - Given an ID, and an optional Algorithm, calculate the hash value of the Attachment's file and save the Attachment.
+
+Basic example usage relying on value of new property DefaultFileHasher:
+
+`Attachment/Attachment.ashx/SaveFileHash?ID=6`
+
+Advanced example usage to use another algorithm:
+
+`Attachment/Attachment.ashx/SaveFileHash?ID=6&Algorithm=SHA1`
+
+The underlying implementation that Algorithm relies on the standard library classes System.Security.Cryptography.HashAlgorithm, as well as System.Security.Cryptography.CryptoConfig. These classes rely on a factory method that takes a string to determine which instance to create. HashAlgorithm.Create("name") . The algorithms available by default are listed in Microsoft's documentation of the method here: <https://docs.microsoft.com/en-us/dotnet/api/system.security.cryptography.hashalgorithm.create?view=netframework-4.7.2> . 
+
+Adding custom algorithms and adding them to the underlying mapping is exposed through a new set of configuration classes for this feature.
+
+### File Hashing Configuration
+
+The configuration structure takes the following form in FileHasher.config:
+
+``` xml
+<FileHasher>
+	<FileHashers>
+		<FileHasher Name="CRC" Type="qbo.Attachment.FileHashers.CRC32, qbo.Attachment" />
+	</FileHashers>
+</FileHasher>
+```
+
+Where the Type is an assembly qualified reference to a subclass of System.Security.HashAlgorithm, and Name is a unique name to call the algorithm by. When this is set up, SaveFileHash can use this name as Algorithm, and it will create the specified type as an instance to hash with.
+
+Configuration Entry example:
+
+``` xml
+<ConfigurationEntryItem>
+​      <ConfigurationEntry>CRC</ConfigurationEntry>
+​      <Source>FileHasher.config</Source>
+​      <ConfigurationType>qbo.Attachment.Configuration.FileHasherCollection</ConfigurationType>
+​      <ConfigurationKey>CRC</ConfigurationKey>
+​      <ConfigurationXml>
+​        <FileHasher Name="CRC"
+​               Type="qbo.Attachment.FileHashers.CRC32, qbo.Attachment, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" />
+​      </ConfigurationXml>
+​    </ConfigurationEntryItem>
+```
