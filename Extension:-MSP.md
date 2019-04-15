@@ -1726,3 +1726,100 @@ TODO: Create full sample.
 
 TODO: Populate Example
 ```
+
+```
+
+## MilitaryServiceRelief Entitlement
+### MSPMilitaryServiceRelief - MilitaryServiceRelief Configuration
+
+Configured service entry in QBO as Loan/MSPMilitaryServiceRelief with: 
+* Endpoint - MilitaryServiceRelief/v1.02/MilitaryServiceReliefRead
+* RequestTransform - Templates/Mortgage/MSP/MSP.MilitaryServiceReliefRead.Request.xslt
+* ResponseTransform - Templates/Mortgage/MSP/MSP.QBO.Response.xslt     
+
+
+``` xml
+    <ConfigurationEntryItem>
+      <ConfigurationEntry>MSPMilitaryServiceRelief</ConfigurationEntry>
+      <Source>Loan.config</Source>
+      <ConfigurationType>qbo.Application.Configuration.ServiceCollection</ConfigurationType>
+      <ConfigurationKey>MSPMilitaryServiceRelief</ConfigurationKey>
+      <ConfigurationXml>
+        <Service Name="MSPMilitaryServiceRelief" 
+                 Type="qbo.MSP.MSP, qbo.MSP, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" 
+                 ReturnType="XmlReader" 
+                 RequestTransform="Templates/Mortgage/MSP/MSP.MilitaryServiceReliefRead.Request.xslt" 
+                 ResponseTransform="Templates/Mortgage/MSP/MSP.QBO.Response.xslt" 
+                 EndPoint="MilitaryServiceRelief/v1.02/MilitaryServiceReliefRead" 
+                 Async="False" 
+                 RequireStream="False" 
+                 CompleteStep="False" 
+                 LogData="True" 
+                 Repeatable="OneActive" 
+                 AllowInheritance="True" />
+      </ConfigurationXml>
+    </ConfigurationEntryItem>
+```
+
+### MSPMilitaryServiceRelief Parameters
+
+
+|Parameter|Description|Required/Optional|Possible Values|
+|-|-|-|-|
+|Loan|Loan number|required||
+
+
+### MSPMilitaryServiceRelief Request
+
+``` http
+GET /Mortgage/Loan.ashx/MSPMilitaryServiceRelief
+Loan=0000000123
+&Output=Xml
+
+```
+
+### MSPMilitaryServiceRelief SOAP Request
+``` xml
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ns="http://www.fnfis.com/services/Services-Common/MilitaryServiceRelief/4.0" xmlns:tns="http://www.fnfis.com/services/Services-Common/MilitaryServiceReliefRead/1.0" xmlns:qbo="http://services.quandis.com/MSP/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<soapenv:Body>
+		<tns:MilitaryServiceReliefRead>
+			<RequestContext>
+				<CorrelationId></CorrelationId>
+				<UserCompany>Acme</UserCompany>
+				<UserId>TestSystem</UserId>
+				<Credentials>
+					<MSPCredentialList>
+						<SystemId>TestSystem</SystemId>
+						<MSPCredential>
+							<ClientId>123</ClientId>
+							<MSPId>MWSTest</MSPId>
+							<RACFId>TestUserName</RACFId>
+							<RACFPassword>TestCredential</RACFPassword>
+						</MSPCredential>
+					</MSPCredentialList>
+				</Credentials>
+				<ApplicationId>123</ApplicationId>
+				<Provider>TestProvier</Provider>
+				<Locale>
+					<ISOCountryCode>US</ISOCountryCode>
+					<ISOLanguageCode>en</ISOLanguageCode>
+				</Locale>
+				<EchoRequestContextFlag>0</EchoRequestContextFlag>
+			</RequestContext>
+			<MilitaryServiceReliefReadRq>
+				<RequestBody>
+					<ClientId>123</ClientId>
+					<LoanNumber>00000123</LoanNumber>
+				</RequestBody>
+			</MilitaryServiceReliefReadRq>
+		</tns:MilitaryServiceReliefRead>
+	</soapenv:Body>
+</soapenv:Envelope>
+```
+### MSPMilitaryServiceRelief MSP Response
+``` xml
+<?xml version="1.0" encoding="utf-8"?>
+<LoanCollection>
+	...
+</LoanCollection>
+```
