@@ -1824,3 +1824,231 @@ Loan=0000000123
 	...
 </LoanCollection>
 ```
+### MSPMilitaryServiceReliefUpdate - MilitaryServiceReliefUpdate Configuration
+
+Configured service entry in QBO as Loan/MSPProperty with: 
+* Endpoint - MilitaryServiceRelief/v1.02/MilitaryServiceReliefUpdate
+* RequestTransform - Templates/Mortgage/MSP/MSP.MilitaryServiceReliefUpdate.Request.xslt
+* ResponseTransform - Templates/Mortgage/MSP/MSP.QBO.Response.xslt     
+
+
+``` xml
+    <ConfigurationEntryItem>
+	<ConfigurationEntry>MSPMilitaryServiceReliefUpdate</ConfigurationEntry>
+	<Source>Loan.config</Source>
+	<ConfigurationType>qbo.Application.Configuration.ServiceCollection</ConfigurationType>
+	<ConfigurationKey>MSPMilitaryServiceReliefUpdate</ConfigurationKey>
+	<ConfigurationXml>
+		<Service Name="MSPMilitaryServiceReliefUpdate"
+                 Type="qbo.MSP.MSP, qbo.MSP, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+                 ReturnType="XmlReader"
+                 RequestTransform="Templates/Mortgage/MSP/MSP.MilitaryServiceReliefUpdate.Request.xslt"
+                 ResponseTransform="Templates/Mortgage/MSP/MSP.QBO.Response.xslt"
+                 EndPoint="MilitaryServiceRelief/v1.02/MilitaryServiceReliefUpdate"
+                 Async="False"
+                 RequireStream="False"
+                 CompleteStep="False"
+                 LogData="True"
+                 Repeatable="OneActive"
+                 AllowInheritance="True" />
+	</ConfigurationXml>
+</ConfigurationEntryItem>
+```
+
+### MSPMilitaryServiceReliefUpdate Parameters
+The following categories can be used when supplying parameters to update military related information
+* ServiceMemberInformation
+* DepartmentOfDefenseData
+* PersonInMilitary
+
+
+|Parameter|Description|Required/Optional|Possible Values|
+|-|-|-|-|
+|Loan||Loan number|required||
+
+### ServiceMemberInformation Parameters
+|Parameter|Description|Required/Optional|Possible Values|
+|-|-|-|-|
+|ServiceMemberInformation.TypeOfService||||
+|ServiceMemberInformation.BranchOfService||||
+|ServiceMemberInformation.ActiveMilitaryDates.ActiveBeginDate||||
+|ServiceMemberInformation.ActiveMilitaryDates.ActiveEndDate||||
+
+### DepartmentOfDefenseData Parameters
+|Parameter|Description|Required/Optional|Possible Values|
+|-|-|-|-|
+|DepartmentOfDefenseData.DMDCSequenceNumber||||
+|DepartmentOfDefenseData.DMDCValidationDate||||
+|DepartmentOfDefenseData.DMDCFullName.LastName||||
+|DepartmentOfDefenseData.DMDCFullName.FirstName||||
+|DepartmentOfDefenseData.DMDCFullName.MiddleName||||
+|DepartmentOfDefenseData.DMDCActiveBeginDate||||
+|DepartmentOfDefenseData.DMDCActiveStatusCode1||||
+|DepartmentOfDefenseData.DMDCServiceAgencyName||||
+|DepartmentOfDefenseData.DMDCStatusCode||||
+
+### PersonInMilitary Parameters
+|Parameter|Description|Required/Optional|Possible Values|
+|-|-|-|-|
+|PersonInMilitary.PIMSequenceNumber|-|-|-|
+|PersonInMilitary.PIMID|-|-|-|
+|PersonInMilitary.PIMFullName.LastName|-|-|-|
+|PersonInMilitary.PIMFullName.FirstName|-|-|-|
+|PersonInMilitary.PIMFullName.MiddleName|-|-|-|
+
+### MSPMilitaryServiceReliefUpdate Request
+
+``` http
+POST /Mortgage/Loan.ashx/MSPMilitaryServiceReliefUpdate
+Loan=123456789
+&ServiceMemberInformation.TypeOfService=AM
+&ServiceMemberInformation.BranchOfService=Army
+&ServiceMemberInformation.ActiveMilitaryDates.ActiveBeginDate=2019-01-05
+&ServiceMemberInformation.ActiveMilitaryDates.ActiveEndDate=2022-07-13
+&DepartmentOfDefenseData.DMDCSequenceNumber=01
+&DepartmentOfDefenseData.DMDCValidationDate=2019-04-16
+&DepartmentOfDefenseData.DMDCFullName.LastName=Smith
+&DepartmentOfDefenseData.DMDCFullName.FirstName=Leonardo
+&DepartmentOfDefenseData.DMDCFullName.MiddleName=I
+&DepartmentOfDefenseData.DMDCActiveBeginDate=2019-01-12
+&DepartmentOfDefenseData.DMDCActiveStatusCode1=X
+&DepartmentOfDefenseData.DMDCServiceAgencyName=Army
+&DepartmentOfDefenseData.DMDCStatusCode=01
+&PersonInMilitary.PIMSequenceNumber=01
+&PersonInMilitary.PIMID=M
+&PersonInMilitary.PIMFullName.LastName=Smith
+&PersonInMilitary.PIMFullName.FirstName=Leonardo
+&PersonInMilitary.PIMFullName.MiddleName=I
+&Output=Xml
+```
+
+### MSPMilitaryServiceReliefUpdate SOAP Request
+``` xml
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ns="http://www.fnfis.com/services/Services-Common/MilitaryServiceRelief/4.0" xmlns:tns="http://www.fnfis.com/services/Services-Common/MilitaryServiceReliefUpdate/1.0" xmlns:qbo="http://services.quandis.com/MSP/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<soapenv:Body>
+		<tns:MilitaryServiceReliefUpdate>
+			<RequestContext>
+				<CorrelationId></CorrelationId>
+				<UserCompany>ServiceMac</UserCompany>
+				<UserId>414system1</UserId>
+				<Credentials>
+					<MSPCredentialList>
+						<SystemId>TestSystem</SystemId>
+						<MSPCredential>
+							<ClientId>123</ClientId>
+							<MSPId>MWSTest</MSPId>
+							<RACFId>TestUserName</RACFId>
+							<RACFPassword>TestCredential</RACFPassword>
+						</MSPCredential>
+					</MSPCredentialList>
+				</Credentials>
+				<ApplicationId>123</ApplicationId>
+				<Provider>TestProvier</Provider>
+				<Locale>
+					<ISOCountryCode>US</ISOCountryCode>
+					<ISOLanguageCode>en</ISOLanguageCode>
+				</Locale>
+				<EchoRequestContextFlag>0</EchoRequestContextFlag>
+			</RequestContext>
+			<MilitaryServiceReliefUpdateRq>
+				<RequestBody>
+					<ClientId>123</ClientId>
+					<LoanNumber>100000006</LoanNumber>
+					<ServiceMemberInformation>
+						<TypeOfService>AM</TypeOfService>
+						<BranchOfService>Army</BranchOfService>
+						<ActiveMilitaryDates>
+							<ActiveBeginDate>2019-01-05</ActiveBeginDate>
+							<ActiveEndDate>2022-07-05</ActiveEndDate>
+						</ActiveMilitaryDates>
+					</ServiceMemberInformation>
+					<DepartmentOfDefenseData>
+						<DMDCSequenceNumber>01</DMDCSequenceNumber>
+						<DMDCValidationDate>2019-04-15</DMDCValidationDate>
+						<DMDCFullName>
+							<LastName>LEAS</LastName>
+							<FirstName>LEONARDO</FirstName>
+							<MiddleName>I</MiddleName>
+						</DMDCFullName>
+						<DMDCActiveBeginDate>2019-01-12</DMDCActiveBeginDate>
+						<DMDCActiveStatusCode1>X</DMDCActiveStatusCode1>
+						<DMDCServiceAgencyName>Army</DMDCServiceAgencyName>
+						<DMDCStatusCode>01</DMDCStatusCode>
+					</DepartmentOfDefenseData>
+					<PersonInMilitary>
+						<PIMSequenceNumber>01</PIMSequenceNumber>
+						<PIMID>M</PIMID>
+						<PIMFullName>
+							<LastName>LEAS</LastName>
+							<FirstName>LEONARDO</FirstName>
+							<MiddleName>I</MiddleName>
+						</PIMFullName>
+					</PersonInMilitary>
+				</RequestBody>
+			</MilitaryServiceReliefUpdateRq>
+		</tns:MilitaryServiceReliefUpdate>
+	</soapenv:Body>
+</soapenv:Envelope>
+```
+### MSPMilitaryServiceReliefUpdate MSP Response
+``` xml
+<LoanCollection>
+    <Results>
+        <ResponseContext>
+            <MessageId>10fcb03c-7f81-4425-b511-921ae6319f59</MessageId>
+            <SoftwareVersionNumber>7.0.243.2</SoftwareVersionNumber>
+        </ResponseContext>
+        <ResponseHeader>
+            <Status>
+                <StatusCode>Success</StatusCode>
+                <ResultCode>0</ResultCode>
+            </Status>
+        </ResponseHeader>
+        <ResponseBody>
+            <ClientId>123</ClientId>
+            <LoanNumber>100000006</LoanNumber>
+            <ServiceMemberInformation>
+                <MilitaryStatusCode>F</MilitaryStatusCode>
+                <LastUpdatedByUser>MWS</LastUpdatedByUser>
+                <DateUpdated>2019-04-15</DateUpdated>
+                <CurrentMSRate>6.00000</CurrentMSRate>
+                <TypeOfService>AM</TypeOfService>
+                <BranchOfService>ARMY</BranchOfService>
+                <ActiveMilitaryDates>
+                    <ActiveBeginDate>2019-01-05</ActiveBeginDate>
+                    <ActiveEndDate>2022-07-05</ActiveEndDate>
+                </ActiveMilitaryDates>
+            </ServiceMemberInformation>
+            <DateInformation2 />
+            <DepartmentOfDefenseData>
+                <DMDCSequenceNumber>01</DMDCSequenceNumber>
+                <DMDCValidationDate>2019-04-15</DMDCValidationDate>
+                <DMDCFullName>
+                    <LastName>LEAS</LastName>
+                    <FirstName>LEONARDO</FirstName>
+                    <MiddleName>I</MiddleName>
+                </DMDCFullName>
+                <DMDCActiveBeginDate>2019-01-12</DMDCActiveBeginDate>
+                <DMDCActiveStatusCode1>X</DMDCActiveStatusCode1>
+                <DMDCServiceAgencyName>ARMY</DMDCServiceAgencyName>
+                <DMDCStatusCode>01</DMDCStatusCode>
+            </DepartmentOfDefenseData>
+            <PersonInMilitary>
+                <PIMSequenceNumber>01</PIMSequenceNumber>
+                <PIMID>M</PIMID>
+                <PIMFullName>
+                    <LastName>LEAS</LastName>
+                    <FirstName>LEONARDO</FirstName>
+                    <MiddleName>I</MiddleName>
+                </PIMFullName>
+            </PersonInMilitary>
+            <PersonInMilitary>
+                <PIMSequenceNumber>02</PIMSequenceNumber>
+            </PersonInMilitary>
+            <PersonInMilitary>
+                <PIMSequenceNumber>03</PIMSequenceNumber>
+            </PersonInMilitary>
+        </ResponseBody>
+    </Results>
+</LoanCollection>
+```
