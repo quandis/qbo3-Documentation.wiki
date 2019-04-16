@@ -11,6 +11,7 @@ The `qbo.MSP` plugin enables communication with BFKS's MSP platform.
 * [MortgageHistory](#mortgagehistory-entitlement)
 * [RecurringPaymentDrafting](#recurringpaymentdrafting-entitlement)
 * [MilitaryServiceRelief](#mspmilitaryservicerelief-msp-response)
+* [MilitaryServiceReliefUpdate](#mspmilitaryservicereliefupdate---militaryservicereliefupdate-configuration)
 
 To use this plugin you will need to create a service entry that invokes the MSP entitled service.
 
