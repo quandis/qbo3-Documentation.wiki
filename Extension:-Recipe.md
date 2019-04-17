@@ -1,9 +1,9 @@
 The `Recipe` plugin allows power users to chain multiple QBO method calls into a single transaction.  The results from each QBO call are used for subsequent calls thus allowing you to chain your QBO methods without the overhead of a workflow.
 
 ## Use case
-Chaining multiple calls to retrieve data from MSP and post a payment.
+Chaining multiple calls to retrieve data from a bank's internal systems and post a payment.
 
-*  `LoanSelect` call to MSP to gather up to date info
+*  `LoanSelect` call to bank's internal system to gather up to date info
 *  Post payments to approved payment gateway provider
 *  Generate a message on the loan indicating that a payment was made
 
