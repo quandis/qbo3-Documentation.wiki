@@ -1,3 +1,29 @@
+## 2019 Apr 25
+
+### `XsltExtensionConfiguration.SectionName` Change
+
+The `XsltExtensionConfiguration` section was updated to derive from `BaseConfiguration`, which in turn requires defining a `SectionName` property. This raised a conflict:
+
+- The embedded resource follows the `qbo/{Extension}` naming pattern of all other resources (e.g. `qbo/XsltExtension`)
+- Legacy `web.config` files break from this convention, using `qbo/XsltConfiguration` instead of `qbo/XsltExtension`
+
+To ensure that `XsltExtensionConfiguration` will work with both `web.config` and the embedded resource, you must modify legacy `web.config` files as follows:
+
+```
+// Legacy version
+<section name="XsltConfiguration" type="qbo.Application.Configuration.XsltExtensionConfiguration, qbo.Application" />
+// ...
+<XsltConfiguration configSource="config\XsltExtension.config" />
+
+// New version
+<section name="XsltExtension" type="qbo.Application.Configuration.XsltExtensionConfiguration, qbo.Application" />
+// ...
+<XsltExtension configSource="config\XsltExtension.config" />
+
+```
+
+Lastly, **if you are not using the embedded sources**, ensure that you have the current version of `XsltExtension.config` from `qbo.ApplicationWeb > Config`.
+
 ## 2019 Apr 3
 
 ### Bearer 'login' authorization , and Basic authorization refactor
