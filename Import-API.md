@@ -214,7 +214,7 @@ Assume a client provides a text file containing the following columns, and a pow
 
 The following statement:
 
-```
+``` sql
 INSERT INTO Property ({Import.Insert.Property}) SELECT {Import.Select.Property} FROM {Import.StagingTable}
 INSERT INTO Loan ({Import.Insert.Loan}) SELECT {Import.Select.Loan} FROM {Import.StagingTable}
 {Import.Foreach.Borrower}
@@ -224,7 +224,7 @@ INSERT INTO Borrower ({Import.Insert.Borrower}, Sequence) SELECT {Import.Select.
 
 will emit (assuming the staging table name is 'MyStagingTable'):
 
-```
+``` sql
 INSERT INTO Property (Address, City) SELECT Property_Address, Property_City FROM MyStagingTable
 INSERT INTO Loan (Loan, UPBAmount) SELECT Account_Number, Account_Balance FROM MyStagingTable
 INSERT INTO Borrower (FirstName, LastName, Sequence) SELECT Borrower1_First, Borrower1_Last, 1 FROM MyStagingTable
@@ -250,7 +250,7 @@ Some columns may need values translated between the staging an destination table
 
 Such translations should be handled in the statement like this:
 
-```
+``` sql
 -- Translate data before copying it elsewhere
 UPDATE {Import.StagingTable} SET
   Account_Status = CASE Account_Status WHEN 'A' THEN 'Active' WHEN 'I' THEN 'Inactive' ELSE Account_Status END,
