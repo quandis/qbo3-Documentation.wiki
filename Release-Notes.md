@@ -1,3 +1,20 @@
+## 2019 May 24
+
+### `DelimitedGenerator` Bug Fix
+
+The `DelimitedGenerator` is used to created delimited file attachments (.csv typically) from a `Dataset`. Since a `Dataset` can contains multiple `DataTables`, multiple attachments can be generated. If the `FileName` and `PathURL` may include a `{Table}` expression, `DelimitedGenerator` will substitute `{Table}` with an inferred table name, so the files names are intuitive.
+
+The bug arose when the `AttachmentTemplate.PathUrl / FileNameFormat` use `{Table}`, but the call to `Functions.Substitute` included `null` parameters.   
+
+As part of this fix, `DelimitedGenerator` was changed to:
+
+- Default the FileNameFormat to `{Table}.{DateTimeStamp}.csv', instead of `{{Table}}.{DateTimeStamp}.csv'
+> **Potential breaking change**: file names will now omit extra {}: `Loan.2019-05-24.csv` instead of `{Loan}.2019-05-24.csv`
+- Substitute `Attachment.FileName` first
+- Substitute `Attachment.PathURL` second
+- Substitute `Attachment.Attachment` last
+
+
 ## 2019 Apr 25
 
 ### `XsltExtensionConfiguration.SectionName` Change
