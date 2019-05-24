@@ -2,7 +2,7 @@
 
 ### `DelimitedGenerator` Bug Fix
 
-The `DelimitedGenerator` is used to created delimited file attachments (.csv typically) from a `Dataset`. Since a `Dataset` can contains multiple `DataTables`, multiple attachments can be generated. If the `FileName` and `PathURL` may include a `{Table}` expression, `DelimitedGenerator` will substitute `{Table}` with an inferred table name, so the files names are intuitive.
+The `DelimitedGenerator` creates delimited file attachments (`.csv` typically) from a `Dataset`. Since a `Dataset` can contains multiple `DataTables`, multiple attachments can be generated. If the `FileName` and `PathURL` may include a `{Table}` expression, `DelimitedGenerator` will substitute `{Table}` with an inferred table name, so the files names are intuitive.
 
 The bug arose when the `AttachmentTemplate.PathUrl / FileNameFormat` use `{Table}`, but the call to `Functions.Substitute` included `null` parameters.   
 
