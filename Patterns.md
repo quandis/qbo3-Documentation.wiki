@@ -2,8 +2,28 @@ QBO includes patterns across many of our modules, including:
 
 |Pattern|Description|
 |-|-|
+|GenericObject|Class that can be bound to any parent.|
 |Template|A template describes how an instance should behave.|
 |Subscription|A subscription is an external key uniquely representing an instance (row of data)|
+
+## GenericObject
+
+Core QBO classes such as `Attachment`, `Contact`, `Decision`, `Ledger`, `Message`, etc., can be bound to any parent object using 'soft' keys comprising a pair of attributes: `Object` and `ObjectID`.
+
+For example:
+
+```
+// Bind a message to Contact 1
+Message/Save?Subject=Foo&Object=Contact&ObjectID=1 
+
+// Bind a message to Ledger 17
+Message/Save?Subject=Bar&Object=Ledger&ObjectID=17
+
+// Bind a message to Attachment 22
+Message/Save?Subject=Bar&Object=Attachment&ObjectID=22
+```
+
+QBO usage of the `Object` / `ObjectID` attributes is pervasive.
 
 ## Template
 
