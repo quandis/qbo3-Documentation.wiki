@@ -17,6 +17,7 @@ From Visual Studio, create a new, empty Web Application
 - From `Tools > Nuget Package Manager > Manage Nuget Packages for Solution`, and click on the Browse tab
   - Install `qbo3.Fintech`
   - Install plugins that you might use, such as `qbo3.Queuing`, `qbo3.Amazon`, `qbo.Azure`, etc.
+  - alternatively, you can install `qbo.Fintech.Full` which includes a full suite of standard plugins
 - Click on the Debug button using `IIS Express`
   - log in using the credentials: `admin@quandis.com / PillowClip2004$`
 
@@ -73,22 +74,31 @@ For a DEV installation, the SQL, IIS and Queue Service may run on the same serve
 
 Quandis uses a Visual Studio SQL Project (`.sqlproj`) to manage the QBO database.  The database solution can be found in Quandis source: Trunk > qbo.3 > qbo.DB > qbo.DB.sln.  This solution may be use to publish directly to a SQL server, or to generate a script to update a target SQL server to the current version of the QBO schema. 
 
-As of this post, the `qbo.DB` solution includes 4 projects:
+As of this post, the `qbo.Fintech.Db` solution includes 4 projects:
 
-* `qbo.Standard`: this contains the core tables required for all QBO installation
-* `qbo.Mortgage`: this references `qbo.Standard`, and includes mortgage industry related tables
-* `qbo.Debt`: this reference `qbo.Standard`, and includes debt industry related tables
-* `qbo.Credit`: this references `qbo.Standard`, and included credit reporting related tables
+* `Core`: this contains the core tables required for all QBO installation
+* `Mortgage`: this references `qbo.Standard`, and includes mortgage industry related tables
+* `Debt`: this reference `qbo.Standard`, and includes debt industry related tables
+* `Credit`: this references `qbo.Standard`, and included credit reporting related tables
+* `CourtCase`: this references `qbo.Standard`, and included court case related tables
+* `Logging`: contains logging tables
 
 Installing `qbo.Mortage` will include all `qbo.Standard` components.
 
 #### To set up a QBO database:
 
-* Open the `qbo.DB` solution
-* Right-click on the desired theme (QBO, typically), and choose Preview or Publish
+* Open the `qbo.Fintech.DB` solution
+* Right-click on the `qbo.Fintech` project, and choose Preview or Publish
   * follow the publish wizard to connect to your target database
   * enter the locations for the files to be created for the various file groups (see below)
   * preview will generate a script that you may run manually against your DB; publish will execute the generated script
+
+> Publishing to Azure databases need to include the following settings:
+```
+BlockOnPossibleDataLoss=false 
+AllowIncompatiblePlatform=true
+ExcludeObjectType=FileGroups
+```
 
 #### File groups
 
