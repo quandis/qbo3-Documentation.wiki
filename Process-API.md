@@ -1,11 +1,30 @@
-The process module manages business processes, which can share several characteristics:
-
-* It tends to be active for more than a day
-* It tends to require workflow(s) to be launched as part of execution
-* It can be active simultaneously with other business processes
-
 Process is a generic concept that applies to business processes as diverse as mortgage foreclosures, bankruptcies, insurance claims or health care visits.
 
+The process module manages a business process, which can share several characteristics:
+
+* It has open and closed dates and a reasons
+* It may be outsourced to a third party (including secure extranet access)
+* It tends to be active for more than a day
+* It often requires [workflow(s)](https://github.com/quandis/qbo3-Documentation/wiki/workflow-api) to be launched as part of execution
+* It may benefit from some sort of [analysis / modelling](https://github.com/quandis/qbo3-Documentation/wiki/scoring-api)
+* It will often [incur costs](https://github.com/quandis/qbo3-Documentation/wiki/accounting-api) during it's lifecycle
+* It can be active simultaneously with other business processes
+
+## Why Create Processes?
+
+In the FinTech world, it is tempting to create origination, servicing, collection, default, and other such workflows _bound_ to a loan or account. For simple use cases, this works just fine. Keep in mind, however, that if a workflow is bound to an account, then:
+
+* Tasks created will be bound to the account
+* Documents created will be bound to the account
+* Child workflows will also be bound to the account
+
+This gets complicated when you start launching simultaneous workflows, such as two insurance claims, a new credit application at the same time as an account renewal, or a foreclosure alongside a short sale. Documents created for short sales are mixed with the documents created for a foreclosure.  Tasks created to manage the insurance claim A are intermingled with tasks for claim B. Imaging a manila folder used to store all account information in: one folder contains all of your documents, checklists, and yellow sticky notes from all of the departments 'touching' the account. In short, it’s easy to confuse your end users.
+
+Creating a **process** enables binding a workflow to the process, instead of the account. The fat manila folder representing your account now has thinner folders (processes) inside of it, one for each insurance claim, credit renewal, short sale, etc. Each process is self-contained, so a short sale processor can focus on just the tasks and documents that impact him, while a claims adjuster can focus on just the tasks and documents that impact her.
+
+As always, managers can review everything from the account level. The Process Dashboard enables managers to quickly see their active processes, including fetching exactly the `bucket` of processes their interested in viewing.
+
+## Process Module
 The process module is comprised of:
 
 |Class|Description|
