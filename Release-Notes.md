@@ -1,3 +1,19 @@
+## 2019 Jun 28
+
+### Introduction of `ConfigurationEntry/Validate`
+
+`ConfigurationEntry` has been extended with a new `[DbXmlReaderMethod]` `Validate`. Validate is a tool designed to assist developers and power users ensure that ConfigurationEntry rows in a database are ready for an installation of QBO to use. The method returns data describing the results of validation for the particular `ConfigurationEntry` rows checked.
+
+You may optionally supply an `ConfigurationEntryID` list parameter to narrow down the validation as opposed to all applicable rows. 
+
+You may also pass another optional parameter `MarkInvalid=true` to set and update the `Filter` to "Invalid" for the rows that failed validation.
+
+The way `Validate` performs its check is to test to see if calling `SetProperties` on a `ConfigurationEntryObject` in memory succeeds without throwing an exception.  `SetProperties` is defined as a custom overridden method for a `ConfigurationEntryObject` as opposed to relying on `AbstractObject`'s version of it.  This override is not new and has been in the code base for some time.  The override attempts to resolve the underlying configuration class's type using reflection, and then calls `SetProperties` on that particular type with the `ConfigurationXml` of the `ConfigurationEntry` in question using its attributes. `SetProperties` on configuration classes performs internal checks while populating fields, such as resolving a passed Type. If this succeeds, the override continues by calling the Type's `WriteXml` and saves the results as the `ConfigurationEntry`'s `ConfigurationXml`. The primary use case of the override is picking up custom logic implemented in a particular configuration class's `WriteXml`.
+
+Under normal circumstances, saving a `ConfigurationEntry` should fail if it has bad data or is malformed, but as a systems code base changes, often times a disconnect surfaces between what exists in a build and the database's `ConfigurationEntry` records.  This tool gives the ability to catch these disconnects after a deploy and fix them before configuration errors catch developers and power users off guard. An example of this is a missing plugin assembly after a deploy.
+
+`JasmineValidate` has been added to ConfigurationEntry.cs as well, with an accompanying Jasmine test spec under `Application`>`ConfigurationEntry`. `JasmineValidate` takes all the parameters for `Validate`, calls it, and returns a simple data structure noting if the `Validate` call returned all valid items or not.  The method utilizes the comma delimited property `JasmineValidateExceptionSubstringIgnoreList` to check error messages against in the case that you want to ignore a particular exception message and still return a success status for the Jasmine spec.
+
 ## 2019 May 24
 
 ### `DelimitedGenerator` Bug Fix
