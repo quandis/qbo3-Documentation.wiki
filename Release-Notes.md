@@ -12,7 +12,7 @@ The way `Validate` performs its check is to test to see if calling `SetPropertie
 
 Under normal circumstances, saving a `ConfigurationEntry` should fail if it has bad data or is malformed, but as a systems code base changes, often times a disconnect surfaces between what exists in a build and the database's `ConfigurationEntry` records.  This tool gives the ability to catch these disconnects after a deploy and fix them before configuration errors catch developers and power users off guard. An example of this is a missing plugin assembly after a deploy.
 
-`JasmineValidate` has been added to ConfigurationEntry.cs as well, with an accompanying Jasmine test spec under `Application`>`ConfigurationEntry`. `JasmineValidate` takes all the parameters for `Validate`, calls it, and returns a simple data structure noting if the `Validate` call returned all valid items or not.  The method utilizes the comma delimited property `JasmineValidateExceptionSubstringIgnoreList` to check error messages against in the case that you want to ignore a particular exception message and still return a success status for the Jasmine spec.
+`JasmineValidate` has been added to ConfigurationEntry.cs as well, with an accompanying Jasmine test spec under `Application`>`ConfigurationEntry`. `JasmineValidate` takes all the parameters for `Validate`, calls it, and returns a simple data structure noting if the `Validate` call returned all valid items or not.  The method utilizes `qbo.Application.Properties.Settings.JasmineValidateExceptionSubstringIgnoreList` to check error messages against in the case that you want to ignore a particular exception message and still return a success status for the Jasmine spec.
 
 ## 2019 May 24
 
