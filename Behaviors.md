@@ -353,6 +353,77 @@ As a user changes the `Consultant` or `Activity` select elements, the `Rate` ele
 
 When the behavior is applied, each element returned by the `options.dimensions` css selector will have a change event handler added to it, causing a `Matrix/Lookup` AJAX call to be fired. The callback from this call sets the value of the behavior's element.
 
+## Depend Behavior
+
+A 'dependency' includes the following use cases:
+* Field A should be enabled only if Field B is not empty
+* Field A should be enabled only if Field B, C, ... or N is not empty
+* Field A should be enabled only if Fields B, C, ... and N are not empty
+* An element should be visible only if Field B is not empty
+* An element should be visible only if Field B, C, ... or N is not empty
+* An element should be visible only if Fields B, C, ... and N are not empty
+
+Note that the `Depend` behavior works well with the 'required' validation; if elements are disabled, they are not considered required.
+
+### Field A should be enabled only if Field B is not empty
+
+```
+<input type="text" id="FieldA" name="FieldA" value="{//FieldA}" 
+  data-behavior="Depend" data-depend-options="{{'depends': 'FieldB'}}"/>
+<input type="text" id="FieldB" name="FieldB" value="{//FieldB}"/>
+```
+
+### Field A should be enabled only if Field B or C is not empty
+
+```
+<input type="text" id="FieldA" name="FieldA" value="{//FieldA}" 
+  data-behavior="Depend" data-depend-options="{{'depends': 'FieldB,FieldC'}}"/>
+<input type="text" id="FieldB" name="FieldB" value="{//FieldB}"/>
+<input type="text" id="FieldC" name="FieldC" value="{//FieldC}"/>
+```
+
+### Field A should be enabled only if Fields B and C are not empty
+
+```
+<input type="text" id="FieldA" name="FieldA" value="{//FieldA}" 
+  data-behavior="Depend" data-depend-options="{{'depends': 'FieldB,FieldC', 'condition': 'and'}}"/>
+<input type="text" id="FieldB" name="FieldB" value="{//FieldB}"/>
+<input type="text" id="FieldC" name="FieldC" value="{//FieldC}"/>
+```
+
+### Show a group of elements only if a checkbox is checked
+
+```
+<input type="checkbox" id="ExtraStuff" value="1"/>
+<div data-behavior="Depend" data-depend-options="{{'depends': 'ExtraStuff'}}">
+  <input type="text" name="FirstName" value="//FirstName"/>
+  <input type="text" name="LastName" value="//LastName" class="required"/>
+</div>
+```
+
+### Options for the `Depend` behavior:
+
+|Option|Required|Description|
+|-|-|-|
+|`depends`|Yes|a list of element names that determine whether an element is enabled or not|
+|`condition`|No (default is `or`)|`and` or `or`
+|'resetOnDisable'|No (default is `true`)|if `true`, disabled fields will have their value reset to the original values at rendering time when disabled.|
+|`emptyOnDisable`|No (default is `false`)|if `true`, disabled fields will have their value removed when disabled.|
+|`required`|No (default is `true`)|if `true`, the `required` validator is removed for disabled fields.|
+
+Example using all options:
+
+```
+<input type="text" id="FieldA" name="FieldA" value="{//FieldA}" 
+  data-behavior="Depend" data-depend-options="{{
+    'depends': 'FieldB,FieldC', 
+    'condition': 'and',
+    'resetOnDisable': 'false',
+    'emptyOnDisable': 'true',
+    'required': 'true'
+}}"/>
+```
+
 ## Form Validation
 
 QBO uses Mootool's [Validators](https://mootools.net/blog/2010/04/30/more-than-meets-the-eye-form-validator) pattern for form field validation. The `qbo.Validation.js` implements a `Validator` behavior.
