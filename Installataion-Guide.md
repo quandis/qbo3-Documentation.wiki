@@ -74,7 +74,7 @@ For a DEV installation, the SQL, IIS and Queue Service may run on the same serve
 
 Quandis uses a Visual Studio SQL Project (`.sqlproj`) to manage the QBO database.  The database solution can be found in Quandis source: Trunk > qbo.3 > qbo.DB > qbo.DB.sln.  This solution may be use to publish directly to a SQL server, or to generate a script to update a target SQL server to the current version of the QBO schema. 
 
-As of this post, the `qbo.Fintech.Db` solution includes 4 projects:
+As of this post, the `qbo.Fintech.Db` solution includes the following projects:
 
 * `Core`: this contains the core tables required for all QBO installation
 * `Mortgage`: this references `qbo.Standard`, and includes mortgage industry related tables
