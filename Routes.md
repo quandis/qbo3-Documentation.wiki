@@ -212,19 +212,24 @@ The standard `POST` operation (`/{class}/{id}`) will invoke QBO's `Save` method,
 
 ## Enable PUT and DELETE on IIS
 
-IIS default settings do not provide for PUT and DELETE operations. [To enable](https://stackoverflow.com/questions/12440277/how-do-i-enable-http-put-and-delete-for-asp-net-mvc-in-iis), go to IIS Manager > Handler Mappings. Find `ExtensionlessUrlHandler-Integrated-4.0`, double click it. Click `Request Restrictions...` button and on `Verbs` tab, add both `DELETE` and `PUT`. 
+IIS default settings do not provide for PUT and DELETE operations. 
 
-![IIS Verbs](https://github.com/quandis/qbo3-Documentation/blob/master/images/IIS.Verbs.png)
-
-If after adding the verbs you continue to get 405 errors (method not allowed), remove the `WebDAV` module by adding the following section to `web.config`:
+The following snippet should be added to `web.config` to enable all verbs, and to ensure that `WebDAV` does not intercept and reject `PUT` and `DELETE`. If the default `WebDAV` is configured, `WebDAV` will intercept `PUT` and `DELETE` verbs, returning 405 errors (method not allowed).
 
 ```
 <system.webServer>
+    <handlers>
+      <remove name="ExtensionlessUrlHandler-Integrated-4.0" />
+      <remove name="WebDAV" />
+      <add name="dotless" path="*.less" verb="GET" type="dotless.Core.LessCssHttpHandler,dotless.AspNet" resourceType="File" preCondition="" />
+      <add name="ExtensionlessUrlHandler-Integrated-4.0" path="*." verb="*" type="System.Web.Handlers.TransferRequestHandler" resourceType="Unspecified" requireAccess="Script" preCondition="integratedMode,runtimeVersionv4.0" responseBufferLimit="0" />
+    </handlers>
     <modules>
         <remove name="WebDAVModule" />
     </modules>
-    <handlers>
-        <remove name="WebDAV" />
-    </handlers>
 </system.webServer>
 ```
+
+If you prefer a [GUI to add verbs](https://stackoverflow.com/questions/12440277/how-do-i-enable-http-put-and-delete-for-asp-net-mvc-in-iis), go to IIS Manager > Handler Mappings. Find `ExtensionlessUrlHandler-Integrated-4.0`, double click it. Click `Request Restrictions...` button and on `Verbs` tab, add both `DELETE` and `PUT`. 
+
+![IIS Verbs](https://github.com/quandis/qbo3-Documentation/blob/master/images/IIS.Verbs.png)
