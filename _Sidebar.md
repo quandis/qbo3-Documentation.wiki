@@ -12,6 +12,7 @@
 - [Routes](https://github.com/quandis/qbo3-Documentation/wiki/Routes)
 - [MetaData](https://github.com/quandis/qbo3-Documentation/wiki/Metadata-API)
 - [Behaviors](https://github.com/quandis/qbo3-Documentation/wiki/behaviors)
+- [Javascript](https://github.com/quandis/qbo3-Documentation/wiki/javascript)
 - [Custom UI](https://github.com/quandis/qbo3-Documentation/wiki/custom-ui)
 - [Testing](https://github.com/quandis/qbo3-Documentation/wiki/Testing)
 ***
