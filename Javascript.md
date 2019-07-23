@@ -31,7 +31,7 @@ To search for all organizations in the state of CA:
 
 ```
 new qbo3.OrganizationObject().invokeJson('Search', {'State': 'CA'}, function(json) { console.log('Here are the results:'); console.log(json); });
-``
+```
 
 All QBO tables include a SQL identity column as a primary key; the `Organization` table has an `OrganizationID`. Let's assume the Acme organization has an `OrganizationID` of 1.
 
