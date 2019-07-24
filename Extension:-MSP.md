@@ -2,7 +2,7 @@ The `qbo.MSP` plugin enables communication with BFKS's MSP platform.
 
 ## MSP Configuration
 * [Service configuration for MSP endpoint](#service-configuration-for-msp-endpoint)
-* [Developmentt](#Development)
+* [Development](#Development)
 * [FlexAccountView](#flexaccountview-entitlement)
 * [LoanActivity](#loanactivity-entitlement)
 * [LoanSearch](#loansearch-entitlement)
