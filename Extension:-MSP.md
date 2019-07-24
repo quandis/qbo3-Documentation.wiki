@@ -41,7 +41,7 @@ Services configured for this plugin allows for the usage of a 'Mock' parameter. 
 
 The files to use for this are sample responses from MSP. Please feel free to add more to the project under Templates/Samples/MSP, and during a build process these files should propagate to the server for this usage.
 
-An example value of 'Mock' using a file that exists in the project now would be `Templates/Samples/MSP/FAV.xml
+An example value of 'Mock' using a file that exists in the project now would be `Templates/Samples/MSP/FAV.xml`
 
 ## FlexAccountView Entitlement
 ### MSPFAV - FlexAccountView Configuration
