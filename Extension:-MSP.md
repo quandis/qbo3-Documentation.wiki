@@ -33,6 +33,15 @@ Templates/Mortgage/MSP/MSP.FlexAccountViewRead.Request.xslt?Element=LoanActiveSt
 
 Once configured, you may call `Loan/MSPFAV?Output=Xml` 
 
+## Development
+### Mock
+
+Services configured for this plugin allows for the usage of a 'Mock' parameter. When 'Mock' is defined, dummy information gets substituted for certain parts of the request, and after the request is built, the relative path value inside of Mock is used to find an xml file to return as the response instead. Serializing to JSON and everything else happens after this point.
+
+The files to use for this are sample responses from MSP. Please feel free to add more to the project under Templates/Samples/MSP, and during a build process these files should propagate to the server for this usage.
+
+An example value of 'Mock' using a file that exists in the project now would be `Templates/Samples/MSP/FAV.xml
+
 ## FlexAccountView Entitlement
 ### MSPFAV - FlexAccountView Configuration
 
