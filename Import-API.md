@@ -306,9 +306,9 @@ does the following:
 
 #### Beware of the ampersand Gotcha!
 
-The `Signature` parameter is itself a query string. If you're typing the full URL to leverage `ImportFile.ashx/Apply`, you must replace & with %26 manually. For example:
+The `Signature` parameter is itself a query string. If you're typing the full URL to leverage `ImportFile.ashx/Apply`, you must replace `&` with `%26` manually. For example:
 
-```
+``` 
 // The value of Signature parsed on the server will be Decision/Save?Object=Loan
 Signature=Decision/Save?Object=Loan&ObjectID={LoanID}
 // The value of Signature parsed on the server will be Decision/Save?Object=Loan&ObjectID={LoanID}
@@ -317,7 +317,7 @@ Signature=Decision/Save?Object=Loan%26ObjectID={LoanID}:
 
 If you are not typing the Signature query string directly, but use javascript to calculate the value being passed over the wire, javascript will take care of this substitution for you! For example:
 
-```
+``` html
 <form>
   <input type="hidden" name="ClassName" value="Loan"/>
   <input type="hidden" name="Operation" value="Search"/>
@@ -343,7 +343,7 @@ This allows you to have an audit trail (in the form of `ImportFileQueue` rows), 
 Import module functionality can be extended by creating new classes that implement the IImportEngine interface. 
 For example, custom binary files creates by mainframe export routines could be processed by creating a C# class along these lines:
 
-```
+``` csharp
 using qbo.Import;
 namespace acme.Import.Engines
 {
@@ -364,7 +364,7 @@ namespace acme.Import.Engines
 
 Once such a plugin is uploaded to a QBO server farm, make it available to power users by adding an ImportEngine configuration node:
 
-```
+``` xml
 <ConfigurationEntryCollection>
 	<ConfigurationEntryItem>
 		<ConfigurationEntry>ImportEngine/MainframeEngine</ConfigurationEntry>
@@ -380,7 +380,7 @@ Once such a plugin is uploaded to a QBO server farm, make it available to power 
 
 Lastly, create a template (or multiple templates) to leverage this new `MainframeEngine`:
 
-```
+``` xml
 <ImportFileTemplateCollection>
 	<ImportFileTemplateItem>
 		<ImportFileTemplate>Mainframe Import</ImportFileTemplate>
