@@ -214,6 +214,17 @@ The standard `POST` operation (`/{class}/{id}`) will invoke QBO's `Save` method,
 
 IIS default settings do not provide for PUT and DELETE operations. 
 
+The following items must be set to enable:
+
+* Website Application Pool Managed Pipeline Mode must be set to _**Integrated**_
+* HTTP Verbs must be supported in IIS
+
+Set Application Pool Pipeline Mode
+* Go to IIS Manager > Application Pools
+* Locate Application Pool for target website > Edit (double-click) > Managed pipeline mode: Integrated
+
+HTTP Verb Update
+
 The following snippet should be added to `web.config` to enable all verbs, and to ensure that `WebDAV` does not intercept and reject `PUT` and `DELETE`. If the default `WebDAV` is configured, `WebDAV` will intercept `PUT` and `DELETE` verbs, returning 405 errors (method not allowed).
 
 ```
