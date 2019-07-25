@@ -106,7 +106,7 @@ The XmlEngine processes heterogeneous method signatures.
 
 Example: insert a message
 
-```
+``` xml
 <ImportCollection>
   <MessageItem>
     <Object>Loan</Object>
@@ -119,7 +119,7 @@ Example: insert a message
 
 Example: insert an attachment by Base64 encoding the binary file as a Content node:
 
-```
+``` xml
 <ImportCollection>
   <AttachmentItem>
     <Attachment>My Test File</Attachment>
@@ -134,7 +134,7 @@ Example: insert an attachment by Base64 encoding the binary file as a Content no
 
 Example: nested relationships
 
-```
+``` xml
 <LoanCollection>
 	<LoanItem>
 		<Loan>12345</Loan>
