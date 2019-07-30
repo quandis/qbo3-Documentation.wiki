@@ -47,25 +47,26 @@ There are two methods of injecting QBO data into Excel:
 
 The simplest method of injecting data into Excel is to enter a value starting with `?=`:
 
-* `?=UPBAmount`: substitute the Loan.UPBAmount into a cell
-* `?=Borrower.1.LastName`: substitute the Borrower.LastName of the first borrower associated with the record being scored.
-* `?=MyTask.MyField`: substituted the user-defined field "MyField" from the user-defined task "MyTask"
-* `?=//Some/Crazy/XPath/Expression`: evaluate the XPath expression against the parent record's `Summary` output
+|Example|Description|
+|-|-|
+|`?=UPBAmount`|Map the `Loan.UPBAmount` into a cell.|
+|`?=Borrower.1.LastName`|Map the `Borrower.LastName` of the first borrower associated with the record being scored.|
+|`?=MyTask.MyField`|Map the user-defined field `MyField` from the user-defined task `MyTask`.|
+|`?=//Some/Crazy/XPath/Expression`|Evaluate the XPath expression against the parent record's `Summary` output.|
 
-If one enters a `?=` expressions into a cell's value, references to this cell may result in the dreaded #VALUE! errors. 
-
-An alternative is to add a `Name` with a `Comment`, where the `Comment` contains the same `?=` expression above. To add a name and comment to a cell, either:
-
-* Right-click on the cell, and choose "Define Name", or
-* From the Formulas ribbon, choose "Name Manager"
+> If one enters a `?=` expressions into a cell's value, references to this cell may result in the dreaded #VALUE! errors. An alternative is to add a `Name` with a `Comment`, where the `Comment` contains the same `?=` expression above. To add a name and comment to a cell, either:
+> * Right-click on the cell, and choose **Define Name**, or
+> * From the **Formulas** ribbon, choose **Name Manager**
 
 #### Injecting Entire Tables
 
 To inject tables into your spreadsheet, in any cell, enter a method signature beginning with `?=`. For example:
 
-* List of users: `?=Person/Search?OrderBy=LastName&SqlColumns=FirstName,LastName,Address,Person,PersonID`
-* Valuations associated with a Loan: `?=Valuation/Search?Object=Loan&ObjectID={LoanID}`
-* Random ledger items: `?=LedgerItem/Search?DisplaySize=5&OrderBy=-LedgerItemID`
+|Expression|Description|
+|-|-|
+|`?=Person/Search?OrderBy=LastName&SqlColumns=FirstName,LastName,Address,Person,PersonID`|List of users.|
+|`?=Valuation/Search?Object=Loan&ObjectID={LoanID}`|Valuations associated with a Loan.| 
+|`?=LedgerItem/Search?DisplaySize=5&OrderBy=-LedgerItemID`|Random ledger items.|
 
 The method signatures may use string substitution, including any data from the score's parent object, or the score row itself. For example, if you are scoring a `Loan`, you may substitute any column from the `Loan` table.  If you are scoring a `Person`, you may substitute any column from the `Person` table.
 
