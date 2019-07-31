@@ -8,6 +8,110 @@ Quandis has implemented a suite of Azure-based plugins:
 |qbo.Security.Azure|Support federated authentication via [Azure Active Directory](https://docs.microsoft.com/en-us/azure/active-directory/).|
 |qbo.Service.Azure|IService implementation enables invoking [Azure Functions](https://docs.microsoft.com/en-us/azure/azure-functions/functions-overview).|
 
+## qbo.Attachment.Azure
+
+The qbo.Attachment.Azure plugin implements QBO's `IFileObject` interface for Azure's Storage `AppendBlob`s. Each qbo instance (DEV, UAT, PROD) should have a dedicated storage resource created. For example, the `devqbo.acme.com` qbo instance used credentials to access a Storage resource named `devqbo`. 
+
+### Attachment Configuration Details
+
+Configuration details include:
+
+- A `FileObject` entry:
+  - `Name`: `Azure`
+  - `Uri`: `https://samplebucket.core.windows.net`
+  - `Type`: `qbo.Attachment.Azure.BlobStorage, qbo.Attachment.Azure`
+- A credential entry:
+  - `Uri`: `https://samplebucket.core.windows.net`
+  - `Username`: `devqbo`
+  - `Password:` {`AccessKey` from the configured storage account}
+
+Microsoft's `CloudBlobClient` requires a connection string in the following format:
+
+```
+DefaultEndpointsProtocol=https;AccountName={user name};AccountKey={access key};EndpointSuffix=core.windows.net
+```
+
+The `qbo.Attachment.Azure.BlobStorage` class will populate this connection string by substituting the credential's user name and password associated with the `FileObject` entry. One can have an unlimited number of Azure storage accounts configured from a single QBO instance, so QBO can read and write files with external partners using Azure storage (or S3, or Dropbox, etc.).
+
+Relevant application settings include:
+
+- `qbo.Attachment.Properties.Settings`
+  - `DefaultFileObject`: Azure
+  - `AppendFileObject`: Azure
+  - `ScratchpadFileObject`: Azure
+- `qbo.Attachment.Azure.Properties.Settings`
+  - Endpoint: `DefaultEndpointsProtocol=https;AccountName={user name};AccountKey={access key};EndpointSuffix=core.windows.net`
+
+## qbo.Queue.Azure
+
+The `qbo.Queue.Azure` plugin implements QBO's `IQueue` interface for Azure's ServiceBus. Each ServiceMac QBO instance (DEV, UAT, PROD) should have a dedicated ServiceBus namespace created. For example, the `devqbo.api.servicemacusa.com` QBO instance used credentials to access a ServiceBus Namespace called `qbodev-servicebus`. 
+ 
+### Queue Configuration
+ 
+- Application Settings: `qbo.Queue.Azure.Properties.Settings`
+  - `AzureSubscriptionID`
+  - `AzureResourceGroup`
+  - `AzureTenantID`
+- Credentials
+  - `ServiceBusManager`: used to create and manage queues
+  - `ServiceBusUser`: used to send and receive messages
+- Queues: `DefaultQueue` and `SystemMaintenance` queues
+  - The Uri of a queue shall be formatted as: `{namespace}/{Queue}`
+  - E.g. `qbodev-servicebus/DefaultQueue`
+  - E.g. `qbodev-servicebus/SystemMaintenance`
+
+The use of application settings to config-drive some variables for the `qbo.Queue.Azure` plugin limits the plugin to accessing **just one Azure tenant** from a given qbo environment. Should other organizations wish to share Azure ServiceBus queues with qbo, they will need to be granted access to the `ServiceBus` namespace created under the `AzureTenantID` configured for the qbo environment.
+ 
+> Topics enable a pub/sub model over a queue. To use topics, the `ServiceBus` namespace must use the Standard pricing tier.
+
+### Queue Configuration Steps
+
+Configure a qbo environment as follows:
+
+- Design > Configuration > Queuing
+  - DefaultQueue
+  - SystemMaintenance
+- Design > Configuration > Config Entries
+  - Credential entries `AzureServiceBus/Manager` and `AzureServiceBus/User`
+- Security > Roles > Administrator, Defaults tab
+  - qbo.Queue.Azure.Properties.Settings.AzureSubscriptionID
+  - qbo.Queue.Azure.Properties.Settings.AzureResourceGroup
+  - qbo.Queue.Azure.Properties.Settings.AzureTenantID
+
+### Pushing qbo Compliant Messages to `ServiceBus`
+
+The qbo `QueueService` is designed to process QBO method signatures from a queue. An example method signature is:
+
+``` 
+Message/Send?ToAddress=jdoe@acme.com&Subject=Hello World&BodyText=Foo Bar
+```
+ 
+To create such as message to `ServiceBus` from third party code (C#):
+
+``` Csharp
+var message = new BrokeredMessage($"Message/Send");
+message.ContentType = "application/text";
+message.Label = "My Sample Label";
+message.MessageId = Guid.NewGuid().ToString();
+message.Properties.Add("ToAddress", "jdoe@acme.com");
+message.Properties.Add("Subject", "Hello World");
+message.Properties.Add("BodyText", "Foo Bar");
+message.Properties.Add("X-User", "some.processor@servicemacusa.com");
+```
+
+Microsoft provides [examples of sending such a message](https://docs.microsoft.com/en-us/azure/service-bus-messaging/service-bus-quickstart-powershell#send-messages) to a `ServiceBus` queue.
+
+### Topics vs. Event Grid
+
+Azure offers three pub/sub services: ServiceBus Topics, EventGrid, and EventHub. Comparing the three, most qbo clients are likely to find Topics the most useful:
+ 
+- Topics support larger messages, enabling messages to contain all the necessary data for subscribers to act (reducing overall network chatter)
+- De-duplication is likely to have significant use cases (particularly in payment processing)
+
+However, subscribers need to leverage either a native Microsoft ServiceBus client, or an AMQP client - this may be a challenge for some third party providers. It's easy to write a proxy using Azure Automation or a QBO monitoring method.
+
+With that said, there's no reason Event Grid (or EventHub) cannot be used where appropriate - status notifications without detailed supporting data.
+
 ## qbo.Security.Azure
 
 The `qbo.Security.Azure` plugin assembly provides a new endpoint (`/Security/Azure.ashx`) and logic to allow users to authenticate and log in to QBO by signing in to their specified Azure Active Directory tenant.
