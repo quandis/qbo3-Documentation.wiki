@@ -61,6 +61,25 @@ Process/Save?Object=Organization&ObjectID=1&Template=Contract Negotiation
 Process/Save?Object={Parent Class}&ObjectID={Parent ID}&Template={Process Template name}
 ```
 
+## Processes and Referral Tasks
+
+Frequently, a `Process` is intended to be a child of something else, such as an `Organization` or `Property`. When defining a `ProcessTemplate`, the `ProcessTemplate.ParentObject` is used to identify the appropriate parent. (From the standard user interface, this is the `Applies To` form element.)
+
+If you want to enable users to add a `Process` and it's `ParentObject` simultaneously, you must create a `Task` to facilitate entry of the `ParentObject` properties:
+
+|Property|Description|
+|-|-|
+|`ParentObject`|The task template's `ParentObject` must be `Process`, or some module derived from `Process` (such as `Auction` or `Bankruptcy`).|
+|`Type`|The task template's `Type` column must be `Referral`.|
+
+For example, to add a `Contract Negotiation` process while creating it's parent `Organization` record at the same time, create a `Task Template` as follows:
+
+* `Template`: `New Company and Contract`
+* `ParentObject`: `Process`
+* `Type`: `Referral`
+
+Within the task, you can create `Questions` that bind to the parent fields.
+
 ## Restarting a Process
 
 Restarting a process will do the following:
