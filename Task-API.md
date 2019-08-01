@@ -1,4 +1,4 @@
-The QBO Tasks module ncompasses creation, management and completion of tasks.
+The QBO Tasks module encompasses creation, management and completion of tasks.
 Features include:
 
 * Creation of forms (from simple to very complex) for users to complete
