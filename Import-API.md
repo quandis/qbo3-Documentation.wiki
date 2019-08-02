@@ -88,17 +88,29 @@ Once created, the following method signature will start watching an FTP site, an
 ImportFile/Watch?Template=My Custom Contact Import&FileObject=SomeClientFtpSite&Path=/outbound/*.xslx
 ```
 
-#### Duplicate records from Excel
+#### Errors using Excel files, such as processing duplicate records.
 
-Some Excel spreadsheets can result in duplicate rows being processed.
+Some Excel spreadsheets can result in duplicate rows being processed, or even fail to process at all.
 
-Quandis uses Microsoft's ACE drivers to read Excel spreadsheets. If Excel has been 'configured' with **filters** or **regions**, the ACE drives will sometimes list a row twice. For example, in the image below, note the filters that have been added to the header row. This is an example of a spreadsheet that the ACE driver's 'get confused' with, resulting in duplicate rows.
+Quandis uses Microsoft's ACE drivers to read Excel spreadsheets. If Excel has been 'configured' with anything 'extra' such as **filters** or **regions**, the ACE drivers could error, such as sometimes list a row twice. For example, in the image below, note the filters that have been added to the header row. This is an example of a spreadsheet that the ACE driver's 'get confused' with, resulting in duplicate rows.
 
 ![Excel duplicates](http://blog.quandis.com/_/rsrc/1495727195216/troubleshooting/importingexceldataduplicates/Excel.Filters.png?height=400)
 
 To avoid this, **save the spreadsheet as a .CSV file**, getting rid of all the 'extra' Excel features. Once done, you can import the .CSV file, or convert it back to Excel (.XLS or .XLSX) and import the 'clean' version.
 
+Another method is highlighting each entire sheet, right clicking and hitting remove all formatting.
+
 Unfortunately, Quandis does not control the Microsoft ACE drivers, so we cannot 'fix' the issue on our side!
+
+More information can be found online about the Microsoft ACE drivers and their capabilities.
+
+Excel features that seem to cause errors are:
+* Filters
+* Regions
+* Pivot Tables
+* Calculated Fields
+* Numbers - Work around by formatting as text using 'single quotes' on the field values. This also can be used to retain leading zeros.
+* Functions
 
 ### XmlEngine
 
