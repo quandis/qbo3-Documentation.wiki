@@ -109,7 +109,6 @@ Excel features that seem to cause errors are:
 * Regions
 * Pivot Tables
 * Calculated Fields
-* Numbers - Work around by formatting as text using 'single quotes' on the field values. This also can be used to retain leading zeros.
 * Functions
 
 ### XmlEngine
