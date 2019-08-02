@@ -178,6 +178,15 @@ Save();
 
 The `ImportFormCompleteOnSave` application setting determines whether a QBO system will implement the 'old' or the 'new' functionality, enabling clients to choose their logic.
 
+### Startup
+
+QBO's extensible nature means that there's a lot of dependency injection and reflection going on. We've worked hard to minimize the impact of this in overall system performance, generally by ensuring that operations involving reflection are done once - when the application domain starts. The **first request to a QBO instance is very often slow**, because none of the reflection operations have been cached yet. This has two implications:
+
+* Production systems should be configure to keep the application domain alive, and
+* Development systems that have the application domain reset frequently are slow to respond following each app domain restart
+
+We recommend [loader.io](https://loader.io/) for performance and load testing QBO installations. We're confident you'll be very happy with post-startup performance!
+
 ## Packages
 
 Packages are QBO 'add-ons' that provide pre-configured functionality in QBO. Package files are simply QBO-compliant XML files that contain data and configuration entries to rapidly set up functionality. For example, the **Compliance** package will install the data and configuration required to manage compliance audits for attorneys in the mortgage space.
