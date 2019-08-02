@@ -4,7 +4,7 @@
 Unable to cast object of type 'System.Threading.Tasks.Task`1[System.Data.DataSet]' to type 'System.Data.DataSet'.
 ```
 
-This occurs when a QBO `async` method name does not end with `Async`; e.g.:
+This occurs when a QBO `async` method name does not end with 'Async'; e.g.:
 
 ``` cSharp
 [DbDataSetMethod]
