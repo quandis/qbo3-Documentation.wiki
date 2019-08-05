@@ -451,3 +451,21 @@ In this example, the Pause button will require only hard validators to pass, whi
 ### Justifications
 
 Some elements in a form may have business rules attached to them. For example, an appraisal form might require comparable sales be within a few miles of the subject property, which is usually reasonable, unless the subject property is in a rural area. QBO can enable users to bypass such a business rule with a `justification`. The `justification` behavior will allow a user to bypass a validator if they enter a reason the validation cannot be met. 
+
+### Canned Validators
+
+|Validator|Description|
+|-|-|
+|`required`|The element value must not be empty upon saving.|
+|`qbo-xml`|The element value must valid xml.|
+|`qbo-money`|The element value must be a valid currency amount.|
+|`qbo-int`|The element value must be a valid integer.|
+|`qbo-numeric`|The element value must be a valid number.|
+|`qbo-percent`|The element value must be a valid percent.|
+|`qbo-phone`|The element value must be formatted as a valid US phone number.|
+|`qbo-ssn`|The element value must be formatted as a valid US social security number.|
+|`qbo-zip`|The element value must be formatted as a valid US zip code (or zip + 4).|
+|`qbo-date`|The element value must be formatted as a valid date.|
+|`qbo-field`|The element value must be start with a letter, and be followed by any letter, number or underscore.|
+|`qbo-clean`|The element value will be stripped of extended characters.|
+
