@@ -111,7 +111,7 @@ Excel features that seem to cause errors are:
 * Calculated Fields
 * Functions
 
-Tip: If working with 'labels' that comprise of numbers such as postal codes or loan numbers, place the values inside of 'single quotes' to retain leading zeros that may appear for some data values.
+Tip: If working with 'labels' that only contain numbers such as postal codes or loan numbers, place the values inside of 'single quotes' to retain leading zeros that may appear for some data values.
 
 ### XmlEngine
 
