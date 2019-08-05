@@ -225,9 +225,9 @@ When work items (`SmartWorklistMember` rows) are created for tasks, they inherit
 Work items may be renamed to include more descriptive information, if required. The Smart Worklist Template's `MemberFormat` field can data-drive the name of a work item. Assume we have a Document called `Acme Service Contract`, and under this document is a task called `Document Approval`. Given this, you may use:
 
 - `{Label}` => work item is named 'Document Approval'
-- `{GrandParent}` => work item is named 'Wells Fargo Service Contract'
-- `{GrandParent}`: {Label} => work item is named 'Wells Fargo Service Contract: Document Approval'
-- `{GrandParent}`: Approval => work item is named 'Wells Fargo Service Contract: Approval'
+- `{GrandParent}` => work item is named 'Acme Service Contract'
+- `{GrandParent}`: {Label} => work item is named 'Acme Service Contract: Document Approval'
+- `{GrandParent}`: Approval => work item is named 'Acme Service Contract: Approval'
 
 One may change the default behavior for all work items from Design > Configuration > Modules > Smart Worklist, Settings tab, `SmartWorklistMemberFormat` default setting.
 
