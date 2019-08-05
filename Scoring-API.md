@@ -107,6 +107,16 @@ When the `ExcelEngine` encounters such an expression, the rules are evaluated ag
 
 ### Extracting Data from Excel to SQL
 
+When defining an Excel spreadsheet as a scoring model, a named range called `ScoreValue` will be extracted and saved in the appropriate `Score` column depending on the `ScoreTemplate.ReturnType`:
+
+- `money`: saved to `ScoreMoney`
+- `int`: saved to `ScoreInt`
+- `float`: saved to `ScoreFloat`
+- `boolean`: saved to `ScoreBoolean`
+- `date`: saved to `ScoreDate`
+- `string`: saved to `ScoreChar`
+- `enumerated`: saved to `ScoreChar`
+
 A `ScoreTemplate` can comprise zero or more `ScoreTemplateItem` rows, which are individual data points that contribute to a score. In the case of the Excel Engine plugin, each `ScoreTemplateItem` can be mapped to a cell in the spreadsheet by setting the name of the cell to match the name of a `ScoreTemplateItem`. For example, assume you have the following 'ScoreTemplateItem` rows defined for a template:
 
 * Per Diem
