@@ -62,6 +62,21 @@ or, more abstractly:
 
 **Parameters**: parameters to pass to the operation. For web requests, QBO normally supports passing parameters as [form urlencoded data](https://www.w3.org/TR/html401/interact/forms.html) via either GET or POST parameters.
 
+#### Operators
+
+For parameters being used to query data, the following operators are supported:
+
+|Operator|Example|SQL Express|
+|-|-|-|
+|`=`|`LastName=Doe`|`LastName = 'Doe'`|
+|`!=`|`LastName!=Doe`|`LastName != 'Doe'`|
+|`~=`|`LastName~=Doe`|`LastName LIKE 'Doe%'`|
+|`^=`|`LastName^=Doe`|`LastName NOT LIKE 'Doe%'`|
+|`>=`|`CreatedDate>=1/1/2019`|`CreatedDate >= '1/1/2019'`|
+|`<=`|`CreatedDate<=1/1/2019`|`CreatedDate <= '1/1/2019'`|
+|`-=`|`UpdatedDate-=1/1/2019,2/1/2019`|`UpdatedDate BETWEEN '1/1/2019' AND '2/1/2019'`|
+
+
 ### Invoke via XML ###
 
 QBO's Import module supports processing QBO method signature via XML:
