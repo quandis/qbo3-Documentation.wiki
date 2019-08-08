@@ -250,7 +250,7 @@ The `Entity` and `EntityParent` Views are used by QBO to establish the relations
 
 The `Entity` must contains all tables for which a `Summary` statement will be run, which is almost all tables.
 
-The `EntityParent` should contain only table which have a parent object, and can include a record more than once. For example, the `Valuation` table may have 'two' parents: a `Property`, and the `Valuation.Object/ID`. The `EntityParent` may include both for the `Valuation`.
+The `EntityParent` should contain only tables which have a parent object, and can include a record more than once. For example, the `Valuation` table may have 'two' parents: a `Property`, and the `Valuation.Object/ID`. The `EntityParent` may include both for the `Valuation`.
 
 When a `Summary` statement is run, a recursive common table expression (CTE) is used to calculate the `ObjectTree`: a table representing all ancestors and descendants of a record. Each object's `Summary` statement may be configured with optional parameters, including:
 
@@ -258,6 +258,8 @@ When a `Summary` statement is run, a recursive common table expression (CTE) is 
 * **Descendants**: a space-delimited list of tables that should be considered as descendants
 * **AncestorDepth**: number of generations to calculate ancestors to (a generation is 1 pass through the recursive CTE querying the Entity view)
 * **DescendantDepth**: number of generations to calculate descendants to (a generation is 1 pass through the recursive CTE querying the EntityParent view)
+* **MaxCount**: the most recent items are usually the most relevant; setting the `MaxCount` parameter to 100 or so will limit descendant data to the 100 most recent rows _per table_
+  - e.g. a Loan/Summary?ID=X&MaxCount=100 limits the number of Attachments to 100, ImportForms to 100, ImportFileQueues to 100, etc.
 
 The `Summary` statement performance can be impacted significantly by growth in tables, usually tables that participate in the `EntityParent` view. For example, the `ImportFileQueue` and `ImportLog` tables may grow very quickly in systems that are importing external data. Thus, as time passes, what was a performant `Summary` statement may become slow. 
 
@@ -287,10 +289,18 @@ The application setting `qbo.Application.Properties.Settings.SummaryDefaultOptio
 
 Note that `Summary` parameters can be overridden by creating a `Summary` statement for any given class. If a custom `Summary` statement exists and includes any of the same parameters included in `SummaryDefaultOptions`, the custom `Summary` statement's parameters 'win'.
 
-For example, assume that the Foreclosure.ashx/Summary UI needed to include key tasks from associated workflows in Foreclosure.Summary.xslt. To optimize the system:
+For example, assume that the `Foreclosure/Summary` UI needed to include key tasks from associated workflows in `Foreclosure.Summary.xslt`. To optimize the system:
 
 * From Design > Configuration > Modules > Object Status > Settings, configure `SummaryDefaultOptions` to be `DescendantDepth=0`
 * From Design > Configuration > Modules > Mortgage > Statements, add a `Summary` statement with a parameter `DescendantDepth=10`
+
+Other considerations:
+
+- Effective purge policies: delete 'transactional' data like `ImportFileQueue` and `SmartWorklistMember` after a reasonable period of time (1-3 months)
+  - This is done from Design > Configuration > Data Tuning
+- Tailored repeatability: for templated items, consider one-per-parent instead of many-per-parent when you can
+- Set 'SelectGenericEntityColumns' to `false`: this will omit `ParentLabel`, `GrandParent`, and `GrandParentID` from `{Select.ForeignKey}` and `{From.ForeignKey}`, but is much faster
+  - This is done from Design > Configuration > Modules > Matrix > Settings tab
 
 ### Index Tuning
 
