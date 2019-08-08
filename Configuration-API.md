@@ -296,10 +296,9 @@ For example, assume that the `Foreclosure/Summary` UI needed to include key task
 
 Other considerations:
 
-- Effective purge policies: delete 'transactional' data like `ImportFileQueue` and `SmartWorklistMember` after a reasonable period of time (1-3 months)
-  - This is done from Design > Configuration > Data Tuning
-- Tailored repeatability: for templated items, consider one-per-parent instead of many-per-parent when you can
-- Set 'SelectGenericEntityColumns' to `false`: this will omit `ParentLabel`, `GrandParent`, and `GrandParentID` from `{Select.ForeignKey}` and `{From.ForeignKey}`, but is much faster
+- Effective data retention policies: see above
+- Tailored [repeatability](/quandis/qbo3-Documentation/wiki/Patterns#repeatability): for templated items, consider one-per-parent instead of many-per-parent when you can
+- Set `SelectGenericEntityColumns` to `false`: this will omit `ParentLabel`, `GrandParent`, and `GrandParentID` from `{Select.ForeignKey}` and `{From.ForeignKey}`, but is much faster than including extra joins to `Entity` by default.
   - This is done from Design > Configuration > Modules > Matrix > Settings tab
 
 ### Index Tuning
