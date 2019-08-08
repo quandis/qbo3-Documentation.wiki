@@ -1,3 +1,29 @@
+## 2019 Aug 8
+### System Queue Updates - Breaking Change
+
+qbo.Application and qbo.ApplicationWeb Queuing.config no longer contain system queues. System queues are defined as: _DefaultQueue, CurrentQueue, CallbackQueue, FutureQueue and FailureQueues_. These queues are now sourced from the Queue initialization file _Setup.QueueInitialize.xml_. When updating to latest qbo.ApplicationWeb, the target system will lose system queues. Here is the path to updating the target system.
+
+**New Installations**
+* Run _Setup.QueueInitialize.xml_
+
+**Existing Installations**
+
+Minimal concern if existing System queues and Calendar settings are NOT critical:
+* Run _Setup.QueueInitialize.xml_. This will overwrite any updates to _Standard Queue Calendar_ and system queues
+
+High concern if existing System queues and Calendar settings are critical:
+
+_Setup.QueueInitialize.xml_ will have to be manually reviewed and items will be selectively included. The sections in the seed script to consider are Calendar and Queues.
+
+* Verify there are no updates to Calendar _Standard Queue Calendar_. If so, export _Standard Queue Calendar_
+* Verify there are no updates to system queues. This can be done by querying ConfigurationEntry:
+
+SELECT * FROM ConfigurationEntry 
+WHERE Source = 'Queuing.config'
+AND ConfigurationKey IN ('FailureQueue', 'FutureQueue', 'CallbackQueue', 'CurrentQueue', 'DefaultQueue', 'SystemMaintenance')
+
+Exclude any Queues that exist in ConfigurationEntry when manually importing along with any Calendar overrides.
+
 ## 2019 Jun 28
 
 ### Introduction of `ConfigurationEntry/Validate`
