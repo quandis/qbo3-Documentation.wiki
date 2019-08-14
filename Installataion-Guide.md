@@ -47,7 +47,7 @@ A recommended production QBO3 installation includes:
   * Queue Service enabled
   * minimum of 2 CPUs and 4GB memory
 
-Auto-scaling of both web and app servers can be configured to handled load that exceeds the capacity of 4 machines.
+Auto-scaling of both web and app servers can be configured to handle load that exceeds the capacity of 4 machines.
 
 #### Prerequisites:
 
