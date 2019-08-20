@@ -42,7 +42,7 @@ Relevant application settings include:
 - `qbo.Attachment.Azure.Properties.Settings`
   - Endpoint: `DefaultEndpointsProtocol=https;AccountName={user name};AccountKey={access key};EndpointSuffix=core.windows.net`
 
-### Sample Configuration
+### Sample Azure Storage Configuration
 
 ``` xml
 <ImportCollection>
