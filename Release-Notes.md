@@ -1,3 +1,9 @@
+## 2019 Aug 20
+### System Default Configuration Monitoring - Bug Fix / Update
+
+SystemDefault configuration monitoring contained a bug where null DB values would cause an infinite AppDomain and Queue Service reset within the application. This has been addressed by masking null DB values as empty string to match web.config serialization. Configuration monitoring has also been updated to disqualify any invalid settings by setting SystemDefault.Filter = _Invalid_ and allow configuration monitoring to proceed with setting updates.
+
+
 ## 2019 Aug 8
 ### System Queue Updates - Breaking Change
 
