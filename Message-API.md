@@ -54,6 +54,40 @@ sales@quandis.com is a 'hard coded' recipient; a copy of this message will alway
 //Email is similar to the curly braces; it leverages any field that is part of the object the message applies to
 Contact/ListWhere runs a query to fetch all contacts for the organization the message applies to, and includes each one as a message recipient
 
+## Outbound Email
+
+QBO sends outbound email via one or more providers, such as `SMTP` or Amazon's `SES`. 
+
+### SMTP Email Configuration
+
+In the example below, we configure QBO to send email vial Gmail by creating:
+
+1. A `MailOutbound.config` entry referencing QBO's `qbo.Message.Providers.Smtp` provider, and
+2. A `Credential` entry providing QBO the Gmail credentials to use when sending email.
+
+``` xml
+<ConfigurationEntryCollection>
+  <ConfigurationEntryItem>
+    <ConfigurationEntry>MailOutbound.config/Google</ConfigurationEntry>
+    <Source>MailOutbound.config</Source>
+    <ConfigurationType>qbo.Message.Configuration.MailOutboundCollection</ConfigurationType>
+    <ConfigurationKey>Google</ConfigurationKey>
+    <ConfigurationXml>
+      <MailOutbound Name="Google" Host="smtp.gmail.com" Port="587" EnableSsl="true" Type="qbo.Message.Providers.Smtp, qbo.Message"/>
+    </ConfigurationXml>
+  </ConfigurationEntryItem>
+  <ConfigurationEntryItem>
+    <ConfigurationEntry>Google SMTP</ConfigurationEntry>
+    <Source>Credential.config</Source>
+    <ConfigurationType>qbo.Application.Configuration.CredentialCollection</ConfigurationType>
+    <ConfigurationKey>Google SMTP</ConfigurationKey>
+    <ConfigurationXml>
+      <Credential Name="GoogleSMTP" UriPrefix="smtp://smtp.gmail.com" AuthType="Basic" Username="{your user name}" Password="{your password}" />
+    </ConfigurationXml>
+  </ConfigurationEntryItem>
+</ConfigurationEntryCollection>
+```
+
 ## Inbound Email Processing
 
 The Message module can be configured to monitor email accounts, and import emails sent to these accounts as messages and attachments. Configuration includes:
