@@ -42,6 +42,48 @@ Relevant application settings include:
 - `qbo.Attachment.Azure.Properties.Settings`
   - Endpoint: `DefaultEndpointsProtocol=https;AccountName={user name};AccountKey={access key};EndpointSuffix=core.windows.net`
 
+### Sample Configuration
+
+``` xml
+<ImportCollection>
+  <ConfigurationEntryCollection>
+    <ConfigurationEntryItem>
+      <ConfigurationEntry>Azure Blob Storage</ConfigurationEntry>
+      <Source>FileObject.config</Source>
+      <ConfigurationType>qbo.Attachment.Configuration.FileObjectCollection</ConfigurationType>
+      <ConfigurationKey>LocalFile</ConfigurationKey>
+      <ConfigurationXml>
+        <FileObject Name="Azure" Uri="https://samplebucket.core.windows.net" Type="qbo.Attachment.Azure.BlobStorage, qbo.Attachment.Azure" Compression="False" />
+      </ConfigurationXml>
+    </ConfigurationEntryItem>
+    <ConfigurationEntryItem>
+      <ConfigurationEntry>Azure Blob Credential</ConfigurationEntry>
+      <Source>Credential.config</Source>
+      <ConfigurationType>qbo.Application.Configuration.CredentialCollection</ConfigurationType>
+      <ConfigurationKey>Google SMTP</ConfigurationKey>
+      <ConfigurationXml>
+        <Credential Name="AzureBlob" UriPrefix="https://samplebucket.core.windows.net" AuthType="Basic" Username="{your user name}" Password="{your access key}" />
+      </ConfigurationXml>
+    </ConfigurationEntryItem>
+  </ConfigurationEntryCollection>
+
+  <SystemDefaultCollection>
+    <SystemDefaultItem>
+      <SystemDefault>qbo.Attachment.Properties.Settings.DefaultFileObject</SystemDefault>
+      <Value>Azure</Value>
+    </SystemDefaultItem>
+    <SystemDefaultItem>
+      <SystemDefault>qbo.Attachment.Properties.Settings.AppendFileObject</SystemDefault>
+      <Value>Azure</Value>
+    </SystemDefaultItem>
+    <SystemDefaultItem>
+      <SystemDefault>qbo.Attachment.Properties.Settings.ScratchpadFileObject</SystemDefault>
+      <Value>Azure</Value>
+    </SystemDefaultItem>
+  </SystemDefaultCollection>
+</ImportCollection>
+```
+
 ## qbo.Queue.Azure
 
 The `qbo.Queue.Azure` plugin implements QBO's `IQueue` interface for Azure's ServiceBus. Each ServiceMac QBO instance (DEV, UAT, PROD) should have a dedicated ServiceBus namespace created. For example, the `devqbo.api.servicemacusa.com` QBO instance used credentials to access a ServiceBus Namespace called `qbodev-servicebus`. 
