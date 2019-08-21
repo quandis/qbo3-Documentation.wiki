@@ -51,6 +51,16 @@ Message/Save?Subject=Bar&Object=Ledger&ObjectID=17
 Message/Save?Subject=Bar&Object=Attachment&ObjectID=22
 ```
 
+> For the SQL geeks:
+
+``` sql
+-- See all messages associated with ContactID 1
+SELECT * FROM Message WHERE Object = 'Contact' AND ObjectID = 1
+
+-- See all messages associated with Attachment 22
+SELECT * FROM Message WHERE Object = 'Attachment' AND ObjectID = 22
+```
+
 QBO usage of the `Object` / `ObjectID` attributes is pervasive.
 
 ## Template
