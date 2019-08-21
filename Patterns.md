@@ -89,5 +89,94 @@ The QBO UI leverages API calls using a standard `Javascript` library. For any gi
 |Search|A panel used to display multiple rows of data from a table.|
 |Dashboard|A panel used to display roll-up statistics of data in a table, such as a chart or a pivot table.|
 
+### Data Hack: Where is Data in the UI Coming From?
+
+When looking at a Summary page, the source of the data display is generally obvious. For example, when viewing `Contact/Summary?ID=1`:
+
+- The data at the top of the page is coming from the `Contact` table: `FirstName`, `LastName`, etc.
+- The data in each of the generic panels at the bottom of the page are straight forward:
+  - The Messages panel is displaying rows from the `Message` table that apply to `ContactID = 1`
+  - The Documents panel is displaying rows from the `Attachment` table that apply to `ContactID = 1`
+  - The Workflow panel is displaying rows from the `Decision` table that apply to `ContactID = 1`
+
+Other modules may have more complex relationships. For example, `Loan/Summary?ID=1`:
+
+- The data at the top of the page is **primarily** coming from the `Loan` table
+  - The Address information is coming from the `Property` table
+- If the record has a parent object, QBO will display a tab for that parent
+  - E.g. `Loan` has a parent `Property`, so `Loan/Summary` will including a Property tab display data from the `Property` table
+- The data in each of the generic panels at the bottom of the page are straight forward (see above).
+
+If you're curious about where a particular data point comes from, leverage QBO's API:
+
+- `Loan.ashx/Summary?ID=1` will render the standard UI, but
+- `Loan.ashx/Summary?ID=1&Output=Xml` will render all the data associated with LoanID = 1
 
 
+
+## Data Table Inheritance
+
+QBO implements a normalized inheritance pattern in the data tier. 
+
+### Contact Inheritance
+
+The `Contact` table provides for name, address and latitude/longitude information. Rather than replicate these fields across multiple table and modules, the following tables 'inherit' from `Contact` by including a `ContactID` column:
+
+|Table|Description|
+|-|-|
+|Organization|Organizations represent corporations or similar entities, frequently driving drop down lists.|
+|Broker|Brokers perform real estate transactions, with insurance and verification columns.|
+|Person|Persons are users in QBO, with login and password columns.|
+
+#### Sample SQL Contact Query
+
+``` sql
+SELECT * 
+FROM Organization 
+  INNER JOIN Contact ON Contact.ContactID = Organization.ContactID
+```
+
+### Process Inheritance
+
+The `Process` table backing the [Process module](https://github.com/quandis/qbo3-Documentation/wiki/process-api) provides for open and closed dates, outsourcing to external vendors, tracking workflows and accounting. Many tables in QBO inherit from `Process`.
+
+|Table|Description|
+|-|-|
+|[Auction](https://github.com/quandis/qbo3-Documentation/wiki/Auction-Class)|Manage the auction of a property.|
+|[Bankruptcy](https://github.com/quandis/qbo3-Documentation/wiki/Bankruptcy-Class)|Manage a bankruptcy filing.|
+|[BidsAtSale](https://github.com/quandis/qbo3-Documentation/wiki/BidsAtSale-Class)|Manage bidding for a property at a foreclosure sale.|
+|[CashForKeys](https://github.com/quandis/qbo3-Documentation/wiki/CashForKeys-Class)|Manage the process of paying a borrower to move out of a property for cash.|
+|[Closing](https://github.com/quandis/qbo3-Documentation/wiki/Closing-Class)|Manage a real estate closing process.|
+|[Deficiency](https://github.com/quandis/qbo3-Documentation/wiki/Deficiency-Class)|Manage a deficiency judgement process.|
+|[Eviction](https://github.com/quandis/qbo3-Documentation/wiki/Eviction-Class)|Manage the process of evicting people from a property.|
+|[Foreclosure](https://github.com/quandis/qbo3-Documentation/wiki/Foreclosure-Class)|Manage the process of foreclosing on a property.|
+|[Litigation](https://github.com/quandis/qbo3-Documentation/wiki/Litigation-Class)|Manage a court litigation filing.|
+|[Offers](https://github.com/quandis/qbo3-Documentation/wiki/Offers-Class)|Manage an offer for the sale of a property.|
+|[REO](https://github.com/quandis/qbo3-Documentation/wiki/REO-Class)|Manage the process of selling a real estate owned property.|
+|[Title](https://github.com/quandis/qbo3-Documentation/wiki/Title-Class)|Manage the process of ordering and receiving title insurance on a property.|
+|[Valuation](https://github.com/quandis/qbo3-Documentation/wiki/Valuation-Class)|Manage the process of procuring a valuations (appraisal, broker price opinion, automated value) on a property.|
+
+For the data geeks, some sample queries help convey these relationships:
+
+``` sql
+-- See all Bankruptcies that have no ClosedDate
+SELECT * 
+FROM Bankruptcy
+  INNER JOIN Process ON Process.ProcessID = Bankruptcy.ProcessID
+WHERE Process.ClosedDate IS NULL
+
+-- See all Closings with Status = 'Active' in California
+SELECT * 
+FROM Closing
+  INNER JOIN Process ON Process.ProcessID = Closing.ProcessID
+  INNER JOIN Property ON Property.PropertyID = Closing.PropertyID
+WHERE Process.Status = 'Active'
+  AND Property.State = 'CA'
+
+-- See all processes outsourced to Acme Lawfirm; this would include Bankruptcy, Foreclosure, Eviction, and other such rows.
+SELECT *
+FROM Process
+  INNER JOIN Organization ON Organization.OrganizationID = Process.AssignedOrganizationID
+WHERE Organization.Organization = 'Acme Lawfirm'
+
+```
