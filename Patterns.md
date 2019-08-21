@@ -2,11 +2,10 @@ QBO includes patterns across many of our modules, including:
 
 |Pattern|Description|
 |-|-|
-|Naming|Standard naming patterns and terminology.|
-|GenericObject|Class that can be bound to any parent.|
-|Template|A template describes how an instance should behave.|
-|Subscription|A subscription is an external key uniquely representing an instance (row of data)|
-|User Interface|Common patterns used when implementing the user interface.|
+|[Naming](#naming)|Standard naming patterns and terminology.|
+|[GenericObject](#genericobject)|Class that can be bound to any parent.|
+|[Templates](#templates)|A template describes how an instance should behave.|
+|[User Interface](#user-interface)|Common patterns used when implementing the user interface.|
 
 ## Naming
 
@@ -14,14 +13,14 @@ First, some terminology:
 
 |Term|Definition|
 |-|-|
-|Table|A table persisted in a database. E.g. the `Message` table stores messages.|
-|Module|An application tier **class**, written in C#, that uses a Table as a backing store. E.g. the `Message` module handles reading and writing data from the `Message` table. Modules are also referenced as `{ClassName}`.|
-|Operation|A method, service, or statement executed by a Module. E.g. the `Save` method of the `Message` module saves message data to the `Message` table.|
-|Method|An operation implemented in a module (C# code). E.g. `Message/Send` emails a message.|
-|Service|An operation implemented in a plugin (.NET code). E.g. `Attachment/ToPdf` converts a document to PDF.|
-|Statement|A database query. E.g. the `Insert` statement of the `Message` module inserts a row into the `Message` table.|
-|Method Signature|The combination of a module and operation. E.g. `Message/Save`.|
-|ID|Identifier for a row in a table. ID can be used interchangeably with {Table}ID; that is `Contact/Select?ID=1` is the same as `Contact/Select?ContactID=`.|
+|**Table**|A table persisted in a database. E.g. the `Message` table stores messages.|
+|**Module**|An application tier **class**, written in C#, that uses a Table as a backing store. E.g. the `Message` module handles reading and writing data from the `Message` table. Modules are also referenced as `{ClassName}`.|
+|**Operation**|A method, service, or statement executed by a Module. E.g. the `Save` method of the `Message` module saves message data to the `Message` table.|
+|**Method**|An operation implemented in a module (C# code). E.g. `Message/Send` emails a message.|
+|**Service**|An operation implemented in a plugin (.NET code). E.g. `Attachment/ToPdf` converts a document to PDF.|
+|**Statement**|A database query. E.g. the `Insert` statement of the `Message` module inserts a row into the `Message` table.|
+|**Method Signature**|The combination of a module and operation. E.g. `Message/Save`.|
+|**ID**|Identifier for a row in a table. ID can be used interchangeably with {Table}ID; that is `Contact/Select?ID=1` is the same as `Contact/Select?ContactID=`.|
 
 ### Naming exceptions
 
@@ -40,7 +39,7 @@ Core QBO classes such as `Attachment`, `Contact`, `Decision`, `Ledger`, `Message
 
 For example:
 
-```
+``` http
 // Bind a message to Contact 1
 Message/Save?Subject=Foo&Object=Contact&ObjectID=1 
 
@@ -63,7 +62,7 @@ SELECT * FROM Message WHERE Object = 'Attachment' AND ObjectID = 22
 
 QBO usage of the `Object` / `ObjectID` attributes is pervasive.
 
-## Template
+## Templates
 
 Templates are used to drive the behavior of instances, with a template row paired with instance row. 
 
