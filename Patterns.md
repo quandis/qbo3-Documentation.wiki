@@ -69,8 +69,13 @@ Templates are used to drive the behavior of instances, with a template row paire
 |Template|Instance|Description|
 |-|-|-|
 |AttachmentTemplate|Attachment|A document template determines how to perform a mail merge, what `IFileObject` repository to store the document in, when to archive and expire the document.|
+|DecisionTemplate|Decision|A workflow template determines how to implement a flowchart.|
+|ImportFileTemplate|ImportFile|An import template determines how to process (import) data uploaded as a file to QBO.|
+|ImportFormTemplate|ImportForm|A task template determines how to render a task, including user-defined fields.|
+|ProcessTemplate|Process|A process template determines what `Workflow` to launch, `Ledger` to create, and `Score` to calculate when a process is created.|
 
-The `ITemplate` interface provides functionality for templated classes, such as `ProcessTemplate`, `ImportFormTemplate`, `AttachmentTemplate`, and DecisionTemplate. Each of these classes determines the behavior of an instance class (Process, ImportForm, Attachment, Decision, etc.).  
+
+The `ITemplate` interface provides functionality for templated classes, such as `ProcessTemplate`, `ImportFormTemplate`, `AttachmentTemplate`, and `DecisionTemplate`. Each of these classes determines the behavior of an instance class (`Process`, `ImportForm`, `Attachment`, `Decision`, etc.).  
 
 All template classes implement the `ITemplate` interface, defining:
 
