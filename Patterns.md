@@ -115,9 +115,9 @@ When looking at a Summary page, the source of the data display is generally obvi
 
 - The data at the top of the page is coming from the `Contact` table: `FirstName`, `LastName`, etc.
 - The data in each of the generic panels at the bottom of the page are straight forward:
-  - The Messages panel is displaying rows from the `Message` table that apply to `ContactID = 1`
-  - The Documents panel is displaying rows from the `Attachment` table that apply to `ContactID = 1`
-  - The Workflow panel is displaying rows from the `Decision` table that apply to `ContactID = 1`
+  - The Messages panel is displaying rows from the `Message` table that apply to `ContactID=1`
+  - The Documents panel is displaying rows from the `Attachment` table that apply to `ContactID=1`
+  - The Workflow panel is displaying rows from the `Decision` table that apply to `ContactID=1`
 
 Other modules may have more complex relationships. For example, `Loan/Summary?ID=1`:
 
@@ -129,8 +129,8 @@ Other modules may have more complex relationships. For example, `Loan/Summary?ID
 
 If you're curious about where a particular data point comes from, leverage QBO's API:
 
-- `Loan.ashx/Summary?ID=1` will render the standard UI, but
-- `Loan.ashx/Summary?ID=1&Output=Xml` will render all the data associated with LoanID = 1
+- `Loan/Summary?ID=1` will render the standard UI, but
+- `Loan/Summary?ID=1&Output=Xml` will render all the data associated with `LoanID=1`
   - `Output=Json` if you prefer JSON
 
 > In the sample `XML` snippet below, you can see that data is available from the `Borrower`, `Loan`, and `Property` tables.
@@ -179,9 +179,9 @@ The `Contact` table provides for name, address and latitude/longitude informatio
 
 |Table|Description|
 |-|-|
-|Organization|Organizations represent corporations or similar entities, frequently driving drop down lists.|
-|Broker|Brokers perform real estate transactions, with insurance and verification columns.|
-|Person|Persons are users in QBO, with login and password columns.|
+|[Organization](https://github.com/quandis/qbo3-Documentation/wiki/Auction-Class)|Organizations represent corporations or similar entities, frequently driving drop down lists.|
+|[Broker](https://github.com/quandis/qbo3-Documentation/wiki/Broker-Class)|Brokers perform real estate transactions, with insurance and verification columns.|
+|[Person](https://github.com/quandis/qbo3-Documentation/wiki/Person-Class)|Persons are users in QBO, with login and password columns.|
 
 #### Sample SQL Contact Query
 
