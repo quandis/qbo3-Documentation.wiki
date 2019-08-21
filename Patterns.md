@@ -6,6 +6,7 @@ QBO includes patterns across many of our modules, including:
 |GenericObject|Class that can be bound to any parent.|
 |Template|A template describes how an instance should behave.|
 |Subscription|A subscription is an external key uniquely representing an instance (row of data)|
+|User Interface|Common patterns used when implementing the user interface.|
 
 ## Naming
 
@@ -20,6 +21,7 @@ First, some terminology:
 |Service|An operation implemented in a plugin (.NET code). E.g. `Attachment/ToPdf` converts a document to PDF.|
 |Statement|A database query. E.g. the `Insert` statement of the `Message` module inserts a row into the `Message` table.|
 |Method Signature|The combination of a module and operation. E.g. `Message/Save`.|
+|ID|Identifier for a row in a table. ID can be used interchangeably with {Table}ID; that is `Contact/Select?ID=1` is the same as `Contact/Select?ContactID=`.|
 
 ## GenericObject
 
@@ -73,3 +75,19 @@ When the `GenericObject.SetProperties` sees parameters including `Object`, `Obje
 - `ImportFormTemplate.Repeatable` = 0: if an `ImportForm` row based on the template exists, it is selected ("reused")
 - `ImportFormTemplate.Repeatable` = 1: if an `ImportForm` row based on the template and with no `ActualCompletion` date exists, it is selected ("reused")
 - `ImportFormTemplate.Repeatable` = 2: no existing `ImportForm` row will be selected, effectively creating a new row
+
+## User Interface
+
+The QBO UI leverages API calls using a standard `Javascript` library. For any given module, we typically implement the following UI components:
+
+|Operation|Description|
+|-|-|
+|Home|A home page used to search for or otherwise manage all rows of a table. E.g. `Message/Home` manages all messages, `Attachment/Home` manages all documents, etc.|
+|Summary|A page used to manage a single row of data, it's ancestors and descendants. E.g. `Loan/Summary?ID=1` display a `Loan`, it's parent `Property`, and children such as `Borrowers`, `Messages`, `Attachments`, `Processes` and more. The summary page controls what panels are displayed for a given record, including a 'main' panel that calls the Select UI.|
+|Select|A panel used to display a single instance of a module. E.g. `Contact/Select?ID=1` displays the `Contact` properties for the row where `ContactID=1`.|
+|Edit|A panel used to edit a single instance of a module. E.g. `Contact/Edit?ID=1` enables updating of the `Contact` properties for the row where `ContactID=1`. `Contact/Edit` (without any ID) enabled creating a new `Contact` row.|
+|Search|A panel used to display multiple rows of data from a table.|
+|Dashboard|A panel used to display roll-up statistics of data in a table, such as a chart or a pivot table.|
+
+
+
