@@ -102,17 +102,52 @@ When looking at a Summary page, the source of the data display is generally obvi
 Other modules may have more complex relationships. For example, `Loan/Summary?ID=1`:
 
 - The data at the top of the page is **primarily** coming from the `Loan` table
-  - The Address information is coming from the `Property` table
+  - The `Address` data is coming from the `Property` table
 - If the record has a parent object, QBO will display a tab for that parent
-  - E.g. `Loan` has a parent `Property`, so `Loan/Summary` will including a Property tab display data from the `Property` table
+  - E.g. `Loan` has a parent `Property`, so `Loan/Summary` will include a `Property` tab display data from the `Property` table
 - The data in each of the generic panels at the bottom of the page are straight forward (see above).
 
 If you're curious about where a particular data point comes from, leverage QBO's API:
 
 - `Loan.ashx/Summary?ID=1` will render the standard UI, but
 - `Loan.ashx/Summary?ID=1&Output=Xml` will render all the data associated with LoanID = 1
+  - `Output=Json` if you prefer JSON
 
+> In the sample `XML` snippet below, you can see that data is available from the `Borrower`, `Loan`, and `Property` tables.
 
+``` xml
+<LoanCollection>
+  <BorrowerItem>
+    <BorrowerID>43733</BorrowerID>
+    <Borrower>Bobby Bankrupt</Borrower>
+    <LoanID>401504</LoanID>
+    <ContactID>108183</ContactID>
+    <Contact>Bobby Bankrupt</Contact>
+    <FirstName>Bobby</FirstName>
+    <LastName>Bankrupt</LastName>
+  </BorrowerItem>
+  <LoanItem>
+    <LoanID>1</LoanID>
+    <Loan>123456789</Loan>
+    <PropertyID>170283</PropertyID>
+    <Address>30 Woodlawn Avenue</Address>
+    <City>Waltham</City>
+    <State>MA</State>
+    <PostalCode>02451</PostalCode>
+    <Property>30 Woodlawn Avenue, Waltham, MA 02451</Property>
+  </LoanItem>
+  <PropertyItem>
+    <PropertyID>170283</PropertyID>
+    <Property>30 Woodlawn Avenue, Waltham, MA 02451</Property>
+    <Address>30 Woodlawn Avenue</Address>
+    <City>Waltham</City>
+    <State>MA</State>
+    <PostalCode>02451</PostalCode>
+    <Latitude>42.386653</Latitude>
+    <Longitude>-71.248708</Longitude>
+  </PropertyItem>
+</LoanCollection>
+```
 
 ## Data Table Inheritance
 
