@@ -23,6 +23,17 @@ First, some terminology:
 |Method Signature|The combination of a module and operation. E.g. `Message/Save`.|
 |ID|Identifier for a row in a table. ID can be used interchangeably with {Table}ID; that is `Contact/Select?ID=1` is the same as `Contact/Select?ContactID=`.|
 
+### Naming exceptions
+
+QBO's API rigorously follows naming patterns. However, due to popular demand, there are a handful of exceptions within the UI (and documentation):
+
+|UI Label|Module|Notes|
+|-|-|-|
+|Workflow|Decision|'Flow charting' workflow is implemented by our `Decision` module.|
+|Document|Attachment|Document imaging and generation (mail merge) is implemented by our `Attachment` module.|
+|Task|ImportForm|User tasks, including user-defined fields, are implemented by our `ImportForm` module.|
+|Accounting|Ledger|Accounting functionality is implemented by our `Ledger` module.|
+
 ## GenericObject
 
 Core QBO classes such as `Attachment`, `Contact`, `Decision`, `Ledger`, `Message`, etc., can be bound to any parent object using 'soft' keys comprising a pair of attributes: `Object` and `ObjectID`.
