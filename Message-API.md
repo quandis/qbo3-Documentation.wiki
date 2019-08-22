@@ -204,7 +204,6 @@ Sample MailOutbound.config entry:
 ```
 
 > Note: The Twilio phone number should appear to the right of the main API Url in the Twilio interface. The main API Url will change if Twilio rolls out updates; this is data-driven in `qbo.Message.Twilio.Settings.APIUrl`.
-Sample Credential.config entry:
 
 ### Use Cases
 
