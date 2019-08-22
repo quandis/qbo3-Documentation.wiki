@@ -49,10 +49,13 @@ The fields available are determined by the object the message applies to (in thi
 
 You may also pre-determine the `To`, `Cc` and `Bcc` recipients:
 
-In the example to the right, we have three examples of recipients:
-sales@quandis.com is a 'hard coded' recipient; a copy of this message will always go to sales@quandis.com
-//Email is similar to the curly braces; it leverages any field that is part of the object the message applies to
-Contact/ListWhere runs a query to fetch all contacts for the organization the message applies to, and includes each one as a message recipient
+Three examples of recipients:
+
+|Type|Value|Behavior|
+|-|-|-|
+|Email|`sales@quandis.com`|This is a 'hard coded' recipient; a copy of this message will always go to `sales@quandis.com`.|
+|XPath|`//Email`|Similar to the use of curly braces, it leverages any field that is part of the object the message applies to.|
+|Method|`Contact/ListWhere`|Runs a query to fetch all contacts for the organization the message applies to, and includes each one as a message recipient.|
 
 ## Outbound Email
 
