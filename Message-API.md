@@ -63,7 +63,7 @@ QBO sends outbound email via one or more providers, such as `SMTP` or Amazon's `
 
 ### SMTP Email Configuration
 
-In the example below, we configure QBO to send email vial Gmail by creating:
+In the example below, we configure QBO to [send email via Gmail](https://support.google.com/a/answer/176600?hl=en) by creating:
 
 1. A `MailOutbound.config` entry referencing QBO's `qbo.Message.Providers.Smtp` provider, and
 2. A `Credential` entry providing QBO the Gmail credentials to use when sending email.
