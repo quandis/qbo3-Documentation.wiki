@@ -25,9 +25,9 @@ This plugin enables Word mail merges **without the need to write custom queries*
 
 ## ExcelGenerator
 
-Similar to the AsposeExcelEngine below, this 'mail merges' data into Excel. You can include pivot tables, charts, and any other standard Excel components in your template.  See the examples below for injecting data into Excel.
+Similar to the ExcelEngine below, this 'mail merges' data into Excel. You can include pivot tables, charts, and any other standard Excel components in your template.  See the examples below for injecting data into Excel.
 
-## AsposeExcelEngine
+## ExcelEngine
 
 The Excel Engine plugin leverages Microsoft Excel spreadsheets to perform calculations. The Excel Engine plugin handles two things:
 
