@@ -24,7 +24,7 @@ At it's core, calling Score/Calculate performs the following:
 
 ## Excel Engine
 
-The most popular plugin for the Scoring module is the [Excel Engine](/quandis/qbo3-Documentation/wiki/Extension:-Aspose#asposeexcelengine). It allows organizations to harness the power of their intellectual property already in Excel, without the need for humans to touch Excel on a daily basis.
+The most popular plugin for the Scoring module is the [Excel Engine](/quandis/qbo3-Documentation/wiki/Extension:-Aspose#excelengine). It allows organizations to harness the power of their intellectual property already in Excel, without the need for humans to touch Excel on a daily basis.
 
 ## Auditing
 
