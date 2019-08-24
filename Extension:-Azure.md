@@ -86,7 +86,7 @@ Relevant application settings include:
 
 ## qbo.Queue.Azure
 
-The `qbo.Queue.Azure` plugin implements QBO's `IQueue` interface for Azure's ServiceBus. Each ServiceMac QBO instance (DEV, UAT, PROD) should have a dedicated ServiceBus namespace created. For example, the `devqbo.api.servicemacusa.com` QBO instance used credentials to access a ServiceBus Namespace called `qbodev-servicebus`. 
+The `qbo.Queue.Azure` plugin implements QBO's `IQueue` interface for Azure's ServiceBus. Each QBO instance (DEV, UAT, PROD) should have a dedicated ServiceBus namespace created. For example, the `devqbo.api.acmebank.com` QBO instance used credentials to access a ServiceBus Namespace called `qbodev-servicebus`. 
  
 ### Queue Configuration
  
@@ -138,7 +138,7 @@ message.MessageId = Guid.NewGuid().ToString();
 message.Properties.Add("ToAddress", "jdoe@acme.com");
 message.Properties.Add("Subject", "Hello World");
 message.Properties.Add("BodyText", "Foo Bar");
-message.Properties.Add("X-User", "some.processor@servicemacusa.com");
+message.Properties.Add("X-User", "some.processor@acmebank.com");
 ```
 
 Microsoft provides [examples of sending such a message](https://docs.microsoft.com/en-us/azure/service-bus-messaging/service-bus-quickstart-powershell#send-messages) to a `ServiceBus` queue.
@@ -195,7 +195,7 @@ https://acme.quandis.net/Security/Azure.ashx/Authenticate
 
 ### Login Button Setup
 
-The functionality is designed to be invoked using a new button on the login page. The theme.Servicemac solution has an example with its override of theme.xslt. The button needs to point to `Security/Azure.ashx/Authenticate` which is the entry point for users to authenticate with Azure Active Directory:
+The functionality is designed to be invoked using a new button on the login page. The button needs to point to `Security/Azure.ashx/Authenticate` which is the entry point for users to authenticate with Azure Active Directory:
 
 ``` xml
 <a href="Security/Azure.ashx/Authenticate">
