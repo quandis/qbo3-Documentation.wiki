@@ -1,3 +1,17 @@
+## 2019 Aug 26
+### qbo.Application Configuration Monitoring Method Signature Update - Breaking Change
+Configuration Monitoring method signature has been updated. Classes that implement _**Monitor**_ will need to be updated. The following core classes have been updated:
+* qbo.Application
+* qbo.Attachment
+* qbo.Security
+
+Please ensure to get latest packages when pulling in latest qbo.Application. Please also be sure to update any classes that implement Monitor as Configuration Monitoring will fail if any of the dlls do not support the update.
+
+## 2019 Aug 26
+### System Default Configuration Monitoring - Bug Fix - Revert
+SystemDefault configuration monitoring has been updated to support the Revert function and update config files accordingly. Previously Revert would only remove the record from the SystemDefault table and leave overridden settings in web.config that would require manual clean up.
+
+
 ## 2019 Aug 20
 ### System Default Configuration Monitoring - Bug Fix / Update
 
