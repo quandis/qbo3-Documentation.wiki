@@ -4,7 +4,7 @@
 
 This use-case can exist in custom API calls to `FileObject/ListFiles` that specify a filename as the pattern, but the main area this was affecting was in the implementation of `CachedFile`, where parts of the `relativePath` were broken up into the `FilePath` and `FileName`, and being passed as `path` and `pattern` respectively to `BaseFileObject.List` (S3 in this case).
 
-`S3FileObject` now contains a property `qbo.Attachment.Amazon.Properties.Settings.ListWithPattern` defaulted to false; when this property is set to true, `List` checks to see if the `pattern` passed contains Wildcards, and if it does not it appends the value of `pattern` to the AWS request object to narrow down the search, therefore circumventing the need to work with the pagination, worrying about large data sets, etc. 
+`S3FileObject` now contains a property `qbo.Attachment.Amazon.Properties.Settings.ListWithPattern` defaulted to false; when this property is set to true, `List` checks to see if the `pattern` passed contains Wildcards, and if it does not it appends the value of `pattern` to the AWS request object to narrow down the search, therefore circumventing the need to work with the pagination, worrying about large data sets when trying to list a particular file in a heavily populated S3 path.
 
 ## 2019 Aug 26
 ### qbo.Application Configuration Monitoring Method Signature Update - Breaking Change
