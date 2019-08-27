@@ -1,4 +1,12 @@
 ## 2019 Aug 26
+### qbo.Attachment.Amazon - S3FileObject - New Feature Switch
+`S3FileObject.List` has been found to be subject to pagination via the underlying request and response object in the AWSSDK. It was causing issues when a particular S3 path contained more files than the paging limit during use-cases where the pattern passed was not a wildcard pattern, but a filename; the file can be missed since it might not exist in the first page.
+
+This use-case can exist in custom API calls to `FileObject/ListFiles` that specify a filename as the pattern, but the main area this was affecting was in the implementation of `CachedFile`, where parts of the `relativePath` were broken up into the `FilePath` and `FileName`, and being passed as `path` and `pattern` respectively to `BaseFileObject.List` (S3 in this case).
+
+`S3FileObject` now contains a property `qbo.Attachment.Amazon.Properties.Settings.ListWithPattern` defaulted to false; when this property is set to true, `List` checks to see if the `pattern` passed contains Wildcards, and if it does not it appends the value of `pattern` to the AWS request object to narrow down the search, therefore circumventing the need to work with the pagination, worrying about large data sets, etc. 
+
+## 2019 Aug 26
 ### qbo.Application Configuration Monitoring Method Signature Update - Breaking Change
 Configuration Monitoring method signature has been updated. Classes that implement _**Monitor**_ will need to be updated. The following core classes have been updated:
 * qbo.Application
