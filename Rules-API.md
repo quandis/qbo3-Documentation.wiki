@@ -258,6 +258,7 @@ As with all standard methods, this can be used from a workflow step.
 `Matrix/BulkLookup` supports batch lookup operations. Assume we have a Matrix called `Required Docs` like this:
 
 |State|AppType|Package|
+|-|-|-|
 ||HAMP Loan Mod|HAMP Package|
 |CA|HAMP Loan Mod|HAMP Package - CA|
 ||Liquidation|Closeout|
