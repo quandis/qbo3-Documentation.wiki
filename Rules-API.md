@@ -134,3 +134,27 @@ The `MatrixDimension.ValueType` is enumerated as:
 8. Float range, 
 9. Boolean, 
 10. List
+
+## Binding Objects to Matricies
+
+The Matrix module supports a `LookupByObject` method that will gather the `Dimension` data from an `AbstractObject`. In this method, the data for a `Dimension` will bind from:
+
+- a parameter, if present
+  - `Matrix/LookupByObject?ID=X&Object=Contact&ObjectID=Y&Foo=Bar` will bind a `Dimension` named `Foo` to the value `Bar`
+- an XPath expression, if defined in `MatrixDimension.XPath`; the XPath expression is evaluated against `Contact/Summary`
+  - `Formatting:dateDiff('BirthDate', 'today', 'y')` would return the age of the `Contact`
+- a property of the object
+  - `Dimension=Status` would return `Contact.Status`
+- the first XML node that matches the `Dimension` name
+  - `Dimension=SomeUserDefinedField` would return the first task with a user defined field named `SomeUserDefinedField`
+
+### XPath Expression Examples
+
+The `MatrixDimension.XPath` property enable mapping to custom functionality:
+
+|Example|XPath|Description|
+|-|-|-|
+|Term digit|`substring(//Loan, string-length(//Loan))`|Extract the last digit of a loan number (or any other field).|
+|Last item|`//MyCustomField[last()]`|If a property may occur repeatedly, this will fetch the last instance (generally by `CreatedDate`).|
+|Dates|`Formatting:dateDiff(//CreatedDate, 'today', 'd')`|Calculates the number of days between a `CreatedDate` and today.|
+|Timezone|`Data:invoke('Contact', 'MyCustomMethod', 'Foo=Bar')//FirstName`|Invokes a method signature (`Contact/MyCustomMethod?Foo=Bar`), and extract a `FirstName` note from the results. Note the method signature must return an XmlReader in this case.|
