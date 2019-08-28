@@ -252,3 +252,108 @@ As with all standard methods, this can be used from a workflow step.
 - Create outputs called `Status` and `AssignedPersonID`
 - Add rows as you deem fit
 - Call `Loan/UpdateFromMatrix?ID=X&FromMatrix=Loan Assignment&Overwrite=true`
+
+## Bulk Lookup
+
+`Matrix/BulkLookup` supports batch lookup operations. Assume we have a Matrix called `Required Docs` like this:
+
+|State|AppType|Package|
+||HAMP Loan Mod|HAMP Package|
+|CA|HAMP Loan Mod|HAMP Package - CA|
+||Liquidation|Closeout|
+|MA|Liquidation|MA Closeout|
+
+One can call `Matrix.ashx/BulkLookup?Matrix=Required Docs` passing a payload like this: 
+
+``` xml
+<Batch>
+    <Input>
+        <Loan>123</Loan>
+        <AppType>HAMP Loan Mod</AppType>
+        <PropertyState>WA</PropertyState>
+    </Input>
+    <Input>
+        <Loan>234</Loan>
+        <AppType>Liquidation</AppType>
+        <PropertyState>MA</PropertyType>
+    </Input>
+</Batch>
+```
+
+and you will get back something like this:
+
+``` xml
+<MatrixBulkLookup>
+    <Output>
+        <Loan>123</Loan>
+        <AppType>HAMP Loan Mod</AppType>
+        <PropertyState>WA</PropertyState>
+        <Package>HAMP Package</Package>
+    </Output>
+    <Output>
+        <Loan>234</Loan>
+        <AppType>Liquidation</AppType>
+        <PropertyState>MA</PropertyType>
+        <Package>MA Closeout</Package>
+    </Output>
+</MatrixBulkLookup>
+```
+
+Note the Loan node in there for human eyes; it will be regurgitated in the output, but is useless to the Matrix unless you have a Loan dimension.
+
+The reasons for using `BulkLookup` include:
+
+- You get back only the 'best match', `Matrix/Lookup` is giving you all matches (more effort, more data over the wire)
+- Significant reduction in HTTP connection chatter vs calling Lookup for each input node
+
+One may also make the call asynchronous:
+
+```
+Application/Matrix.ashx/AsyncLookup?Matrix=Required Docs
+```
+
+This will save the XML input payload to imaging, and queue the job for processing asynchronously. The output payload will be saved to imaging, and made available for retrieval.
+
+A call to `Matrix/AsyncLookup` will return an `ImportFile` XML node:
+
+``` xml
+<ImportFileItem xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+ <Object>Matrix</Object>
+ <ObjectID>225</ObjectID>
+ <ImportFile>Matrix Async Lookup</ImportFile>
+ <ImportFileID>5035</ImportFileID>
+ <ImportFileTemplateID>36</ImportFileTemplateID>
+ <Items />
+ <PreTransformID>117557</PreTransformID>
+</ImportFileItem>
+```
+
+You can then poll for results via:
+
+```
+Import/ImportFile.ashx/Select?ID={ImportFileID}&Output=Xml
+```
+
+looking for a `Status` node of 'Complete':
+
+``` xml
+<ImportFileItem xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+ <Status>Complete</Status>
+ <Object>Matrix</Object>
+ <ObjectID>225</ObjectID>
+ <ImportComplete>2014-06-17T11:46:35.077</ImportComplete>
+ <ImportFile>Matrix Async Lookup</ImportFile>
+ <ImportFileID>5035</ImportFileID>
+ <ImportFileTemplateID>36</ImportFileTemplateID>
+ <ImportResultID>117558</ImportResultID>
+ <ImportStart>2014-06-17T11:43:02.183</ImportStart>
+ <Items />
+ <PreTransformID>117557</PreTransformID>
+</ImportFileItem>
+```
+
+From here, you can download the results from the document stored as the `ImportResultID`:
+
+```
+Attachment/Download?ID=117558 
+```
