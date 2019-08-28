@@ -57,7 +57,7 @@ A QBO Client tasked their IT department with creating a matrix to assess whether
 
 Their IT department create a 300 row matrix, covering all possible permutations of the rules; that is a row for every state, investor, and signing authority. Running against their entire breach-eligible loan portfolio took hours.
 
-When their business unit reviewed the matrix, a business analyst redesigned the matrix to be 5 rows, with a row matching each bullet point listed in the requirements. Running against their entire breach-eligible loan portfolio took 6 minutes.
+When their business unit reviewed the matrix, a business analyst [redesigned the matrix to be 5 rows](https://github.com/quandis/qbo3-Documentation/raw/master/articles/Matrix.CaseStudy.xlsx), with a row matching each bullet point listed in the requirements. Running against their entire breach-eligible loan portfolio took 6 minutes.
 
 The Matrix module is intended to be configured in a manner that makes sense to a business analyst!
 
