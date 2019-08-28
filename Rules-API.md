@@ -135,6 +135,53 @@ The `MatrixDimension.ValueType` is enumerated as:
 9. Boolean, 
 10. List
 
+## Nested Matricies
+
+Some matrices may become very complex, particularly if they're being used to field requirements from multiple business units. For example:
+
+- In some states, loan characteristics (UPB, days delinquent) may require creation of a breach letter
+- Other states may require launching of a default workflow
+- Breach letter templates may be based upon investor, state, and other criteria
+- Default workflow templates may be based upon additional loan characteristics (UPB, loan type, agency backing)
+
+Creating a single matrix to field all these requirements gets a bit unwieldy:
+
+- Dimensions: `State`, `Breach UPB Range`, `Breach Days Delinquent`, `Investor`, `Default UPB Range`, `Loan Type`, `Agency`
+- Rows that are 'breach centric' populate only `State`, `Breach UPB Range`, `Investor`, and `Breach Days Delinquent`
+- Rows that are 'default centric' populate only `State`, `UPB`, `Loan Type`, and `Agency`
+
+In such cases, you may instead configure a nested matrix: a matrix that calls other matrices. For the example above:
+
+- Create a matrix called `Breach Letter`
+  - inputs are `State`, `UPB Range`, `Investor`, `Days Delinquent`
+  - output is an Attachment Template that determines which beach letter to launch
+- Create a matrix called `Default Workflow`
+  - inputs are `State`, `UPB Range`, `Loan Type`, `Agency`
+  - output is a `DecisionTemplate` that determines which default workflow to launch
+- Create a matrix called `Delinquent Chooser` (the master matrix)
+  - inputs are `State`, `UPB Range`, and `Days delinquent`
+  - output is `Matrix`: if a row is breach centric, the output is `Breach Letter`; if the row is default centric, the output is `Default Workflow`
+
+This allows the breach letter power users to maintain the breach matrix independently of the default workflow power users.
+
+When calling `Matrix/Lookup?ID={Delinquent Choose}&State=CA&UPB=127522.78&DaysDelinquent=35`, assuming this matches a breach row, the output will include:
+
+- Matrix: `Breach Letter`
+- Attachment Template: `{Some Attachment Template}`
+  - note there are no 'default workflow' outputs here to clutter things up
+
+When calling `Matrix/Lookup?ID={Delinquent Choose}&State=NY&UPB=127522.78&DaysDelinquent=62`, assuming this matches a default row, the output will include:
+
+- Matrix: `Default Workflow`
+- Decision Template: `Some Decision Template`
+  - note there are no 'breach letter' outputs here to clutter things up
+
+To leverage nested matrices, the output of the master matrix must:
+
+- be a string output type,
+- include the word 'Matrix' in the output name, and
+- its value must be the name of an existing matrix
+
 ## Binding Objects to Matricies
 
 The Matrix module supports a `LookupByObject` method that will gather the `Dimension` data from an `AbstractObject`. In this method, the data for a `Dimension` will bind from:
