@@ -45,6 +45,24 @@ Part of the challenge is determining which row wins if there are 'ties'.  For ex
 
 > Note that row 3 has a weight of 10, beating row 2 with a weight of 5, and row 2 beats row 1 with a weight of 0.   Rows 4 and 5 are not eligible, since they require criteria that the subject BPO does not contain.
 
+## Thinking Like a Business Analyst - Not a Programmer
+
+A QBO Client tasked their IT department with creating a matrix to assess whether breach letters should not be sent on eligible loan. The rules were:
+
+- Don't send if more than 60 days delinquent, except for Investor ABC
+- Don't send if more than 45 days delinquent for Investor ABC
+- Don't send if more than 45 days delinquent, the state is AR, CA, FL, MA, NM, NY, RI, TX, WA, ME, and Hold is true
+- Don't send if the state is NJ, they don't have FC signing authority, and there is no investor
+- Don't send if more than 60 days delinquent and the state is PA
+
+Their IT department create a 300 row matrix, covering all possible permutations of the rules; that is a row for every state, investor, and signing authority. Running against their entire breach-eligible loan portfolio took hours.
+
+When their business unit reviewed the matrix, a business analyst redesigned the matrix to be 5 rows, with a row matching each bullet point listed in the requirements. Running against their entire breach-eligible loan portfolio took 6 minutes.
+
+The Matrix module is intended to be configured in a manner that makes sense to a business analyst!
+
+Programmers often tend to think in procedural manner, a mindset that frequently does not map "naturally" to business requirements. All too often, we let the [inmates run the asylum](https://www.amazon.com/The-Inmates-Are-Running-Asylum/dp/0672326140). In this case, programmers genuinely did not think to use pattern matching and weights.  Because they did not, their procedural trained minds looked at 5 bullet points of requirements, and came up with 300 lines of all possible permutations.
+
 ## API
 
 A rules matrix is intended to be configured and maintained by a business unit, but it is almost always consumed by API calls: either from other QBO modules, or from third party applications.
@@ -205,3 +223,32 @@ The `MatrixDimension.XPath` property enable mapping to custom functionality:
 |Last item|`//MyCustomField[last()]`|If a property may occur repeatedly, this will fetch the last instance (generally by `CreatedDate`).|
 |Dates|`Formatting:dateDiff(//CreatedDate, 'today', 'd')`|Calculates the number of days between a `CreatedDate` and today.|
 |Timezone|`Data:invoke('Contact', 'MyCustomMethod', 'Foo=Bar')//FirstName`|Invokes a method signature (`Contact/MyCustomMethod?Foo=Bar`), and extract a `FirstName` note from the results. Note the method signature must return an XmlReader in this case.|
+
+## Updating Objects From a Matrix
+The `AbstractObject/UpdateFromMatrix` method can be used to change the properties of any QBO object by evaluating it against a `Matrix`. Examples include:
+
+- Set a `Loan.AssignedPersonID` based on a Matrix output
+- Set an `Organization.Status` based on a Matrix output
+
+To leverage this feature, create a Matrix with:
+
+- 1 or more inputs (`Dimensions`) that consider data associated with an object
+- 1 or more outputs (`Measures`) that exactly match the field names of an object
+- Invoke `{ClassName}/UpdateFromMatrix?ID={ID List}&FromMatrix={Matrix}`
+
+Parameters:
+
+- ID (Int64): one or more identity values for the objects being updated.
+- Overwrite (boolean)
+  - When true, any Matrix outputs will overwrite the Object's values
+  - When false, any Matrix outputs will only overwrite the Object's values if the Object's values are NULL
+
+As with all standard methods, this can be used from a workflow step.
+
+### Loan Assignment Example
+
+- Create a Matrix named Loan Assignment
+- Create an input called `UPBRange`, with a value type of `Money Low - Money High`
+- Create outputs called `Status` and `AssignedPersonID`
+- Add rows as you deem fit
+- Call `Loan/UpdateFromMatrix?ID=X&FromMatrix=Loan Assignment&Overwrite=true`
