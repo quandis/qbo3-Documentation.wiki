@@ -1,5 +1,13 @@
+## 2019 Aug 29
+### System Queue Updates - Default Sort Order (Queue.Summary.List.xslt) - New Feature Switch
+
+`qbo.Application` has been extended with a new application setting `qbo.Attachment.Properties.Settings.QueueCountOrderBy` which is now utilized to define the default `OrderBy` parameters utilized in `Queue.Summary.List.xst`, and therefore what is utilized as the initial data.  The default for this setting is `QueueLogID`, which will effectively produce the same behavior as before this feature.
+
+This allows the configuration of choosing the most-desired `OrderBy` behavior, so that users don't have to continuously click and wait for the screen to load twice. For example, you can set the default order to the latest Queued Date by setting the value to `-QueuedDate`. This value will utilize the SqlPatterns class functionality and produce an ordering of `QueuedDate` by descending order.
+
 ## 2019 Aug 26
 ### qbo.Attachment.Amazon - S3FileObject - New Feature Switch
+
 `S3FileObject.List` has been found to be subject to pagination via the underlying request and response object in the AWSSDK. It was causing issues when a particular S3 path contained more files than the paging limit during use-cases where the pattern passed was not a wildcard pattern, but a filename; the file can be missed since it might not exist in the first page.
 
 This use-case can exist in custom API calls to `FileObject/ListFiles` that specify a filename as the pattern, but the main area this was affecting was in the implementation of `CachedFile`, where parts of the `relativePath` were broken up into the `FilePath` and `FileName`, and being passed as `path` and `pattern` respectively to `BaseFileObject.List` (S3 in this case).
