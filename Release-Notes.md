@@ -1,9 +1,17 @@
 ## 2019 Aug 29
+### Theme.Core.Panel Updates - 'Group Access' Panel Addition
+
+`Theme.Core.Panel.xslt`, `ObjectAccess.ACL.xslt` and `Matrix.Select.xslt` have been updated to refactor out the 'Manage Access' screen to a new core panel. This is originally found on `Matrix.ashx/Summary` under the 'Edit' drop down. This was done to solve an issue with pagination in popups, but the **bonus value-add** this addition brings is the panel can now be used for object types other than Matrix.
+
+This update requires the latest `qbo.ApplicationWeb` and `qbo.SecurityWeb`.
+
 ### System Queue Updates - Default Sort Order (Queue.Summary.List.xslt) - New Feature Switch
 
-`qbo.Application` has been extended with a new application setting `qbo.Attachment.Properties.Settings.QueueCountOrderBy` which is now utilized to define the default `OrderBy` parameters utilized in `Queue.Summary.List.xst`, and therefore what is utilized as the initial data.  The default for this setting is `QueueLogID`, which will effectively produce the same behavior as before this feature.
+`qbo.Application` has been extended with a new application setting `qbo.Attachment.Properties.Settings.QueueCountOrderBy` which defines the default `OrderBy` parameters utilized in `Queue.Summary.List.xst`, and therefore the ordering of the data set used initially/on first UI draw.  The default for this setting is `QueueLogID`, which will effectively produce the same behavior as before.
 
-This allows the configuration of choosing the most-desired `OrderBy` behavior, so that users don't have to continuously click and wait for the screen to load twice. For example, you can set the default order to the latest Queued Date by setting the value to `-QueuedDate`. This value will utilize the SqlPatterns class functionality and produce an ordering of `QueuedDate` by descending order.
+This update requires the latest `qbo.Application` and `qbo.ApplicationWeb`.
+
+This allows the configuration of choosing the most-desired `OrderBy` behavior, so that users don't have to continuously click and wait for the screen to load twice. For example, you can set the default order to the latest Queued Date by setting the value to `-QueuedDate`. This value will utilize the `SqlPattern` class functionality and produce an ordering of `QueuedDate` by descending order.
 
 ## 2019 Aug 26
 ### qbo.Attachment.Amazon - S3FileObject - New Feature Switch
