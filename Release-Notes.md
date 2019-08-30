@@ -7,7 +7,7 @@ This update requires the latest `qbo.ApplicationWeb` and `qbo.SecurityWeb`.
 
 ### System Queue Updates - Default Sort Order (Queue.Summary.List.xslt) - New Feature Switch
 
-`qbo.Application` has been extended with a new application setting `qbo.Attachment.Properties.Settings.QueueCountOrderBy` which defines the default `OrderBy` parameters utilized in `Queue.Summary.List.xst`, and therefore the ordering of the data set used initially/on first UI draw.  The default for this setting is `QueueLogID`, which will effectively produce the same behavior as before.
+`qbo.Application` has been extended with a new application setting `qbo.Application.Properties.Settings.QueueCountOrderBy` which defines the default `OrderBy` parameters utilized in `Queue.Summary.List.xst`, and therefore the ordering of the data set used initially/on first UI draw.  The default for this setting is `QueueLogID`, which will effectively produce the same behavior as before.
 
 This update requires the latest `qbo.Application` and `qbo.ApplicationWeb`.
 
