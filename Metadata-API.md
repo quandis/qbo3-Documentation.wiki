@@ -118,6 +118,14 @@ Show process templates that are not linked where the name of the link is 'Releas
 ``` http
 /ProcessTemplate/Search?NotLinkedFrom=Release v1.0.0
 ```
+### AbstractObject Support for ObjectLink
+
+The `AbstractObject` class includes support for `ObjectLink`:
+
+|Method|Description|
+|-|-|
+|`LinkFrom(AbstractObject linkedObject)`|`this` is the `PrimaryObject`, and `linkedObject` is the `LinkedObject`.|
+|`LinkTo(AbstractObject primaryObject)`|`this` is the `LinkedObject`, and `sourceObject` is the `PrimaryObject`.|
 
 ### ObjectLink vs. Labels
 
