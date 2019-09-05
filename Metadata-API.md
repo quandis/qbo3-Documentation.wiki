@@ -70,3 +70,55 @@ Lastly, the standard `Select` and `Summary` operations will include `SearchIndex
   }]
 }
 ```
+
+## ObjectLink
+
+The `ObjectLink` module enables defining relationships between homogeneous or heterogeneous objects. The object being linked from is referred to as the `PrimaryObject`, and the object being linked to is the `LinkedObject`.
+
+Use cases include:
+
+- Linking all documents added to a zip file document.
+- Linking all templates that comprise a release.
+- Linking which states a document template is usable in.
+
+The `ObjectLink` module comprises:
+
+|Property|Description|
+|-|-|
+|ObjectLink|Label for the link.|
+|Status|Status of the relationship.|
+|ObjectLinkType|Type of the relationship.|
+|PrimaryObject|Name of the object to link from.|
+|PrimaryObjectID|Identity of the object to link from.|
+|LinkedObject|Name of the object to link to.|
+|LinkedObjectID|Identity of the object to link to.|
+|Master|Identifies the 'primary' relationship when multiple links exist between a primary and linked object.|
+
+### Link Filters
+
+The following generic filters can be used when search any QBO module:
+
+|Filter|Description|
+|-|-|
+|LinkedFrom|Records must exist in the `ObjectLink` table as `LinkedObject/ID`.|
+|LinkedTo|Records must exist in the `ObjectLink` table as `PrimaryObject/ID`.|
+|NotLinkedFrom|Records must not exist in the `ObjectLink` table as `LinkedObject/ID`.|
+|NotLinkedTo|Records must not exist in the `ObjectLink` table as `PrimaryObject/ID`.|
+
+Examples:
+
+Show document templates that are linked where the name of the link is 'State Approved':
+
+``` http
+/AttachmentTemplate/Search?LinkedFrom=State Approved
+```
+
+Show process templates that are not linked where the name of the link is 'Release v1.0.0':
+
+``` http
+/ProcessTemplate/Search?NotLinkedFrom=Release v1.0.0
+```
+
+### ObjectLink vs. Labels
+
+Labels must be homogeneous; if a label applies to `Contact`, only `Contact` records may have that label applied. `ObjectLink` may be homogeneous, but they are more useful if they are heterogeneous.
