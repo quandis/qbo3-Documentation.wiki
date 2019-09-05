@@ -122,3 +122,23 @@ Show process templates that are not linked where the name of the link is 'Releas
 ### ObjectLink vs. Labels
 
 Labels must be homogeneous; if a label applies to `Contact`, only `Contact` records may have that label applied. `ObjectLink` may be homogeneous, but they are more useful if they are heterogeneous.
+
+### Use by Plugins
+
+Plugins may optionally leverage `ObjectLink` to define relationships that are not otherwise formally defined in QBO. For example, the `ZipGenerator` plugin creates, er, zip files, saving the zip file as a document. It is useful to know what `Attachment` records were used when creating the zip document.
+
+Create a Zip file from a list of AttachmentIDs:
+
+``` http
+Attachment/Generate?Template=Zip Template&ID=1,3,5,9,12&Link=Added to Zip File
+```
+
+The plugin pseudo-code looks like:
+
+``` csharp
+foreach (var attachment in attachments) {
+  source.add(attachment);
+  if (!string.IsNullOrEmpty(link))
+    source.LinkFrom(attachment, link);
+}
+```
