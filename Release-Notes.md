@@ -1,3 +1,37 @@
+## 2019 Sep 09
+### qbo.Import ImportComplete Updates
+
+qbo.Import has been updated to support two new optional parameters:
+
+* OnCompleteStatus
+* ActualStart
+
+_OnCompleteStatus_ allows ImportFile.Status to be set to a status other than _Complete_ when the import completes. This is useful when launching workflows after an import completes and the management of the ImportFile state flow is transitioned to the workflow. ImportFile.Status can be set to a value that will not mislead the consumer.
+
+_ActualStart_ allows workflows launched IAW ImportFileTemplate to be future queued for processing. This is useful when granularity is required to allow an import to process but stage the workflow tied to the IFT until a future date. Since the tracking of records is using queuing, tractability exists in the queue module. This is facilitated by setting Decision.ActualStart to a future date.
+
+## 2019 Sep 09
+### qbo.Decision Future Date Workflow Processing
+qbo.Decision now supports future queuing workflows upon creation if Decision.ActualStart is future dated. If Decision.ActualStart is not future dated, the workflow will process immediately for backward compatibility.
+
+## 2019 Sep 09
+### UNC File Updates - Amazon FSx Connectivity
+
+UncFile.cs has been updated to support connectivity to Amazon FSx. FSx requires active directory which requires a domain to be specified in the UNC credential. Connectivity to FSx follows the same pattern as existing UNC connectivity:
+
+* Windows account with matching username and password must also exist on the server initiating the connection. Since most of our web and application servers are not part of an active directory, the account can be created with the username and password excluding the active directory name
+* Windows account with matching username and password must exist on the target
+* Account must have necessary permissions to access the resource
+
+```
+// FileObject
+<FileObject Name="AWS FSX" Uri="//{FSXIP}/root/" Type="qbo.Attachment.FileObjects.UNCFile, qbo.Attachment".../>
+
+// Credential
+<Credential UriPrefix="file://{FSXIP}/root/" AuthType="Basic" Username="user" Password="pass" Domain="domain" />
+```
+The UNCFile class will detect a domain is specified and adjust the LogonType and LogonProvider settings to authenticate with Active Directory. Also note that in FileObject settings, LogonType and LogonProvider can be specified to override default behavior
+
 ## 2019 Aug 29
 ### Theme.Core.Panel Updates - 'Group Access' Panel Addition
 
