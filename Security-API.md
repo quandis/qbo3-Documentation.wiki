@@ -385,3 +385,35 @@ All QBO classes handle security via classes that implement the IUser interface:
 
 Note if a `SystemFunction` is not defined, QBO returns true if `SystemFunctionMissing` is true, otherwise returns false.
 The `qbo.Secuirty` application setting `SystemFunctionMissing` allows you to set the system up to be "permissive" during development, and then lock it down prior to rolling out to a production environment. The default value is true.
+
+### Core Panel - Group Access
+
+In older versions of QBO, power users that worked with Matrix objects had the option to manage access/permissions to the said Matrix by using a 'Group Access' screen that was accessible under the Edit Button drop down menu. This screen allowed a power user to
+
+* View currently assigned permissions.
+* Search for an organization, role or person.
+* Assign specific permissions for the Matrix to the desired entity that was searched and selected.
+
+This feature has been refactored to be apart of the set of generic panels (located at the bottom of any Summary page, or by clicking on the Miscellaneous section on the section listing on the left) labeled as "Group Access". Because this was added to the generic panels, this can now be used to manage permissions on other QBO objects as well.
+
+The Group Access panel works in the same way that the original Matrix Group Access screen does.
+
+Scroll down on a Matrix Summary page or click Miscellaneous, and click Group Access.
+
+You will be shown the list of People/Organizations/Roles that have some sort of permission on the object. You may optionally use the filter check-boxes and the Filter button to refresh with the selection as necessary.
+
+![Group Access Panel View Permissions](https://github.com/quandis/qbo3-Documentation/blob/master/images/GroupAccessPanel.ViewPermissions.png?raw=true)
+
+Add permissions by clicking on the '+' button on the top right, and then select whether you would like to add permissions for a Person, Organization or Role.
+
+![Group Access Panel Add New Permission](https://github.com/quandis/qbo3-Documentation/blob/master/images/GroupAccessPanel.AddNewPermission.png?raw=true)
+
+You will be presented with eligible entities based on what was chosen. You may filter the list by entering the name of an entity on the top and hitting the Filter button.
+
+![Group Access Panel Find Entity To Add](https://github.com/quandis/qbo3-Documentation/blob/master/images/GroupAccessPanel.FindEntityToAdd.png?raw=true)
+
+Select the check-boxes for the records for the new permissions, and click the '+' button on the top right again. Follow the prompts to add a new permission record for the selected entities.
+
+You may also remove permission rows when viewing them on the panel by selecting the check-box, and hitting 'Delete' from the ellipses '...' drop down menu.
+
+![Group Access Panel Delete Permission](https://github.com/quandis/qbo3-Documentation/blob/master/images/GroupAccessPanel.DeletePermission.png?raw=true)
