@@ -1,3 +1,14 @@
+## 2019 Sep 16
+### Virtual Method Change - AbstractObject.cs
+
+In order to progress development with the Statement Builder and the underlying SqlPattern class, the virtual method ChildJoinClause has had its method signature changed. The classes that override this method have been modified to consume this change.
+
+The following modules must be updated in parallel, with NuGet versions built at the very earliest by 9/16/2019:
+* qbo.Application
+* qbo.Accounting
+* qbo.Contact
+* qbo.Decision
+
 ## 2019 Sep 09
 ### qbo.Import ImportComplete Updates
 
