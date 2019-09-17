@@ -1,4 +1,19 @@
 ## 2019 Sep 16
+### Attachment.cs/SetDefaults Changed - New Feature Switch (On by default, possibly breaking change)
+
+The SetDefaults override in Attachment.cs has been changed in regards to setting the Attachment.Attachment field with a new Attachment setting `SetAttachmentToFileName`. This will set the Attachment.Attachment field to be the value of the FileName regardless if Attachment.Attachment is empty or not. 
+
+Detailed Change:
+
+The method first starts to fill the different fields of the Attachment object based on the values of an AttachmentTemplate only if the field is empty or null. It then proceeds to call GetRelativePath() on fields if they need Function Substitution.  This logic has not changed.
+
+Here is where the logic changed.
+
+At the end of SetDefaults, if Attachment.Attachment was still empty at this point but FileName was populated, then set Attachment.Attachment to the FileName. Finally, it called GetRelativePath() on the Attachment to ensure values were substituted.
+
+Now, Attachment.Attachment will be set to the FileName if Attachment.Attachment is empty just like before, OR if a new property `SetAttachmentToFileName` is set to true. **It is set to true by default.** If Attachment.Attachment is not empty, it will call GetRelativePath() on the value to ensure substitution (no need if we've set Attachment.Attachment=FileName since FileName has values substituted already).
+
+## 2019 Sep 16
 ### Virtual Method Change - AbstractObject.cs
 
 In order to progress development with the Statement Builder and the underlying SqlPattern class, a virtual method ChildJoinClause has had its method signature changed. The classes that override this method have been modified to consume this change.
