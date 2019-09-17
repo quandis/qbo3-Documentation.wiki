@@ -34,6 +34,10 @@ Additionally, each module typically supports custom operations, such as:
 * `/Score/Score.ashx/Calculate?{Parameters}`: executes a calculation
 * `/Decision/Decision.ashx/Process?{Parameters}`: processes a workflow
 
+## Architecture Diagram
+
+[[https://github.com/quandis/qbo3-Documentation/blob/master/images/Architecture.Diagram.png|Architecture Diagram]]
+
 ## Method Signatures ##
 
 A QBO **method signature** represents the combination of a class, an operation, and the parameters passed to the operation, usually written as:
