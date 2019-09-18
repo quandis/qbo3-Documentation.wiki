@@ -1,7 +1,7 @@
 ## 2019 Sep 16
 ### Attachment.cs/SetDefaults Changed - New Feature Switch (On by default, possibly breaking change)
 
-The SetDefaults override in Attachment.cs has been changed in regards to setting the `Attachment.Attachment` field with a new `Attachment` setting `SetAttachmentToFileName`. This will set the `Attachment.Attachment` field to be the value of the `FileName`, regardless if `Attachment.Attachment` is empty or not. 
+The `SetDefaults` override in `Attachment.cs` has been changed in regards to setting the `Attachment.Attachment` field with a new `Attachment` setting `SetAttachmentToFileName`. This will set the `Attachment.Attachment` field to be the value of the `FileName` at the end of `SetDefaults`, regardless if `Attachment.Attachment` is empty or not. 
 
 Detailed Change:
 
