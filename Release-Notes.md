@@ -1,5 +1,18 @@
 ## 2019 Sep 16
-### Attachment.cs/SetDefaults Changed - New Feature Switch (On by default, possibly breaking change)
+### Attachment.cs/SetDefaults Changed - New Feature Switch
+#### (On by default, possibly breaking change)
+
+Using a new `qbo.Attachment` setting `SetAttachmentToFileName`, new `Attachment` objects created from an `AttachmentTemplate` will default to the value of `FileName` instead of `AttachmentTemplate.AttachmentTemplate` at the end of `Attachment.cs/SetDefaults` if `FileName` is not null or empty. 
+
+**This setting is turned on by default**, and will mean that new `Attachment` objects will not contain the name of the associated template, but instead contain the `FileName` set on the object or derived earlier in `Attachment.cs/SetDefaults` (using `FileNameFormat`, `PathUrl`, so on).
+
+Along with this change, `Attachment.cs/SetDefaults` will make a final attempt at setting `FileName` if it's empty by deriving it from `PathURL` using `System.IO.Path.GetFileName(PathURL)`.
+
+Recall that the `Attachment` column is what is shown as the hyperlink text to the user, and that `FileName` is used as the `Content-disposition` header when responding to a request with file data (therefore the file name if downloaded). If there is a need to default `Attachment`/the hyperlink as the `AttachmentTemplate` just as the old logic was doing, you may create a `SystemDefault` for `SetAttachmentToFileName` and set it to False.
+
+## 2019 Sep 16
+### ~Attachment.cs/SetDefaults Changed - New Feature Switch~ Reverted
+#### ~(On by default, possibly breaking change)~
 
 The `SetDefaults` override in `Attachment.cs` has been changed in regards to setting the `Attachment.Attachment` field with a new `Attachment` setting `SetAttachmentToFileName`. This will set the `Attachment.Attachment` field to be the value of the `FileName` at the end of `SetDefaults`, regardless if `Attachment.Attachment` is empty or not. 
 
