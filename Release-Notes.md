@@ -8,7 +8,7 @@ Using a new `qbo.Attachment` setting `SetAttachmentToFileName`, new `Attachment`
 
 Along with this change, `Attachment.cs/SetDefaults` will make a final attempt at setting `FileName` if it's empty by deriving it from `PathURL` using `System.IO.Path.GetFileName(PathURL)`.
 
-Recall that the `Attachment` column is what is shown as the hyperlink text to the user, and that `FileName` is used as the `Content-disposition` header when responding to a request with file data (therefore the file name if downloaded). If there is a need to default `Attachment`/the hyperlink as the `AttachmentTemplate` just as the old logic was doing, you may create a `SystemDefault` for `SetAttachmentToFileName` and set it to False.
+Recall that the `Attachment` column is what is shown as the hyperlink text to the user, and that `FileName` is used as the `Content-disposition` header when responding to a request with file data (therefore the file name if downloaded). **If there is a need to default `Attachment`/the hyperlink as the `AttachmentTemplate` just as the old logic was doing, you may create a `SystemDefault` for `SetAttachmentToFileName` and set it to False.**
 
 ## 2019 Sep 16
 ### ~Attachment.cs/SetDefaults Changed - New Feature Switch~ Reverted
