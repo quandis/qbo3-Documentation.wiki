@@ -1,3 +1,18 @@
+## 2019 Sep 19
+### AbstractObject - InstanceList Update
+
+AbstractObject/InstanceList has been extended to accept a parameter to override the default _Select_ statement current used to initialize Objects. The purpose is to allow more control over the statement with the initial use case to reduce the amount of un-necessary joins to initialize objects.
+
+This extension has been utilized in the following classes:
+
+* qbo.Decision - Decision/Process and DecisionStep/Start InstanceList now configured to initialize from project setting InstanceListDefaultStatement which defaults to **SelectBasic** vs Select
+
+* qbo.Import - ImportFileQueue/Process InstanceList now configured to initialize from project settting InstanceListDefaultStatement which defaults to **SelectBasic** vs Select
+
+**Both of these updates will exclude a join to EntityView for initialization.
+
+
+
 ## 2019 Sep 18
 ### Attachment.cs/SetDefaults Changed - New Feature Switch
 #### (On by default, possibly breaking change)
