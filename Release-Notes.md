@@ -1,5 +1,5 @@
 ## 2019 Sep 19
-### AbstractObject - InstanceList Update
+### AbstractObject/InstanceList Update
 
 AbstractObject/InstanceList has been extended to accept a parameter to override the default _Select_ statement current used to initialize Objects. The purpose is to allow more control over the statement with the initial use case to reduce the amount of un-necessary joins to initialize objects.
 
