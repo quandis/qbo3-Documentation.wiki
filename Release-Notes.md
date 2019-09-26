@@ -1,3 +1,15 @@
+## 2019 Sep 26
+### Queue Processing - Inactive User Fix
+
+qbo.Application has been updated to address items becoming "stuck" when processing under an inactive user. Common use cases:
+* Future items processing as they become current
+* Items in non system queues
+* Items in FailureQueue
+
+All items will route to the FailureQueue with appropriate message. Note that if the user is re-activated, items can be processed from FailureQueue and automatically routed to original queue.
+
+**Additional seeding of Person, SystemMember and Role is required**. Setup.QueueInitialize.xml has been updated to include user: queueAdmin@quandis.com, SystemRole: QueueAdministrators
+
 ## 2019 Sep 19
 ### AbstractObject/InstanceList Update
 
