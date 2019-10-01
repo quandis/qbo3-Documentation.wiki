@@ -1,3 +1,10 @@
+## 2019 Oct 1
+### Attachment.cs - Async Enhancements, CopyFile Bug Fix
+
+qbo.Attachment has been updated in relation to Attachment.cs and AbstractFile.cs to be more consistent in calling async methods when already within an async method. This may provide some lift when working with attachments.
+
+`CopyFileAsync` in Attachment.cs has been updated to be consistent with a change in `CopyFile`, where instead of returning the raw result of calling `GetRelativePath(relativePath)`, it now returns `PathURL`. This is important because plugins can manipulate this field using the returned `AttachmentInfo` object.
+
 ## 2019 Sep 26
 ### Queue Processing - Inactive User Fix
 
