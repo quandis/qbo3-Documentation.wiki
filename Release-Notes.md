@@ -1,3 +1,44 @@
+## 2019 Oct 7
+### Shift to Embedded Core XSLT Resources - Breaking Change
+
+All current app-tier and web-tier modules have been updated to embed core XSLT files into the built app-tier assembly. This comes with a change to how qbo3 looks for these files, where if a file is not found within the application root, it will attempt to look for it as an assembly resource.  This means that overrides placed at the application root will still be respected.
+
+The next time you update your qbo3 solution, ensure that you pull NuGet packages for the following no older than 10/7/2019:
+
+* qbo3.Accounting
+* qbo3.AccountingWeb
+* qbo3.Application
+* qbo3.ApplicationWeb
+* qbo3.Attachment
+* qbo3.AttachmentWeb
+* qbo3.Contact
+* qbo3.ContactWeb
+* qbo3.Credit
+* qbo3.CreditWeb
+* qbo3.Debt
+* qbo3.DebtWeb
+* qbo3.Decision
+* qbo3.DecisionWeb
+* qbo3.Exception
+* qbo3.Import
+* qbo3.ImportWeb
+* qbo3.Logging
+* qbo3.LoggingWeb
+* qbo3.Message
+* qbo3.MessageWeb
+* qbo3.Mortgage
+* qbo3.MortgageWeb
+* qbo3.Process
+* qbo3.ProcessWeb
+* qbo3.Report
+* qbo3.ReportWeb
+* qbo3.Score
+* qbo3.ScoreWeb
+* qbo3.Security
+* qbo3.SecurityWeb
+
+qbo3.Fintech and qbo3.Fintech.Full NuGet packages have been updated accordingly for this change. In both solutions and packages, the total file count has dropped drastically, which should in turn reduce the time it takes to update either package. For the first run to consume this change, the update run-time should be theoretically halved, as it will delete the files it no longer contains in the solution, and not reintroduce them. After the first run, update speeds are expected to be significantly shortened.
+
 ## 2019 Oct 1
 ### Attachment.cs - Async Enhancements, CopyFile Bug Fix
 
