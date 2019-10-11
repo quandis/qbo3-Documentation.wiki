@@ -1,4 +1,25 @@
 ## 2019 Oct 7
+### Group Access Panel Removed From Inappropriate Summary Pages - Breaking Change
+
+In a recent commit, a new panel was added to the generic panel set 'Group Access' to allow power users easier access to managing access on an object.  This was problematic, and the only summary page Group Access should be rendered on are the objects that are normally managed by Group Access. An easy way to see the list of these is to investigate the filters on the main Group Access page.
+
+This was fixed by creating a new qbo.Application setting `GenericPanelAccess` which acts in the same way as `GenericPanelDefault` with the exception that it contains Group Access as one of the values. Further, all Summary.Xslt files for objects that are managed with Group Access now call `PanelGeneric` with the value grabbed from the new setting so that they can continue rendering the Group Access Panel.
+
+Updates to the following modules with packages built today (10/11/2019) must be taken in tandem to avoid any issues related to this change:
+
+qbo3.Accounting
+qbo3.Application
+qbo3.Attachment
+qbo3.Contact
+qbo3.Decision
+qbo3.Import
+qbo3.Message
+qbo3.Process
+qbo3.Report
+qbo3.Score
+qbo3.Security
+
+## 2019 Oct 7
 ### Shift to Embedded Core XSLT Resources - Breaking Change
 
 All current app-tier and web-tier modules have been updated to embed core XSLT files into the built app-tier assembly. This comes with a change to how qbo3 looks for these files, where if a file is not found within the application root, it will attempt to look for it as an assembly resource.  This means that overrides placed at the application root will still be respected.
