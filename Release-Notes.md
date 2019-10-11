@@ -1,7 +1,7 @@
 ## 2019 Oct 7
 ### Group Access Panel Removed From Inappropriate Summary Pages - Breaking Change
 
-In a recent commit, a new panel was added to the generic panel set 'Group Access' to allow power users easier access to managing access on an object.  This was problematic, and the only summary page Group Access should be rendered on are the objects that are normally managed by Group Access. An easy way to see the list of these is to investigate the filters on the main Group Access page.
+In a recent commit, a new panel was added to the generic panel set 'Group Access' to allow power users easier access to managing access on an object.  This was problematic, as the only Summary page that the Group Access panel should be rendered on are the objects that are normally managed by Group Access. An easy way to see the list of these is to investigate the filters on the main Group Access page.
 
 This was fixed by creating a new qbo.Application setting `GenericPanelAccess` which acts in the same way as `GenericPanelDefault` with the exception that it contains Group Access as one of the values. Further, all Summary.Xslt files for objects that are managed with Group Access now call `PanelGeneric` with the value grabbed from the new setting so that they can continue rendering the Group Access Panel.
 
