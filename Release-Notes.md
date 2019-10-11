@@ -7,17 +7,17 @@ This was fixed by creating a new qbo.Application setting `GenericPanelAccess` wh
 
 Updates to the following modules with packages built today (10/11/2019) must be taken in tandem to avoid any issues related to this change:
 
-qbo3.Accounting
-qbo3.Application
-qbo3.Attachment
-qbo3.Contact
-qbo3.Decision
-qbo3.Import
-qbo3.Message
-qbo3.Process
-qbo3.Report
-qbo3.Score
-qbo3.Security
+* qbo3.Accounting
+* qbo3.Application
+* qbo3.Attachment
+* qbo3.Contact
+* qbo3.Decision
+* qbo3.Import
+* qbo3.Message
+* qbo3.Process
+* qbo3.Report
+* qbo3.Score
+* qbo3.Security
 
 ## 2019 Oct 7
 ### Shift to Embedded Core XSLT Resources - Breaking Change
