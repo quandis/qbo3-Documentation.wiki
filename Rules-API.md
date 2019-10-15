@@ -219,10 +219,11 @@ The `MatrixDimension.XPath` property enable mapping to custom functionality:
 
 |Example|XPath|Description|
 |-|-|-|
-|Term digit|`substring(//Loan, string-length(//Loan))`|Extract the last digit of a loan number (or any other field).|
+|Term digit|`substring({//Loan}, string-length({//Loan}))`|Extract the last digit of a loan number (or any other field).|
 |Last item|`//MyCustomField[last()]`|If a property may occur repeatedly, this will fetch the last instance (generally by `CreatedDate`).|
-|Dates|`Formatting:dateDiff(//CreatedDate, 'today', 'd')`|Calculates the number of days between a `CreatedDate` and today.|
-|Timezone|`Data:invoke('Contact', 'MyCustomMethod', 'Foo=Bar')//FirstName`|Invokes a method signature (`Contact/MyCustomMethod?Foo=Bar`), and extract a `FirstName` note from the results. Note the method signature must return an XmlReader in this case.|
+|Dates|`Formatting:dateDiff({//CreatedDate}, 'today', 'd')`|Calculates the number of days between a `CreatedDate` and today.|
+|Timezone|`Data:invoke('Contact', 'MyCustomMethod', 'Foo={//Bar}')//FirstName`|Invokes a method signature (`Contact/MyCustomMethod?Foo=Bar`), and extract a `FirstName` note from the results. Note the method signature must return an XmlReader in this case.|
+>Please note the location of curly braces.  If you have an XPath selector within the XPath function, you must wrap the XPath within curly braces. This tells the substitution method to fill in these values from the Summary data before running the XPath function. Then, to retrieve an element of the result of the XPath function, include another selector immediately after the function, such as in the Timezone example above.
 
 ## Updating Objects From a Matrix
 The `AbstractObject/UpdateFromMatrix` method can be used to change the properties of any QBO object by evaluating it against a `Matrix`. Examples include:
