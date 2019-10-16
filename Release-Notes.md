@@ -1,3 +1,21 @@
+## 2019 Oct 16
+### Group Access Panel Removed From Inappropriate Summary Pages - Bug Fix
+
+In a recent commit, summary pages that should show a Group Access panel have been updated to call a new setting `GenericPanelAccess` to ensure this panel gets rendered as opposed to the default.  The affected xslt files did not include a proper namespace `xmlns:data="urn:qbo3-data` in order to use the data extension function to retrieve the value of the setting.  The affected templates have been updated, and new packages built. Please consume the following packages built today:
+
+* qbo3.Accounting
+* qbo3.Application
+* qbo3.Attachment
+* qbo3.Contact
+* qbo3.Decision
+* qbo3.Import
+* qbo3.Message
+* qbo3.Process
+* qbo3.Report
+* qbo3.Score
+* qbo3.Security
+
+
 ## 2019 Oct 7
 ### Group Access Panel Removed From Inappropriate Summary Pages - Breaking Change
 
