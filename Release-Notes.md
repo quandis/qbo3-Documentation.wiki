@@ -1,3 +1,10 @@
+## 2019 Oct 23
+### AttachmentTemplate - CopyAsync - Bug Fix
+
+Copy has been marked with an Obsolete attribute in favor of CopyAsync.
+
+CopyAsync now checks to see if FileNameFormat is null or empty before trying to replace occurrences of the old template name with the new template name. The same check and replace has been added for PathURLFormat. This prevents errors when trying to copy a template that does not have a value set for either of these fields. The copy method is most commonly called from the front end, under the edit drop down menu.
+
 ## 2019 Oct 16
 ### Group Access Panel Removed From Inappropriate Summary Pages - Bug Fix
 
