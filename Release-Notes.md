@@ -1,7 +1,7 @@
 ## 2019 Oct 30
 ### Functions.Substitution - Bug Fix
 
-The Functions.Substitute overload that is called with an XDocument and a queryString has been updated to fix a bug where Xslt Extension calls that evaluated to an empty string would throw an exception on a subsequent malformed evaluate. This bug has been fixed and is included in a new qbo3.Application package, along with multiple unit tests added to XDocumentExtensionFacts.cs.
+The Functions.Substitute overload that is called with an XDocument and a queryString has been updated to fix a bug where Xslt Extension calls that evaluated to an empty string would throw an exception on a subsequent malformed evaluate. This bug has been fixed and is included in a new `qbo3.Application` package, along with multiple unit tests added to `XDocumentExtensionFacts.cs`.
 
 This version of substitute regex matches on curly brace parameters and assumes that the matched value is an XPath expression, or a nested set of curly braces. For each match, it tries to XPathEvaluate the expression based on the XDocument provided. If the result isn't empty, it replaces the occurrences of the match with the result.
 
