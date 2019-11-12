@@ -41,7 +41,7 @@ Response: {a stream containing the document content}
 
 QBO includes a standard set of `IGenerator` plugins to facilitate the mail merge, including:
 
-* **Aspose.Words**: create MS Word templates, and merge to Word, PDF, or RTF.
+* **[Aspose.Words](/quandis/qbo3-Documentation/wiki/Extension:-Aspose)**: create MS Word templates, and merge to Word, PDF, or RTF.
 * **ABCPDF**: create HTML templates, or manipulate existing PDF files, creating new PDFs.
 * **Delimited**: create delimited files (spreadsheets, CSV, pipe-delimited, etc.)
 * **DotNetZip**: create zip files (and do much more - see Zipping below).
