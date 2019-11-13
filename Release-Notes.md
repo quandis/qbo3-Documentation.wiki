@@ -1,3 +1,38 @@
+## 2019 Nov 12
+### Queuing Security Enhancements - Breaking Change
+
+Queuing has been extended to support additional impersonation types and queue access is _now enforced_ for elevated security queues. 
+
+**Impersonation Types:**
+
+Non-Elevated Security
+* Queued User - (Pre-existing). Queue will process items under the same security context that item was queued.
+
+Elevated Security
+* Inherited User - (New). Queue will process items under the same security context item was queued additionally under running as inherited user. This is useful when elevated permissions are necessary and extranet is required.
+* Specific User - (New). Queues can be set to run under a specific user account. This is useful when queues must process items under a set security context.
+* AdminUser - (Pre-existing/Deprecated). Specified administrator account. This enumeration will be deprecated and all queues running with this impersonation type should be updated to Specific User. Queues set to run under AdminUser can be converted by editing the queue from the application and convert to a SpecificUser.
+
+**Queue Access - Breaking Change**
+
+Elevated Queues require explicit access to submit items. Elevated Queues require permission granted to a SystemFunction with naming pattern:
+
+_Queue{QueueName}ElevatedAccess_
+
+Eg. for SecurityQueue the SystemFunction is _QueueSecurityQueueElevatedAccess_
+
+Access can be granted under Role Management > Permissions. 
+
+The [SecurityQueue](https://dev.azure.com/quandis/qbo3/_git/qbo3?path=%2Fsrc%2Fweb%20tier%2Fsecurity%2FConfig%2FSetup.Security.xml&version=GBmaster) is the first implementation of an elevated security queue. SecurityQueue allow users (both authenticated and non-authenticated) to process messages using queuing. As a result SecurityQueue requires elevated security and executes as a specific user that has specific permissions.
+
+Conversion Considerations
+
+If a system has queues configured to run under AdminUser and the intent is to refactor permissions, consider the following:
+
+* Update the queue to run under SpecificUser. Ensure the user specified only has permissions to process items designated for the queue
+* Identify what users and roles are submitting to the queue
+* For each role grant access to _Queue{QueueName}ElevatedAccess_
+
 ## 2019 Oct 30
 ### Functions.Substitution - Bug Fix
 
