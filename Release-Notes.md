@@ -33,7 +33,7 @@ If a system has queues configured to run under AdminUser and the intent is to re
 * Identify what users and roles are submitting to the queue
 * For each role grant access to _Queue{QueueName}ElevatedAccess_
 
-Application with queues specified as AdminUser must engage the security configuration. There is a helper method that locates all elevated security queues and grants access to specific roles. 
+Applications with queues specified as AdminUser must engage the security configuration. There is a helper method that locates all elevated security queues and grants access to specific roles. 
 
 Usage:
 Queue.ashx/ElevatedBulkAccess?**Queues**={Queue1,Queue2}&**Roles**={Role1,Role2}&ExcludeRoles{OptionalRole1,OptionalRole2}
