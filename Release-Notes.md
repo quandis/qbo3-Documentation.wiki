@@ -41,8 +41,8 @@ Usage:
 Queue.ashx/ElevatedBulkAccess?Queues={Queue1,Queue2}&Roles={Role1,Role2}&ExcludeRoles{OptionalRole1,OptionalRole2}
 ```
 
-This method signature requires the `Queues` and `Roles` are parameters.
-**bold** = required
+This method signature requires the `Queues` and `Roles` parameters.
+
 
 Examples:
 
