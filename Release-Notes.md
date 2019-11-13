@@ -33,6 +33,23 @@ If a system has queues configured to run under AdminUser and the intent is to re
 * Identify what users and roles are submitting to the queue
 * For each role grant access to _Queue{QueueName}ElevatedAccess_
 
+Application with queues specified as AdminUser must engage the security configuration. There is a helper method that locates all elevated security queues and grants access to specific roles. 
+
+Usage:
+Queue.ashx/ElevatedBulkAccess?**Queues**={Queue1,Queue2}&**Roles**={Role1,Role2}&ExcludeRoles{OptionalRole1,OptionalRole2}
+
+**bold** = required
+
+Usage
+
+* Grant all elevated queues to all roles - Queue.ashx/ElevatedBulkAccess?Queues=*&Roles=*
+
+* Grant all elevated queues to all roles except RoleX - Queue.ashx/ElevatedBulkAccess?Queues=*&Roles=*&ExcludeRoles=RoleX
+
+* Grant LetterGen queue to LetterGeneration and LetterManager roles - Queue.ashx/ElevatedBulkAccess?Queues=LetterGen &Roles=LetterGeneration,LetterManager
+
+This function can be run multiple times and will not create duplicate SystemFunction or SystemPermission records. Caution should be used when granting access to all roles as this can introduce security holes.
+
 ## 2019 Oct 30
 ### Functions.Substitution - Bug Fix
 
