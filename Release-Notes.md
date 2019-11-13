@@ -23,7 +23,7 @@ Eg. for SecurityQueue the SystemFunction is _QueueSecurityQueueElevatedAccess_
 
 Access can be granted under Role Management > Permissions. 
 
-The [SecurityQueue](https://dev.azure.com/quandis/qbo3/_git/qbo3?path=%2Fsrc%2Fweb%20tier%2Fsecurity%2FConfig%2FSetup.Security.xml&version=GBmaster) is the first implementation of an elevated security queue. SecurityQueue allows users (both authenticated and non-authenticated) to process messages using queuing. As a result, SecurityQueue requires elevated security and executes as a specific user that has specific permissions.
+The [SecurityQueue](https://dev.azure.com/quandis/qbo3/_git/qbo3?path=%2Fsrc%2Fweb%20tier%2Fsecurity%2FConfig%2FSetup.Security.xml&version=GBmaster) is the first implementation of an elevated security queue. SecurityQueue allows users (both authenticated and non-authenticated) to process messages using queuing. As a result, SecurityQueue requires elevated security, and executes as a specific user with specific permissions.
 
 Conversion Considerations
 
