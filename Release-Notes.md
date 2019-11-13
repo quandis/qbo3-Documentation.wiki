@@ -48,8 +48,8 @@ Examples:
 
 |Description|Method Signature|
 |-|-|
-|Grant all elevated queues to all roles|`Queue.ashx/ElevatedBulkAccess?Queues=\*&Roles=*`|
-|Grant all elevated queues to all roles except `RoleX`|`Queue.ashx/ElevatedBulkAccess?Queues=\*&Roles=*&ExcludeRoles=RoleX`|
+|Grant all elevated queues to all roles|`Queue.ashx/ElevatedBulkAccess?Queues=*&Roles=*`|
+|Grant all elevated queues to all roles except `RoleX`|`Queue.ashx/ElevatedBulkAccess?Queues=*&Roles=*&ExcludeRoles=RoleX`|
 |Grant `LetterGeneration` queue to `LetterGeneration` and `LetterManager` roles|`Queue.ashx/ElevatedBulkAccess?Queues=LetterGen&Roles=LetterGeneration,LetterManager`|
 
 
