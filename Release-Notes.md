@@ -17,36 +17,42 @@ Elevated Security
 
 Elevated Queues require explicit access to submit items. Elevated Queues require permission granted to a SystemFunction with naming pattern:
 
-_Queue{QueueName}ElevatedAccess_
+`Queue{QueueName}ElevatedAccess`
 
-Eg. for SecurityQueue the SystemFunction is _QueueSecurityQueueElevatedAccess_
+Eg. for `SecurityQueue` the `SystemFunction` is `QueueSecurityQueueElevatedAccess`
 
-Access can be granted under Role Management > Permissions. 
+Access can be granted under `Role Management > Permissions`. 
 
-The [SecurityQueue](https://dev.azure.com/quandis/qbo3/_git/qbo3?path=%2Fsrc%2Fweb%20tier%2Fsecurity%2FConfig%2FSetup.Security.xml&version=GBmaster) is the first implementation of an elevated security queue. SecurityQueue allows users (both authenticated and non-authenticated) to process messages using queuing. As a result, SecurityQueue requires elevated security, and executes as a specific user with specific permissions.
+The [SecurityQueue](https://dev.azure.com/quandis/qbo3/_git/qbo3?path=%2Fsrc%2Fweb%20tier%2Fsecurity%2FConfig%2FSetup.Security.xml&version=GBmaster) is the first implementation of an elevated security queue. `SecurityQueue` allows users (both authenticated and non-authenticated) to process messages using queuing. As a result, `SecurityQueue` requires elevated security, and executes as a specific user with specific permissions.
 
 Conversion Considerations
 
-If a system has queues configured to run under AdminUser and the intent is to refactor permissions, consider the following:
+If a system has queues configured to run under `AdminUser` and the intent is to refactor permissions, consider the following:
 
-* Update the queue to run under SpecificUser. Ensure the user specified only has permissions to process items designated for the queue
+* Update the queue to run under `SpecificUser`. Ensure the user specified only has permissions to process items designated for the queue
 * Identify what users and roles are submitting to the queue
-* For each role grant access to _Queue{QueueName}ElevatedAccess_
+* For each role grant access to `Queue{QueueName}ElevatedAccess`
 
-Applications with queues specified as AdminUser must engage the security configuration. There is a helper method that locates all elevated security queues and grants access to specific roles. 
+Applications with queues specified as `AdminUser` must engage the security configuration. There is a helper method that locates all elevated security queues and grants access to specific roles. 
 
 Usage:
-Queue.ashx/ElevatedBulkAccess?**Queues**={Queue1,Queue2}&**Roles**={Role1,Role2}&ExcludeRoles{OptionalRole1,OptionalRole2}
 
+```
+Queue.ashx/ElevatedBulkAccess?Queues={Queue1,Queue2}&Roles={Role1,Role2}&ExcludeRoles{OptionalRole1,OptionalRole2}
+```
+
+This method signature requires the `Queues` and `Roles` are parameters.
 **bold** = required
 
-Usage
+Examples:
 
-* Grant all elevated queues to all roles - Queue.ashx/ElevatedBulkAccess?Queues=\*&Roles=*
+|Description|Method Signature|
+|-|-|
+|Grant all elevated queues to all roles|`Queue.ashx/ElevatedBulkAccess?Queues=\*&Roles=*`|
+|Grant all elevated queues to all roles except `RoleX`|`Queue.ashx/ElevatedBulkAccess?Queues=\*&Roles=*&ExcludeRoles=RoleX`|
+|Grant `LetterGeneration` queue to `LetterGeneration` and `LetterManager` roles|`Queue.ashx/ElevatedBulkAccess?Queues=LetterGen&Roles=LetterGeneration,LetterManager`|
 
-* Grant all elevated queues to all roles except RoleX - Queue.ashx/ElevatedBulkAccess?Queues=\*&Roles=*&ExcludeRoles=RoleX
 
-* Grant LetterGen queue to LetterGeneration and LetterManager roles - Queue.ashx/ElevatedBulkAccess?Queues=LetterGen &Roles=LetterGeneration,LetterManager
 
 This function can be run multiple times and will not create duplicate SystemFunction or SystemPermission records. Caution should be used when granting access to all roles as this can introduce security holes.
 
