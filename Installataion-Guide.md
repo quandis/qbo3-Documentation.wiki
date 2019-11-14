@@ -193,8 +193,10 @@ Typical setup include two entries:
 * **`qbo.AdHoc`**: an optional connection string if you wish to enable adhoc queries via `Report.ashx/AdHoc`
 
 > Caution: using `SSPI` connections on servers running both `IIS` and `QueueService` can result in ad-hoc errors:
-> `Cannot open database "***" requested by the login.`
-> This appears to occur when two applications use the same `SSPI` connection concurrently. In a PROD environment, the `QueueService` would be running on dedicated app servers, not the web server, so `SSPI` should be fine in that case. 
+```
+Cannot open database "***" requested by the login.
+```
+> This appears to occur when two applications use the same `SSPI` connection concurrently. In a PROD environment, the `QueueService` would be running on dedicated app servers, not the web server, so `SSPI` should be fine in that case. We recommend using SQL authentication instead of SSPI for DEV/UAT machines.
 
 #### Credential.config
 
