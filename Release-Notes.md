@@ -1,3 +1,13 @@
+## 2019 Dec 6
+### Queue Service Auto Scale Enhancements
+
+Queue Service now supports AWS Lifecycle hooks when application servers are created from an auto scale group. This allows for proper initialization and termination of application servers.
+
+[qbo.Configuration.Amazon](https://dev.azure.com/quandis/qbo3/_packaging?_a=package&feed=qbo3.Build&package=qbo.Configuration.Amazon&protocolType=NuGet&version=3.0.7-CI-20191204-235246)
+should be included for all installations that target AWS. 
+
+For more information on configuring auto scale groups for QBO, please refer to [Configure QBO to use AWS Autoscale Groups](https://dev.azure.com/quandis/qbo3/_wiki/wikis/QBO.wiki/100/Configure-QBO-to-use-AWS-Autoscale-Groups).
+
 ## 2019 Nov 12
 ### Queuing Security Enhancements - Breaking Change
 
