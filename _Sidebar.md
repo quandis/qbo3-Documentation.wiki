@@ -14,6 +14,7 @@
 - [Behaviors](https://github.com/quandis/qbo3-Documentation/wiki/behaviors)
 - [Javascript](https://github.com/quandis/qbo3-Documentation/wiki/javascript)
 - [Custom UI](https://github.com/quandis/qbo3-Documentation/wiki/custom-ui)
+- [Module Designer](https://github.com/quandis/qbo3-Documentation/wiki/Module-Designer)
 - [Testing](https://github.com/quandis/qbo3-Documentation/wiki/Testing)
 ***
 **Core API**
