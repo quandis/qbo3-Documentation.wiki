@@ -28,6 +28,14 @@ When the Auto Scaling group is updated with a new Launch Configuration, the Auto
 Auto Scaling Groups are assigned to an [AWS Elastic Load Balancer](https://aws.amazon.com/elasticloadbalancing/) (ELB).
 
 
+## Terms
+
+A _web server_ is a server intended to present the front end of a web site to a user.
+* Web servers receive traffic from an AWS Elastic Load Balancer.
+
+An _application server_ is a server intended to run the QBO3 Queue Service.
+* Application servers are not generally intended to be accessed by website users. This allows all processing power to be dedicated to processing items in the Queue Service.
+
 ## Azure Devops deployments
 The automated deploy process from Azure Devops to AWS consists of two patterns:
 
@@ -53,6 +61,10 @@ The first stage is 'Deploy To Dev': ![image.png](https://github.com/quandis/qbo3
 
 This Stage retrieves source code and other artifacts that result from Azure Devops Build Pipelines. This data is stored in [Artifacts](https://docs.microsoft.com/en-us/azure/devops/pipelines/artifacts/build-artifacts?view=azure-devops&tabs=classic) that can be referenced by Release Pipelines. 
 
-These artifacts are then deployed to an existing Release server. A Release server is an single AWS EC2 Instance web server. It is intended to provide the simplest configuration required to run a QBO3 website, and allow for configuration testing prior to promotion to upstream environments. When the time for promotion comes, the Release server is imaged, and any EC2 Instances for upstream environments are clones of the Release server, based on the Image.
+These artifacts are then deployed to an existing Release server. A Release server is an single AWS EC2 Instance web server. It is intended to provide the simplest configuration required to run a QBO3 website, and allow for configuration testing prior to promotion to upstream environments. 
 
 # Promote to UAT and PROD environments
+
+Generally speaking, QBO3 sites are first promoted to a User Acceptance Testing (UAT) environment, and then to a Production (PROD) environment. Any number of environments can be configured, but for the purpose of this explanation we will assume two upstream environments after the Release server.
+
+When the time for promotion comes, the Release server is imaged, and any EC2 Instances for upstream environments are clones of the Release server, based on the image. The imaging operation in AWS results in an AWS Machine Image (AWI).
