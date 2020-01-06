@@ -68,3 +68,10 @@ These artifacts are then deployed to an existing Release server. A Release serve
 Generally speaking, QBO3 sites are first promoted to a User Acceptance Testing (UAT) environment, and then to a Production (PROD) environment. Any number of environments can be configured, but for the purpose of this explanation we will assume two upstream environments after the Release server.
 
 When the time for promotion comes, the Release server is imaged, and any EC2 Instances for upstream environments are clones of the Release server, based on the image. The imaging operation in AWS results in an AWS Machine Image (AWI).
+![](https://github.com/quandis/qbo3-Documentation/blob/master/images/AWS_Sample_Deploy_6.png)
+
+After an AMI is available, the automated promotion follows this pattern:
+* Create a new Launch Configuration based on the AMI, typically multiple Web Servers and App Servers
+* * The Instances are automatically named and tagged based on parameters passed into the automated Release process
+* Update the existing Auto Scaling Group for the given environment with the new Launch Configuration
+* * The automation now directs the Auto Scaling Group to spin up the appropriate number of new EC2 Instances, and waits for them to report a Healthy status before retiring the old EC2 Instances. In this way, website downtime is prevented.
