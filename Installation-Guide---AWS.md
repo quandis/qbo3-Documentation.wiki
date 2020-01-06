@@ -53,8 +53,6 @@ These images demonstrate a sample deploy and promotion process:
 
 ![image.png](https://github.com/quandis/qbo3-Documentation/blob/master/images/AWS_Sample_Deploy_4.png)
 
-We will now examine each of these Stages in detail.
-
 # Deploy to a Release box
 
 The first stage is 'Deploy To Dev': ![image.png](https://github.com/quandis/qbo3-Documentation/blob/master/images/AWS_Sample_Deploy_5.png)
