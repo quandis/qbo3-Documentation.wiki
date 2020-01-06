@@ -37,19 +37,19 @@ The automated deploy process from Azure Devops to AWS consists of two patterns:
 Quandis currently utilizes [Azure DevOps Release Pipelines](https://docs.microsoft.com/en-us/azure/devops/pipelines/release/?view=azure-devops) to implement these patterns.
 
 These images demonstrate a sample deploy and promotion process:
-![image.png](/.attachments/image-112bae7e-57a6-460e-9169-2f4c53495e7a.png)
+![image.png](https://github.com/quandis/qbo3-Documentation/blob/master/images/AWS_Sample_Deploy_1.png)
 
-![image.png](/.attachments/image-bf91ded9-aae7-4f9e-b479-1e520653802c.png)
+![image.png](https://github.com/quandis/qbo3-Documentation/blob/master/images/AWS_Sample_Deploy_2.png)
 
-![image.png](/.attachments/image-e63c4ac6-f123-4c81-8227-48eeffc957c5.png)
+![image.png](https://github.com/quandis/qbo3-Documentation/blob/master/images/AWS_Sample_Deploy_3.png)
 
-![image.png](/.attachments/image-ed125fce-cecb-44a5-8dba-ea32c6d60423.png)
+![image.png](https://github.com/quandis/qbo3-Documentation/blob/master/images/AWS_Sample_Deploy_4.png)
 
 We will now examine each of these Stages in detail.
 
 # Deploy to a Release box
 
-The first stage is 'Deploy To Dev': ![image.png](/.attachments/image-3a25b496-9edd-4458-a669-3cc3f67a6e75.png)
+The first stage is 'Deploy To Dev': ![image.png](https://github.com/quandis/qbo3-Documentation/blob/master/images/AWS_Sample_Deploy_5.png)
 
 This Stage retrieves source code and other artifacts that result from Azure Devops Build Pipelines. This data is stored in [Artifacts](https://docs.microsoft.com/en-us/azure/devops/pipelines/artifacts/build-artifacts?view=azure-devops&tabs=classic) that can be referenced by Release Pipelines. 
 
