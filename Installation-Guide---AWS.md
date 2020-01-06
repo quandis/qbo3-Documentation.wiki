@@ -72,6 +72,6 @@ When the time for promotion comes, the Release server is imaged, and any EC2 Ins
 
 After an AMI is available, the automated promotion follows this pattern:
 * Create a new Launch Configuration based on the AMI, typically multiple Web Servers and App Servers
-* * The Instances are automatically named and tagged based on parameters passed into the automated Release process
+    * The Instances are automatically named and tagged based on parameters passed into the automated Release process
 * Update the existing Auto Scaling Group for the given environment with the new Launch Configuration
-* * The automation now directs the Auto Scaling Group to spin up the appropriate number of new EC2 Instances, and waits for them to report a Healthy status before retiring the old EC2 Instances. In this way, website downtime is prevented.
+    * The automation now directs the Auto Scaling Group to spin up the appropriate number of new EC2 Instances, and waits for them to report a Healthy status before retiring the old EC2 Instances. In this way, website downtime is prevented.
