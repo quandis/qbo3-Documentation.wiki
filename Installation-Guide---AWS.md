@@ -2,6 +2,13 @@
 
 ## AWS Components
 
+Quandis leverages the following AWS components to host QBO3 websites.
+* [EC2 Instances](https://aws.amazon.com/ec2/)
+* [Auto Scaling Groups](https://docs.aws.amazon.com/autoscaling/ec2/userguide/AutoScalingGroup.html)
+* [Launch Configurations](https://docs.aws.amazon.com/autoscaling/ec2/userguide/LaunchConfiguration.html)
+* [AWS Machine Images](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html) (AMIs)
+* [Elastic Load Balancers](https://aws.amazon.com/elasticloadbalancing/) (ELBs)
+
 All QBO3 web and application servers in AWS are [EC2 Instances](https://aws.amazon.com/ec2/).
 
 EC2 Instances are instantiated by [AWS Auto Scaling Groups](https://docs.aws.amazon.com/autoscaling/ec2/userguide/AutoScalingGroup.html).
