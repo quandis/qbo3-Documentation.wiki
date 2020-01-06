@@ -63,6 +63,10 @@ This Stage retrieves source code and other artifacts that result from Azure Devo
 
 These artifacts are then deployed to an existing Release server. A Release server is an single AWS EC2 Instance web server. It is intended to provide the simplest configuration required to run a QBO3 website, and allow for configuration testing prior to promotion to upstream environments. 
 
+Additionally, the database attached to the Release server will be updated at this time.
+
+Finally, automated front end regression tests are run against the Release environment.
+
 # Promote to UAT and PROD environments
 
 Generally speaking, QBO3 sites are first promoted to a User Acceptance Testing (UAT) environment, and then to a Production (PROD) environment. Any number of environments can be configured, but for the purpose of this explanation we will assume two upstream environments after the Release server.
@@ -71,7 +75,10 @@ When the time for promotion comes, the Release server is imaged, and any EC2 Ins
 ![](https://github.com/quandis/qbo3-Documentation/blob/master/images/AWS_Sample_Deploy_6.png)
 
 After an AMI is available, the automated promotion follows this pattern:
+* Update the database with any changes.
+    * If needed, a database update script can be generated, and then the deployment paused, such that the database update script can be reviewed before updating the database.
 * Create a new Launch Configuration based on the AMI, typically multiple Web Servers and App Servers
     * The Instances are automatically named and tagged based on parameters passed into the automated Release process
 * Update the existing Auto Scaling Group for the given environment with the new Launch Configuration
     * The automation now directs the Auto Scaling Group to spin up the appropriate number of new EC2 Instances, and waits for them to report a Healthy status before retiring the old EC2 Instances. In this way, website downtime is prevented.
+* Run automated front end regression tests against the given environment.
