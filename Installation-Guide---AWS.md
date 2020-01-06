@@ -81,4 +81,7 @@ After an AMI is available, the automated promotion follows this pattern:
     * The Instances are automatically named and tagged based on parameters passed into the automated Release process
 * Update the existing Auto Scaling Group for the given environment with the new Launch Configuration
     * The automation now directs the Auto Scaling Group to spin up the appropriate number of new EC2 Instances, and waits for them to report a Healthy status before retiring the old EC2 Instances. In this way, website downtime is prevented.
+* Run all setup packages assigned to a given environment.
+    * Setup packages are XML files that document and update system settings.
+    * These packages are running by making an HTTP request against the given environment.
 * Run automated front end regression tests against the given environment.
