@@ -1,3 +1,18 @@
+## 2020 Jan 6
+### qbo.Message Updates
+
+
+* Support message recipient limits for outbound email providers
+* MessageRecipients are sourced from MessageRecipient for existing messages 
+
+### Message Recipient Limits
+Outbound email providers (eg. SES) impose limits on the amount of recipients per email. Previously, messages were being sent to a respective provider with too many recipients causing rejection or inability to deliver to some recipients. Sugar has been added to allow Message cloning based on recipient limits of each provider to address the issue. Note Outbound provider usage is intended for the use cases where QBO sends emails with recipient counts in the hundreds. For mass email / marketing campaigns (> 1000) please consider SendGrid or MailChimp.
+
+ ### Message Recipients
+
+MessageTemplates allow configuring recipients dynamically from  method signature, query or static list. When a message is created and saved, recipients are saved to MessageRecipient table and only dynamically sourced during creation. For subsequent message access, recipients are auto-filled from MessageRecipient. This is a optimization that eliminates unnecessary calls to auto-bind MessageRecipient when a message is subsequently accessed.
+
+
 ## 2019 Dec 6
 ### Queue Service Auto Scale Enhancements
 
