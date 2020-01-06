@@ -6,7 +6,7 @@
 - [Release Notes](https://github.com/quandis/qbo3-Documentation/wiki/release-notes)
 ***
 **Developer Guide**
-- [Installation](https://github.com/quandis/qbo3-Documentation/wiki/installataion-guide)
+- [Installation](https://github.com/quandis/qbo3-Documentation/wiki/installation-guide)
 - [Patterns](https://github.com/quandis/qbo3-Documentation/wiki/patterns)
 - [Extensions](https://github.com/quandis/qbo3-Documentation/wiki/extensions-api)
 - [Routes](https://github.com/quandis/qbo3-Documentation/wiki/Routes)
