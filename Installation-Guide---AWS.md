@@ -85,3 +85,4 @@ After an AMI is available, the automated promotion follows this pattern:
     * Setup packages are XML files that document and update system settings.
     * These packages are running by making an HTTP request against the given environment.
 * Run automated front end regression tests against the given environment.
+* If necessary, update any monitoring services such as LogicMonitor with information about the new EC2 Instances.
