@@ -57,9 +57,9 @@ These images demonstrate a sample deploy and promotion process:
 
 The first stage is 'Deploy To Dev': ![image.png](https://github.com/quandis/qbo3-Documentation/blob/master/images/AWS_Sample_Deploy_5.png)
 
-This Stage retrieves source code and other artifacts that result from Azure Devops Build Pipelines. This data is stored in [Artifacts](https://docs.microsoft.com/en-us/azure/devops/pipelines/artifacts/build-artifacts?view=azure-devops&tabs=classic) that can be referenced by Release Pipelines. 
+This Stage retrieves source code and other artifacts that result from Azure Devops Build Pipelines. The data are stored in [Artifacts](https://docs.microsoft.com/en-us/azure/devops/pipelines/artifacts/build-artifacts?view=azure-devops&tabs=classic) that can be referenced by Release Pipelines. 
 
-These artifacts are then deployed to an existing Release server. A Release server is an single AWS EC2 Instance web server. It is intended to provide the simplest configuration required to run a QBO3 website, and allow for configuration testing prior to promotion to upstream environments. 
+These artifacts are then deployed to an existing Release server. A Release server is a single AWS EC2 Instance web server. It is intended to provide the simplest configuration required to run a QBO3 website, and allow for configuration testing prior to promotion to upstream environments. 
 
 Additionally, the database attached to the Release server will be updated at this time.
 
