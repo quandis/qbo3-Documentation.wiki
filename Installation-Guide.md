@@ -254,5 +254,3 @@ A given installation may be verified from Design > Specifications, Application >
 ### AWS
 
 For information about hosting, automated deploys, and continuous integration for QBO3 in AWS, please review this [guide](https://github.com/quandis/qbo3-Documentation/wiki/AWS-Installation-Guide).
-
-https://github.com/quandis/qbo3-Documentation/wiki/Installation-Guide:-AWS
