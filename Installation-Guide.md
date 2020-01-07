@@ -250,3 +250,7 @@ A given installation may be verified from Design > Specifications, Application >
 * Ensure `{website}/Config/Setup.ps1` is run to set permission on the web root for error handling and configuration monitoring
   * The `qbo3.Powershell.targets PsSetup` target handles this by calling `MSDeploy runCommand`
 * Ensure `{website}/Config/ConnectionStrings.config` has a valid connection string to a QBO database
+
+### AWS
+
+For information about hosting, automated deploys, and continuous integration for QBO3 in AWS, please review this [guide](https://github.com/quandis/qbo3-Documentation/blob/master/images/AWS_Sample_Deploy_6.png).
