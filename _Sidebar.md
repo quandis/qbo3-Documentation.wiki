@@ -7,6 +7,7 @@
 ***
 **Developer Guide**
 - [Installation](https://github.com/quandis/qbo3-Documentation/wiki/installation-guide)
+- [Installation - AWS](https://github.com/quandis/qbo3-Documentation/wiki/AWS-Installation-Guide)
 - [Patterns](https://github.com/quandis/qbo3-Documentation/wiki/patterns)
 - [Extensions](https://github.com/quandis/qbo3-Documentation/wiki/extensions-api)
 - [Routes](https://github.com/quandis/qbo3-Documentation/wiki/Routes)
@@ -52,3 +53,5 @@
 - [REOs](https://github.com/quandis/qbo3-Documentation/wiki/Reo-Class)
 - [Title](https://github.com/quandis/qbo3-Documentation/wiki/Title-Class)
 - [Valuations](https://github.com/quandis/qbo3-Documentation/wiki/Valuation-Class)
+**Plugins**
+- [Twilio](https://github.com/quandis/qbo3-Documentation/wiki/Extension:-TwilioService)
