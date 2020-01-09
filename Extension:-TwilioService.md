@@ -93,7 +93,13 @@ The SID of the Call Resource to retrieve. This will be stored in the `Message.Me
 
 ## Shared Parameters
 
+### Message Saving
+
 You can choose to save QBO Message objects by using the parameters that follow.
+
+An XML representation will be saved as the `BodyText` property, the Call Resource's SID will be saved under the label property `Message`, and finally, the `status` of the Call Resource will be saved as the Message's `Status`.
+
+If a Message object already exists with a particular Call Resource's SID, the Message found will be updated as opposed to a new Message being created.
 
 __MessageSave:__
 
