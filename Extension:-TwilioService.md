@@ -37,7 +37,7 @@ https://www.twilio.com/docs/voice/api/call-resource#create-a-call-resource
 In order to include these parameters to the TwilioCreateCall IService, besides a few exceptions, pass in the parameter to `TwilioCreateCall` by how the 
 parameter is named in the Twilio documentation above with the desired value. 
 
-Be sure to make note of what is required, and what is optional in the documentation, however to sumarize: 
+Be sure to make note of what is required, and what is optional in the documentation, however to summarize: 
 
 _The 'to' and 'from' parameters are always required._
 
