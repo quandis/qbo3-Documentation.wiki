@@ -76,6 +76,13 @@ When using `twimlBin`, or `twimlUrl` defined as a TwiML Bin, you may pass in ext
 .../Message/Message.ashx/TwilioCreateCall?to=9491112222&from=9492223333&twimlBin=2FEH84af16f2e2655ec3490e91a2994235a5&CustomParameter=12345&CustomParameterTwo=XYZ
 ```
 
+__statusCallbackEvent / recordingStatusCallbackEvent__
+
+For `statusCallbackEvent` and `recordingStatusCallbackEvent`, you may pass multiple values using a comma-delimited list without spaces.
+```
+...statusCallbackEvent=initiated,answered
+```
+
 ## TwilioGetCallDetails
 
 The only parameter used for this service, a Call Resource SID, is as follows.
