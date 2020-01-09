@@ -69,7 +69,7 @@ __sid:__
 
 The SID of the Call Resource to retrieve. This will be stored in the `Message.Message` property in QBO if you choose to save Message objects.
 
-## Shared (Message Saving)
+## Shared Parameters
 
 You can choose to save QBO Message objects by using the parameters that follow.
 
