@@ -9,7 +9,22 @@
 ## Setup
 
 In order to work with this service, you must save a QBO Credential for `https://api.twilio.com/2010-04-01`, using your 
-Twilio account's `KeySid` and `KeySecret`, otherwise the service methods will error.
+Twilio account's `KeySID` and `KeySecret`, otherwise the service methods will error.
+
+Example `ConfigurationEntry`:
+
+```xml
+
+<ConfigurationEntryItem>
+  <ConfigurationEntry>Credential/Twilio</ConfigurationEntry>
+  <Source>Credential.config</Source>
+  <ConfigurationType>qbo.Application.Configuration.CredentialCollection</ConfigurationType>
+  <ConfigurationKey>Twilio</ConfigurationKey>
+  <ConfigurationXml>
+	<Credential UriPrefix="https://api.twilio.com/2010-04-01" AuthType="Basic" Username="AccountSID/KeySID" Password="Password/KeySecret" Domain="" />
+  </ConfigurationXml>
+</ConfigurationEntryItem>
+```
 
 ## TwilioCreateCall
 
