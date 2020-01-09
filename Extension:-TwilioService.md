@@ -1,3 +1,11 @@
+## Introduction
+
+`TwilioService` is an `IService` that allows QBO users to:
+
+* Create Twilio Voice Calls with any parameter available in Twilio Call Resource creation.
+* Retrieve the details of a Twilio Call Resource.
+* Optionally save the details of a call to a QBO Message object when creating or retrieving Call Resources.
+
 ## Setup
 
 In order to work with this service, you must save a QBO Credential for `https://api.twilio.com/2010-04-01`, using your 
