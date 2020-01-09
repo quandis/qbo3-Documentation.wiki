@@ -9,7 +9,7 @@
 ## Setup
 
 In order to work with this service, you must save a QBO Credential for `https://api.twilio.com/2010-04-01`, using your 
-Twilio account's `KeySid` and `KeySecret`, otherwise the default QBO account will be used.
+Twilio account's `KeySid` and `KeySecret`, otherwise the service methods will error.
 
 ## TwilioCreateCall
 
