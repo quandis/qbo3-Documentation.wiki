@@ -1,3 +1,9 @@
+## 2019 Jan 14
+### DeliveryService.config entries to Setup.AttachmentDeliveryService.xml - Breaking Change
+The `USPSCertified` and `AddressTracker` Delivery Services that existed in DeliveryService.config in `qbo3.Attachment` now exist as configuration entries in a setup package contained in `qbo3.AttachmentWeb` named `Setup.AttachmentDeliveryService.xml`.
+
+If your environments utilize these, ensure that this new setup package gets run.
+
 ## 2020 Jan 6
 ### qbo.Message Updates
 
