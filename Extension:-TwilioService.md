@@ -20,6 +20,8 @@ Twilio account's `KeySID` and `KeySecret`, otherwise the service methods will er
 * Username: Your AccountSID/KeySID from Twilio.
 * Password: Your Password/KeySecret from Twilio.
 
+`TwilioService` will now make use of these credentials in its service methods.
+
 ## TwilioCreateCall
 
 You can make use of most parameters available to creating a Call Resource, as defined in the Twilio documentation here:
