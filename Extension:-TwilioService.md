@@ -11,16 +11,31 @@ In order to work with this service, you must save a QBO Credential for `https://
 Twilio account's `KeySID` and `KeySecret`, otherwise the service methods will error.
 
 1. From the `Design` drop down, navigate to `Configuration`.
+
+![Twilio Design Configuration](https://github.com/quandis/qbo3-Documentation/blob/master/images/Twilio.DesignConfiguration.png?raw=true)
+
 2. Click the `Config Entries` tab on the left.
-3. Click on `qbo.Application.Configuration.CredentialCollection` to view and manage the meta-data for credentials presently in the system.
-4. If you need to add a new credential, from the main panel, hit the `+` button, and select New Credential.
-5. Enter the following:
+
+![Twilio Config Entries](https://github.com/quandis/qbo3-Documentation/blob/master/images/Twilio.ConfigEntries.png?raw=true)
+
+3. Click on `qbo.Application.Configuration.CredentialCollection` to populate the main panel with a list of the credentials presently in the system (credential meta-data viewable only). You may also delete them here.
+
+![Twilio Credential Collection](https://github.com/quandis/qbo3-Documentation/blob/master/images/Twilio.CredentialCollection.png?raw=true)
+
+4. To add a new credential, from the main panel, hit the `+` button, and select New Credential.
+
+![Twilio Add Credential](https://github.com/quandis/qbo3-Documentation/blob/master/images/Twilio.AddCredential.png?raw=true)
+
+5. Enter the following and hit `Save`:
+
 * Name: Friendly name for your credential.
 * Uri Prefix: The value for the plugin setting `APIUrl` defaulted to `https://api.twilio.com/2010-04-01`.
 * Username: Your AccountSID/KeySID from Twilio.
 * Password: Your Password/KeySecret from Twilio.
 
-`TwilioService` will now make use of these credentials in its service methods.
+![Twilio Credential Values](https://github.com/quandis/qbo3-Documentation/blob/master/images/Twilio.CredentialValues.png?raw=true)
+
+The credential will now be in the system, and `TwilioService` will now make use of it in its service methods.
 
 ## TwilioCreateCall
 
