@@ -7,24 +7,18 @@
 * Optionally save the details of a call to a QBO Message object when creating or retrieving Call Resources.
 
 ## Setup
-
 In order to work with this service, you must save a QBO Credential for `https://api.twilio.com/2010-04-01`, using your 
 Twilio account's `KeySID` and `KeySecret`, otherwise the service methods will error.
 
-Example `ConfigurationEntry`:
-
-```xml
-
-<ConfigurationEntryItem>
-  <ConfigurationEntry>Credential/Twilio</ConfigurationEntry>
-  <Source>Credential.config</Source>
-  <ConfigurationType>qbo.Application.Configuration.CredentialCollection</ConfigurationType>
-  <ConfigurationKey>Twilio</ConfigurationKey>
-  <ConfigurationXml>
-	<Credential UriPrefix="https://api.twilio.com/2010-04-01" AuthType="Basic" Username="AccountSID/KeySID" Password="Password/KeySecret" Domain="" />
-  </ConfigurationXml>
-</ConfigurationEntryItem>
-```
+1. From the `Design` drop down, navigate to `Configuration`.
+2. Click the `Config Entries` tab on the left.
+3. Click on `qbo.Application.Configuration.CredentialCollection` to view and manage the meta-data for credentials presently in the system.
+4. If you need to add a new credential, from the main panel, hit the `+` button, and select New Credential.
+5. Enter the following:
+* Name: Friendly name for your credential.
+* Uri Prefix: The value for the plugin setting `APIUrl` defaulted to `https://api.twilio.com/2010-04-01`.
+* Username: Your AccountSID/KeySID from Twilio.
+* Password: Your Password/KeySecret from Twilio.
 
 ## TwilioCreateCall
 
