@@ -52,6 +52,24 @@ Add a task to Organization where the OrganizationID=27. The response will includ
 
 > Note that any form parameters not recognized by QBO will be automatically saved to the `ImportForm.XmlData` column as part of an XML fragment.
 
+If you wish to remove `MyCustomField` from the `XmlData`, you call:
+
+```
+ImportForm.ashx/Save?ID=12345
+```
+
+This can present a problem if `ImportForm/Save` is called via an API call where the originating system does not know the existing fields in `XmlData`. To avoid removing fields accidentally from `XmlData`, simply pass a `MergeXmlData` parameters:
+
+```
+ImportForm.ashx/Save?ID=12345&MergeXmlData=1
+```
+
+This will not remove existing `XmlData` fields just because they're missing from the request.
+
+The reason for this behavior is simple: check boxes! When rendering a check box as an HTML form element, a checked check box is passed over the wire, but an unchecked check box is not. In order for check boxes presented in the UI to behavior properly with `XmlData`, QBO assumes that the lack of an element in the request data means that it should be removed.  This is a good assumption for the majority of Task API calls, which are made from the a UI which renders things like check boxes.
+
+Use of the `MergeXmlData` allows third parties to control which behavior they want.
+
 ### Create tasks from spreadsheets
 
 The `TaskEngine` IImportEngine will create task templates and tasks on demand. For example, importing a spreadsheet using the `TaskEngine` like this:
