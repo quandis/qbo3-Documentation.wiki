@@ -181,14 +181,14 @@ Message/Send?Subject=Hello World!&To=9494689534@twilio.com&Provider=SMS
 
 > Note: that the Message module requires that From, To, Cc, and Bcc address be formatted as email addresses. The Twilio plugin simply strips the phone from from the front of the email address.
 
-Similarly, you can SMS any Twilio number that posts messages to `Message/Twilio.ashx/SMSReceive`, and a `Message` will be added to the `Message` table containing the SMS message.
+Similarly, you can SMS any Twilio number that posts messages to `Message/Twilio.ashx/ReceiveSMS`, and a `Message` will be added to the `Message` table containing the SMS message.
 
 ### SMS Configuration
 
 To SMS-enable a QBO 3 system via Twilio:
 
 * Create an account on Twilio
-  * Configure at least one number to post messages to `Message/Twilio.ashx/SMSReceive`
+  * Configure at least one number to post messages to `Message/Twilio.ashx/ReceiveSMS`
 * From the QBO 3 system:
   * create a `MailOutbound` configuration entry pointing to `Twilio` (example below)
   * create a `Credential` using the Twilio `AccountSid` and `AuthToken`
