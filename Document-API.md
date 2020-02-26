@@ -342,7 +342,10 @@ Attachment/Save?ID={ID}&{Output parameters from the Matrix/Lookup}
 
 ### Text Extraction
 
-The `qbo.Score.TextParsingEngine` can extract text from OCR data. Give a document type (e.g. a Mortgage Note):
+The `qbo.Score.TextParsingEngine` can extract text from OCR data. 
+> `OCR` generally stores the results in `Attachment.Description`.
+
+Given a document type (e.g. a Mortgage Note):
 
 * Create a `ScoreTemplate` that used the `TextParsingEngine`, and applies to an `Attachment`
 * For each data point to be extracted, create a `ScoreItem`, with the `Prompt` field specifying the pattern of text to be extracted
@@ -365,7 +368,12 @@ Create items:
 |Borrower|String|Mortgage is issued to {Value}, known as the mortgagor.|
 |Insurance|Boolean|PMI Required: {Value}|
 
-The engine will look for the `Prompt` string of text, where the `{Value}` can be any string matching the item's value type. For example, given the prompt:
+The engine will look for the `Prompt` string of text, where the `{Value}` can be any string matching the item's value type.
+
+To match new lines/carriage returns that may be in `Attachment.Description` as the result of the OCR process, include `{Newline}` in your pattern in `Prompt`.  You can determine where these may be by viewing the value of `Attachment.Description` from the Attachment's summary page.
+> Important: If viewing `Attachment.Description` from a database management tool, or from somewhere else, the new lines/carriage returns inserted from OCR may be converted to spaces, giving the wrong impression on how to set up your `Prompt` pattern to match correctly!
+
+For example, given the prompt:
 
 > I promise to pay U.S. ${Value} (this amount is called 'Principle')
 
@@ -380,10 +388,6 @@ the following results would be obtained:
   * note the `Prompt` expects a $ before `{Value}`, and this string does not contain the $
   * you can omit $ from money expressions; the engine is smart enough to equate 350,500.25 with $350,500.25
   * a better prompt would be "I promise to pay U.S. {Value} (this amount is called 'Principle')"
-
-
-To match new lines/carriage returns that may be in `Attachment.Description` as the result of the OCR process, include `{Newline}` in your pattern in `Prompt`.  You can determine where these may be by viewing the value of `Attachment.Description` from the Attachment's summary page.
-> Important: If viewing `Attachment.Description` from a database management tool, or from somewhere else, the new lines/carriage returns inserted from OCR may be converted to spaces, giving the wrong impression on how to set up your `Prompt` pattern to match correctly!
 
 The following regular expressions are used to parse this data:
 
