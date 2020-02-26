@@ -371,7 +371,7 @@ Create items:
 The engine will look for the `Prompt` string of text, where the `{Value}` can be any string matching the item's value type.
 
 To match new lines/carriage returns that may be in `Attachment.Description` as the result of the OCR process, include `{Newline}` in your pattern in `Prompt`.  You can determine where these may be by viewing the value of `Attachment.Description` from the Attachment's summary page.
-> Important: If viewing `Attachment.Description` from a database management tool, or from somewhere else, the new lines/carriage returns inserted from OCR may be converted to spaces, giving the wrong impression on how to set up your `Prompt` pattern to match correctly!
+> Important: If viewing `Attachment.Description` from a database management tool, or from somewhere else, the new lines/carriage returns _actually present in the value_  may look like spaces instead, giving the wrong impression on how to set up your `Prompt` pattern to match correctly!
 
 For example, given the prompt:
 
