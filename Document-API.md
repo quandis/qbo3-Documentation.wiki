@@ -381,13 +381,16 @@ the following results would be obtained:
   * you can omit $ from money expressions; the engine is smart enough to equate 350,500.25 with $350,500.25
   * a better prompt would be "I promise to pay U.S. {Value} (this amount is called 'Principle')"
 
+
+To match new lines/carriage returns that may be in `Attachment.Description` as the result of the OCR process, include `{Newline}` in your pattern in `Prompt`.  You can determine where these may be by viewing the value of `Attachment.Description` from the Attachment's summary page.
+
 The following regular expressions are used to parse this data:
 
 * money: `(\s)*(\${0,1})(\d+|\d{1,3}(,\d{3})*)(\.\d+)(\s)*`
 * float: `(\s)*(\d+|\d{1,3}(,\d{3})*)(\.\d+)(\s)*`
 * date: `(\s)*(\d{1,2})[/-](\d{1,2})[/-](\d{2,4})(\s)*`
 * boolean: `(\s)*(true|false|1|0|yes|no|y|n)(\s)*`
-* string: `(.)*`
+* string: `(.*?)`
 
 You can test these expressions against text using a [regex website](https://www.regexpal.com/).
 
