@@ -12,7 +12,7 @@
 ### Twilio Account Credential
 
 In order to work with this service, you must save a QBO Credential for `https://api.twilio.com/2010-04-01`, using your 
-Twilio account's `KeySID` and `KeySecret`, otherwise the service methods will error.
+Twilio account's Account SID and Auth Token, otherwise the service methods will error.
 
 1. From the `Design` drop down, navigate to `Configuration`.
 
@@ -34,8 +34,8 @@ Twilio account's `KeySID` and `KeySecret`, otherwise the service methods will er
 
 * Name: Friendly name for your credential.
 * Uri Prefix: The value for the plugin setting `APIUrl` defaulted to `https://api.twilio.com/2010-04-01`.
-* Username: Your AccountSID/KeySID from Twilio.
-* Password: Your Password/KeySecret from Twilio.
+* Username: Your AccountSID from Twilio.
+* Password: Your Auth Token from Twilio.
 
 ![Twilio Credential Values](https://github.com/quandis/qbo3-Documentation/blob/master/images/Twilio.CredentialValues.png?raw=true)
 
