@@ -55,4 +55,4 @@
 - [Valuations](https://github.com/quandis/qbo3-Documentation/wiki/Valuation-Class)
 ***
 **Plugins**
-- [Twilio](https://github.com/quandis/qbo3-Documentation/wiki/Extension:-TwilioService)
+- [Twilio](https://github.com/quandis/qbo3-Documentation/wiki/Extension:-Twilio)
