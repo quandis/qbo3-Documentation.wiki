@@ -37,8 +37,6 @@ Twilio account's Account SID and Auth Token, otherwise the service methods will 
 * Username: Your AccountSID from Twilio.
 * Password: Your Auth Token from Twilio.
 
-![Twilio Credential Values](https://github.com/quandis/qbo3-Documentation/blob/master/images/Twilio.CredentialValues.png?raw=true)
-
 The credential will now be in the system, and `TwilioService` will now make use of it in its service methods.
 
 ### Receiving Faxes
@@ -75,7 +73,9 @@ parameter is named in the Twilio documentation above with the desired value.
 
 Be sure to make note of what is required, and what is optional in the documentation, however to summarize: 
 
-_The 'to' and 'from' parameters are always required._
+_The 'to' parameter is always required._
+
+_'from' is required if a `DefaultFromNumber` is not specified in the Twilio plugin Settings._
 
 _One of 'twimlBin' (extra parameter we offer), 'applicationSid', 'twimlUrl' (or url from documentation), or 'twiml' parameters is required._
 > If more than one of these are provided, the first one found is used and the rest are ignored, in this order.
