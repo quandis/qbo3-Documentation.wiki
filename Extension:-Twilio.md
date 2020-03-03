@@ -26,7 +26,7 @@ Insert a QBO Credential using the qbo3.Twilio Setup guide:
 
 Hit Save to save your credential in the system.
 
-You must now insert your Account SID in the plugin settings to complete the linking of your account with QBO. This is found in Twilio's Console dashboard under Project Info.
+You must now insert your Account SID in the plugin settings to complete the linking of your account with QBO. This is found in Twilio's Console dashboard under `Project Name`.
 
 > Your Auth Token is not required.
 
