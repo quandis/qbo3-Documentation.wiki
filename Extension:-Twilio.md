@@ -22,7 +22,7 @@ Insert a QBO Credential using the qbo3.Twilio Setup guide:
 
 Hit Save to save your credential in the system.
 
-Pic Here
+![Twilio Credential](https://github.com/quandis/qbo3-Documentation/blob/master/images/Twilio.Credential.png?raw=true)
 
 You must now insert your Account SID in the plugin settings to complete the linking of your account with QBO. This is found in Twilio's Console dashboard under Project Info.
 
@@ -31,6 +31,8 @@ You must now insert your Account SID in the plugin settings to complete the link
 [Twilio Console](https://www.twilio.com/console)
 
 Insert your Account SID into QBO using the Settings tab of the qbo3.Twilio Setup screen. Click the `AccountSID` setting, and insert the value found in Twilio's Console and hit Save.
+
+![Twilio AccountSID](https://github.com/quandis/qbo3-Documentation/blob/master/images/Twilio.AccountSID.png?raw=true)
 
 You have now linked your Twilio account to QBO and can start utilizing the plugin. For receiving incoming faxes, more setup is required.
 
