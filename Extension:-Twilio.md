@@ -1,6 +1,6 @@
 ## Introduction
 
-`qbo3.Twilio` is a plugin that allows users to:
+The `qbo3.Twilio` plugin allows users to utilize Twilio Voice, Fax and SMS within QBO. Features include:
 
 * Launch Twilio Voice Calls with any parameter available when creating Twilio Calls.
 * Retrieve the details of a Twilio Call.
