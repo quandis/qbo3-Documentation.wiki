@@ -63,7 +63,7 @@ _One of 'twimlBin' (extra parameter we offer), 'applicationSid', 'twimlUrl' (or 
 
 __twimlBin:__
 
-This is an extra parameter that `TwilioCreateCall` offers, that allows you to simply provide the SID for a TwimlBin, as opposed to the full `twimlUrl`.
+This is an extra parameter that `TwilioCreateCall` offers, that allows you to simply provide the SID for a TwimlBin, as opposed to the full `twimlUrl`. The TwiML Bin SID would come after /twiml/ such as in https://handler.twilio.com/twiml/EH84af16f2e2655ec3490e91a2994235a5 and is also available to copy near the top of the screen when viewing a TwiML Bin script.
 
 __twimlUrl(url):__
 
@@ -161,7 +161,7 @@ Example TwiML Bin configured correctly to forward faxes to QBO:
 </Response>
 ```
 
-### Fax Receiving Settings
+## Fax Receiving Settings
 
 There are a number of `qbo3.Twilio` Settings that you may alter in order to adjust the behavior when receiving a fax.
 
