@@ -8,6 +8,8 @@
 * An endpoint to forward inbound faxes to, in order to save them as QBO Attachment documents.
 * Ability to launch any QBO Method Signature when faxes are saved, such as starting a Workflow to identify and parse the document.
 
+***
+
 ## Twilio Plugin Basic Setup
 
 In order to work with this plugin, you must create a Standard Twilio API Key to link QBO to your Twilio account.
@@ -36,6 +38,8 @@ Insert your Account SID into QBO using the Settings tab of the qbo3.Twilio Setup
 
 You have now linked your Twilio account to QBO and can start utilizing the plugin. For receiving incoming faxes, more setup is required.
 
+***
+
 ## TwilioCreateCall
 >.../Message/Message.ashx/TwilioCreateCall?...
 
@@ -52,11 +56,11 @@ parameter is named in the Twilio documentation above with the desired value, res
 
 Be sure to make note of what is required, and what is optional in the documentation, however to summarize: 
 
-_The 'to' parameter is always required._
+1. _The 'to' parameter is always required._
 
-_'from' is required if a `DefaultFromNumber` is not specified in the Twilio plugin Settings._
+2. _'from' is required if a `DefaultFromNumber` is not specified in the Twilio plugin Settings._
 
-_One of 'twimlBin' (extra parameter we offer), 'applicationSid', 'twimlUrl' (or url from documentation), or 'twiml' parameters is required._
+3. _One of 'twimlBin' (extra parameter we offer), 'applicationSid', 'twimlUrl' (or url from documentation), or 'twiml' parameters is required._
 > If more than one of these are provided, the first one found is used and the rest are ignored, in this order.
 
 ### Parameter Notes:
@@ -135,6 +139,18 @@ __MessageTemplate:__
 
 The name of the MessageTemplate to bind the Message to.
 
+## Plugin Call Settings
+
+__DefaultFromNumber:__
+
+The default number to use when creating calls as the `from` parameter. If this is blank, `from` is always required.
+
+__DefaultMethod:__
+
+The default HTTP method to use when accessing the final URL used when utilizing `twimlBin` or `twimlUrl`, in place of `method`.
+
+***
+
 ## Receiving Faxes
 >.../Message/Twilio.ashx/ReceiveFax?...
 
@@ -161,7 +177,7 @@ Example TwiML Bin configured correctly to forward faxes to QBO:
 </Response>
 ```
 
-## Fax Receiving Settings
+## Plugin Fax Receiving Settings
 
 There are a number of `qbo3.Twilio` Settings that you may alter in order to adjust the behavior when receiving a fax.
 
