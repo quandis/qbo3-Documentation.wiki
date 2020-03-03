@@ -109,6 +109,26 @@ Similar caveat to the one above.  It is best to find the exact IPs that your tea
   - for Person select the Person you want to provide access via the drop down
   - Ensure that the Exclude checkbox is unchecked
 
+### API Management of Users, Roles, Membership and Permissions
+
+As with every QBO module, users, roles and permissions can be managed via API calls. Relevant endpoints include:
+
+|Endpoint|Description|
+|-|-|
+|`GET api/person/search`|Retrieve the first page of users.|
+|`PUT api/person`|Create a new user.|
+|`POST api/person/{id}`|Update user matching {id}.|
+|`GET api/person/{id}`|Get account details for user matching {id}.|
+|`PUT api/systemrole`|Create a new role.|
+|`POST api/systemrole/{id}`|Update role matching {id.}.|
+|`GET api/systemrole/{id}`|Get role details for role matching {id}.|
+|`PUT api/systemmember`|Add a user to a role.|
+|`DELETE api/systemmember/{id}`|Delete a user's membership in a role.|
+|`PUT api/systempermission`|Grant permission to a role.|
+|`DELETE api/systempermission/{id}`|Remove a permission from a role.|
+
+> Each of these calls requires [QBO authentication](/quandis/qbo3-Documentation/wiki/api-overview#authentication) and [filtering](/quandis/qbo3-Documentation/wiki/api-overview). 
+
 ### Extranet Security
 
 Granting access to specific rows of data is referred to as "Extranet Security". Extranet security enabling clients, vendors, and other business partners to log into the same web site, but see different rows of data. For example, the organization assigned to manage a Process should see their processes only, and should not be able to see processes assigned to other organizations.
