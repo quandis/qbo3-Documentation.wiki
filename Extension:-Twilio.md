@@ -39,14 +39,16 @@ You have now linked your Twilio account to QBO and can start utilizing the plugi
 ## TwilioCreateCall
 >.../Message/Message.ashx/TwilioCreateCall?...
 
-You can make use of most parameters available to creating a Call Resource, as defined in the Twilio documentation here:
+Launch a new Twilio Voice call.
 
-https://www.twilio.com/docs/voice/api/call-resource#create-a-call-resource
+You can make use of most parameters available to creating a Call, as defined in the Twilio documentation here:
+
+[Create a Call](https://www.twilio.com/docs/voice/api/call-resource#create-a-call-resource)
 
 >Important: Ensure you click C# in the code example in order to get the correct version of the names of the parameters in the main page. These parameters all start with lowercase, where the usual QBO standard is to start with uppercase, which may make it easier to distinguish between the two.
 
-In order to include these parameters to the TwilioCreateCall IService, besides a few exceptions, pass in the parameter to `TwilioCreateCall` by how the 
-parameter is named in the Twilio documentation above with the desired value. 
+In order to include these parameters with `TwilioCreateCall`, besides a few exceptions, pass the parameter while calling `TwilioCreateCall` by how the 
+parameter is named in the Twilio documentation above with the desired value, respecting casing (record=true, not Record=true). 
 
 Be sure to make note of what is required, and what is optional in the documentation, however to summarize: 
 
@@ -99,33 +101,13 @@ For `statusCallbackEvent` and `recordingStatusCallbackEvent`, you may pass multi
 ## TwilioGetCallDetails
 >.../Message/Message.ashx/TwilioGetCallDetails?...
 
+Retrieves the metadata details of a Call, given a `Call SID`.
+
 The only parameter used for this service, a Call Resource SID, is as follows.
 
 __sid:__
 
 The SID of the Call Resource to retrieve. This will be stored in the `Message.Message` property in QBO if you choose to save Message objects.
-
-## ReceiveFax
-
-You may receive faxes and save them as `Attachment` objects by pointing a Twilio fax number to send faxes to `ReceiveFax` after the setup described earlier in this page is completed.
-
-There are a number of `qbo3.Twilio` Settings that you may alter in order to adjust the behavior when receiving a fax.
-
-__IncomingFaxTemplate:__
-
-You may provide a name of an `AttachmentTemplate` here to assign as the parent of new saved fax `Attachment` objects.
-
-__IncomingFaxPathURL:__
-
-You may change the default `PathURL` value given to new fax `Attachment` objects, which defaults to `TwilioFaxes/{FileName}`. Using `{FileName}` is recommended in order to ensure `PathURL` values are unique.
-
-__IncomingFaxMethodSignature__:
-
-You may provide a standard QBO method signature here, in the form of `Module/Method?Paramters=SomeValue`. Utilizing `{AttachmentID}` is recommended to utilize the new fax `Attachment`.  For example, if you wanted to launch a Workflow with each incoming fax, you could define this as `Decision/Save?Template=Process Twilio Fax&Object=Attachment&ObjectID={AttachmentID}`. The `TwilioCallback` role must either have all permissions for this method, or simply the permissions to queue the method into an elevated security/administrator queue.
-
-__IncomingFaxQueue__:
-
-If `IncomingFaxMethodSignature` is defined, you may specify which queue to use here. If not defined, the default qbo queue will be used instead.  You may specify an administrator queue here, but ensure the `TwilioCallback` role has permissions to push items to this queue.
 
 ## Shared Call Parameters
 
@@ -153,7 +135,12 @@ __MessageTemplate:__
 
 The name of the MessageTemplate to bind the Message to.
 
-### Receiving Faxes
+## Receiving Faxes
+>.../Message/Twilio.ashx/ReceiveFax?...
+
+You may receive faxes and save them as `Attachment` objects by pointing a Twilio fax number to forward incoming faxes to the `ReceiveFax` endpoint after the following setup is completed.
+
+### Setup for Receiving Faxes
 
 In order to receive faxes redirected from your Twilio fax number with `ReceiveFax`, you must configure your QBO environment properly in a few different areas.
 
@@ -173,3 +160,24 @@ Example TwiML Bin configured correctly to forward faxes to QBO:
   <Receive mediaType="application/pdf" storeMedia="false" action="https://TwilioCallback%40Quandis.com:ABC123%24@devqmp.quandis.net/Message/Twilio.ashx/ReceiveFax"/>
 </Response>
 ```
+
+### Fax Receiving Settings
+
+There are a number of `qbo3.Twilio` Settings that you may alter in order to adjust the behavior when receiving a fax.
+
+__IncomingFaxTemplate:__
+
+You may provide a name of an `AttachmentTemplate` here to assign as the parent of new saved fax `Attachment` objects.
+
+__IncomingFaxPathURL:__
+
+You may change the default `PathURL` value given to new fax `Attachment` objects, which defaults to `TwilioFaxes/{FileName}`. Using `{FileName}` is recommended in order to ensure `PathURL` values are unique.
+
+__IncomingFaxMethodSignature__:
+
+You may provide a standard QBO method signature here, in the form of `Module/Method?Paramters=SomeValue`. Utilizing `{AttachmentID}` is recommended to utilize the new fax `Attachment`.  For example, if you wanted to launch a Workflow with each incoming fax, you could define this as `Decision/Save?Template=Process Twilio Fax&Object=Attachment&ObjectID={AttachmentID}`. The `TwilioCallback` role must either have all permissions for this method, or simply the permissions to queue the method into an elevated security/administrator queue.
+
+__IncomingFaxQueue__:
+
+If `IncomingFaxMethodSignature` is defined, you may specify which queue to use here. If not defined, the default qbo queue will be used instead.  You may specify an administrator queue here, but ensure the `TwilioCallback` role has permissions to push items to this queue.
+
