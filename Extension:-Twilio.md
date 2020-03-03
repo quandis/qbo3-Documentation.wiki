@@ -16,13 +16,13 @@ In order to work with this plugin, you must create a Standard Twilio API Key to 
 
 Insert a QBO Credential using the qbo3.Twilio Setup guide:
 
+![Twilio Credential](https://github.com/quandis/qbo3-Documentation/blob/master/images/Twilio.Credential.png?raw=true)
+
 * Uri Prefix (Advanced): The value for the plugin setting `APIUrl` defaulted to `https://api.twilio.com/2010-04-01`.
 * Username: Your API Key's `KeySID` from Twilio.
 * Password: Your API Key's `KeySecret` from Twilio.
 
 Hit Save to save your credential in the system.
-
-![Twilio Credential](https://github.com/quandis/qbo3-Documentation/blob/master/images/Twilio.Credential.png?raw=true)
 
 You must now insert your Account SID in the plugin settings to complete the linking of your account with QBO. This is found in Twilio's Console dashboard under Project Info.
 
