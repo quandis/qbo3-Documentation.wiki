@@ -14,7 +14,7 @@ The `qbo3.Twilio` plugin allows users to utilize Twilio Voice, Fax and SMS withi
 
 In order to work with this plugin, you must create a Standard Twilio API Key to link QBO to your Twilio account.
 
-[Twilio Account and Key Management](https://www.twilio.com/docs/iam/pkcv/account-and-key-management-api-keys)
+[Twilio API Keys](https://www.twilio.com/console/project/api-keys)
 
 Insert a QBO Credential using the qbo3.Twilio Setup guide:
 
