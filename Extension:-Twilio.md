@@ -139,7 +139,7 @@ __MessageTemplate:__
 
 The name of the MessageTemplate to bind the Message to.
 
-## Plugin Call Settings
+## Call Settings
 
 __DefaultFromNumber:__
 
@@ -177,7 +177,7 @@ Example TwiML Bin configured correctly to forward faxes to QBO:
 </Response>
 ```
 
-## Plugin Fax Receiving Settings
+## Fax Receiving Settings
 
 There are a number of `qbo3.Twilio` Settings that you may alter in order to adjust the behavior when receiving a fax.
 
