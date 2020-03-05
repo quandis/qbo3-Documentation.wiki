@@ -40,6 +40,54 @@ You have now linked your Twilio account to QBO and can start utilizing the plugi
 
 ***
 
+## Twilio Plugin Settings
+
+qbo3.Twilio's Setup screen contains a tab for different settings that can be customized as needed to change the behavior of the plugin.
+
+![Twilio Settings](https://github.com/quandis/qbo3-Documentation/blob/master/images/Twilio.Settings.png?raw=true)
+
+### Standard Settings
+
+__AccountSID:__
+
+The `Account SID` associated with the Twilio account to use for the plugin, as described in the setup section earlier in this document.  This is always required for the plugin, and must be the account that owns the key for the QBO Credential.
+
+__APIUrl:__
+
+(Advanced) The API Url to use for the plugin, which must correlate to the `URI Prefix` used for the QBO Credential.
+
+### Call Settings
+
+__DefaultFromNumber:__
+
+The default number to use when creating calls as the `from` parameter. If this is blank, `from` is always required.
+
+__DefaultMethod:__
+
+The default HTTP method to use when accessing the final URL used when utilizing `twimlBin` or `twimlUrl`, in place of `method`.
+
+### Fax Receiving Settings
+
+There are a number of `qbo3.Twilio` Settings that you may alter in order to adjust the behavior when receiving a fax.
+
+__IncomingFaxTemplate:__
+
+You may provide a name of an `AttachmentTemplate` here to assign as the parent of new saved fax `Attachment` objects.
+
+__IncomingFaxPathURL:__
+
+You may change the default `PathURL` value given to new fax `Attachment` objects, which defaults to `TwilioFaxes/{FileName}`. Using `{FileName}` is recommended in order to ensure `PathURL` values are unique.
+
+__IncomingFaxMethodSignature__:
+
+You may provide a standard QBO method signature here, in the form of `Module/Method?Paramters=SomeValue`. Utilizing `{AttachmentID}` is recommended to utilize the new fax `Attachment`.  For example, if you wanted to launch a Workflow with each incoming fax, you could define this as `Decision/Save?Template=Process Twilio Fax&Object=Attachment&ObjectID={AttachmentID}`. The `TwilioCallback` role must either have all permissions for this method, or simply the permissions to queue the method into an elevated security/administrator queue.
+
+__IncomingFaxQueue__:
+
+If `IncomingFaxMethodSignature` is defined, you may specify which queue to use here. If not defined, the default qbo queue will be used instead.  You may specify an administrator queue here, but ensure the `TwilioCallback` role has permissions to push items to this queue.
+
+***
+
 ## TwilioCreateCall
 >.../Message/Message.ashx/TwilioCreateCall?...
 
@@ -139,16 +187,6 @@ __MessageTemplate:__
 
 The name of the MessageTemplate to bind the Message to.
 
-## Call Settings
-
-__DefaultFromNumber:__
-
-The default number to use when creating calls as the `from` parameter. If this is blank, `from` is always required.
-
-__DefaultMethod:__
-
-The default HTTP method to use when accessing the final URL used when utilizing `twimlBin` or `twimlUrl`, in place of `method`.
-
 ***
 
 ## Receiving Faxes
@@ -176,24 +214,3 @@ Example TwiML Bin configured correctly to forward faxes to QBO:
   <Receive mediaType="application/pdf" storeMedia="false" action="https://TwilioCallback%40Quandis.com:ABC123%24@devqmp.quandis.net/Message/Twilio.ashx/ReceiveFax"/>
 </Response>
 ```
-
-## Fax Receiving Settings
-
-There are a number of `qbo3.Twilio` Settings that you may alter in order to adjust the behavior when receiving a fax.
-
-__IncomingFaxTemplate:__
-
-You may provide a name of an `AttachmentTemplate` here to assign as the parent of new saved fax `Attachment` objects.
-
-__IncomingFaxPathURL:__
-
-You may change the default `PathURL` value given to new fax `Attachment` objects, which defaults to `TwilioFaxes/{FileName}`. Using `{FileName}` is recommended in order to ensure `PathURL` values are unique.
-
-__IncomingFaxMethodSignature__:
-
-You may provide a standard QBO method signature here, in the form of `Module/Method?Paramters=SomeValue`. Utilizing `{AttachmentID}` is recommended to utilize the new fax `Attachment`.  For example, if you wanted to launch a Workflow with each incoming fax, you could define this as `Decision/Save?Template=Process Twilio Fax&Object=Attachment&ObjectID={AttachmentID}`. The `TwilioCallback` role must either have all permissions for this method, or simply the permissions to queue the method into an elevated security/administrator queue.
-
-__IncomingFaxQueue__:
-
-If `IncomingFaxMethodSignature` is defined, you may specify which queue to use here. If not defined, the default qbo queue will be used instead.  You may specify an administrator queue here, but ensure the `TwilioCallback` role has permissions to push items to this queue.
-
