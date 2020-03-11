@@ -16,6 +16,10 @@ Ensure that IIS's configuration is set so that App Pool's Windows user identity 
 ```
 (Reference [this post](https://stackoverflow.com/questions/9490107/iis-7-5-application-pool-uses-wrong-appdata-for-custom-user-as-identity).)
 
-Add needed feeds by adding a new `ObjectType` with `ObjectType.ObjectType` and `ObjectType.Description` set to the `.../v3/index.json` URL of the feed, `ObjectType.Object` set to `SystemDefault.NuGet` and `ObjectType.Label` set to a friendly name for the feed for UI purposes.
+Add feeds to the NuGet Package Search UI by adding a new `ObjectType` with:
+*  `ObjectType.ObjectType` set as  `.../v3/index.json` URL of the feed
+*  `ObjectType.Description` set as `.../v3/index.json` URL of the feed
+*  `ObjectType.Object` set as `SystemDefault.NuGet`
+*  `ObjectType.Label` set to a friendly name for the feed for UI purposes
 
 ***
