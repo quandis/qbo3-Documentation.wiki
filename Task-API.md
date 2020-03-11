@@ -109,26 +109,32 @@ When a form is created (by a user, by a workflow, or by an API call), a work ite
 
 The Worklist dashboard includes a view of tasks by Worklist, Team, or Person, with columns for:
 
--Items: total number of items assigned to a worklist, team or person
--Queued: items that are queued to be done, but no one has started working on
--Started: items that someone has started working on, but not yet completed
--Skipped: items that someone started working on, but not yet completed, and has been 'delayed' as they work on other items
--Completed: items that have been completed
--Cancelled: items that have been cancelled
+|Column|Description|
+|-|-|
+|Items|Total number of items assigned to a worklist, team or person.|
+|Queued|Items that are queued to be done, but no one has started working on.|
+|Started|Items that someone has started working on, but not yet completed.|
+|Skipped|Items that someone started working on, but not yet completed, and has been 'delayed' as they work on other items.|
+|Completed|Items that have been completed.|
+|Cancelled|items that have been cancelled.|
 
 The worklist detail panel includes filters for:
 
--All: (no filter) show all work items
--Cancelled: show cancelled work items
--Completed: show completed work items
--Pending: show queued, started and skipped work items (there's still stuff to be done!)
+|Filter|Description|
+|-|-|
+|All|Show all work items (no filter).|
+|Cancelled|Show cancelled work items.|
+|Completed|Show completed work items.|
+|Pending|Show queued, started and skipped work items (there's still stuff to be done!).|
 
 The Performance tab breaks down 'inflows' and 'outflows' for worklists, teams or people over time by measuring:
 
--Starting: number of pending work items when the time period started
--Queued: number of work items added during the time period
--Completed: number of work items completed during time period
--Ending: number of pending work items when the time period ended
+|Field|Description|
+|-|-|
+|Starting|Number of pending work items when the time period started.|
+|Queued|Number of work items added during the time period.|
+|Completed|Number of work items completed during time period.|
+|Ending|Number of pending work items when the time period ended.|
 
 ### Assigning Work
 
