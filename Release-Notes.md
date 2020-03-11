@@ -1,4 +1,3 @@
-IncludeIServiceOperationAsLoggingCategory
 ## 2020 Mar 10
 ### qbo.Application IService Logging - Feature Switch
 `IncludeIServiceOperationAsLoggingCategory` now exists as an Application setting in `qbo.Application` that determines whether or not to add the operation/name of the IService as a category when logging after invoking the service. This is turned off by default, and allows easier control over IService logging as opposed to setting listeners for each of the different IService operations in a system.
