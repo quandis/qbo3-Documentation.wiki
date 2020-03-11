@@ -1,4 +1,9 @@
-## 2019 Jan 14
+IncludeIServiceOperationAsLoggingCategory
+## 2020 Mar 10
+### qbo.Application IService Logging - Feature Switch
+`IncludeIServiceOperationAsLoggingCategory` now exists as an Application setting in `qbo.Application` that determines whether or not to add the operation/name of the IService as a category when logging after invoking the service. This is turned off by default, and allows easier control over IService logging as opposed to setting listeners for each of the different IService operations in a system.
+
+## 2020 Jan 14
 ### DeliveryService.config entries to Setup.AttachmentDeliveryService.xml - Breaking Change
 The `USPSCertified` and `AddressTracker` Delivery Services that existed in `DeliveryService.config` within `qbo3.Attachment` now exist as configuration entries in a setup package contained in `qbo3.AttachmentWeb` named `Setup.AttachmentDeliveryService.xml`.
 
