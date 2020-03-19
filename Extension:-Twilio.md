@@ -222,7 +222,7 @@ The name of the MessageTemplate to bind the Message to.
 
 ***
 
-## Twilio.Message - ReceiveFax
+## Twilio.Attachment - ReceiveFax
 >.../Message/Twilio.ashx/ReceiveFax?...
 
 You may receive faxes and save them as `Attachment` objects by pointing a Twilio fax number to forward incoming faxes to the `ReceiveFax` endpoint after the steps in the "Setting Up Twilio.Attachment" section are completed. This endpoint is designed to be used by Twilio's automation, and will not function properly otherwise.
