@@ -12,7 +12,7 @@ The `qbo3.Twilio.Message` and `qbo3.Twilio.Attachment` plugins allow users to ut
 
 ## Plugin Setup
 
-### Setting Up Twilio.Attachment
+### Setting Up Twilio.Message
 
 In order to work with this plugin, you must create a Standard Twilio API Key to link QBO to your Twilio account.
 
