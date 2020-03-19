@@ -1,6 +1,6 @@
 ## Introduction
 
-The `qbo3.Twilio` plugin allows users to utilize Twilio Voice, Fax and SMS within QBO. Features include:
+The `qbo3.Twilio.Message` and `qbo3.Twilio.Attachment` plugins allow users to utilize Twilio Voice, SMS and Fax within QBO. Features include:
 
 * Launch Twilio Voice Calls with any parameter available when creating Twilio Calls.
 * Retrieve the details of a Twilio Call.
@@ -10,13 +10,15 @@ The `qbo3.Twilio` plugin allows users to utilize Twilio Voice, Fax and SMS withi
 
 ***
 
-## Twilio Plugin Basic Setup
+## Plugin Setup
+
+### Setting Up Twilio.Attachment
 
 In order to work with this plugin, you must create a Standard Twilio API Key to link QBO to your Twilio account.
 
 [Twilio API Keys](https://www.twilio.com/console/project/api-keys)
 
-Insert a QBO Credential using the qbo3.Twilio Setup guide:
+Insert a QBO Credential using the qbo3.Twilio.Message Setup guide:
 
 ![Twilio Credential](https://github.com/quandis/qbo3-Documentation/blob/master/images/Twilio.Credential.png?raw=true)
 
@@ -32,31 +34,50 @@ You must now insert your Account SID in the plugin settings to complete the link
 
 [Twilio Console](https://www.twilio.com/console)
 
-Insert your Account SID into QBO using the Settings tab of the qbo3.Twilio Setup screen. Click the `AccountSID` setting, and insert the value found in Twilio's Console and hit Save.
+Insert your Account SID into QBO using the Settings tab of the qbo3.Twilio.Message Setup screen. Click the `AccountSID` setting, and insert the value found in Twilio's Console and hit Save.
 
 ![Twilio AccountSID](https://github.com/quandis/qbo3-Documentation/blob/master/images/Twilio.AccountSID.png?raw=true)
 
-You have now linked your Twilio account to QBO and can start utilizing the plugin. For receiving incoming faxes, more setup is required.
+You have now linked your Twilio account to QBO and can start utilizing the plugin.
+
+### Setting Up Twilio.Attachment
+
+In order to receive faxes redirected from your Twilio fax number with `ReceiveFax`, you must configure your QBO environment properly in a few different areas.
+
+1. You must allow Twilio's automation to access the QBO environment using Basic Authentication.  You can do this by adding the `TwilioProxy` user-agent prefix to the `qbo.Security.Properties.Settings.BasicAuthenticationUserAgents` setting, using the bottom most panel on any `Security` module `/Config` page. E.g. `Gecko/ /21.0;Amazon Simple Notification Service Agent;LogicMonitor;LLC;TwilioProxy`
+>Be careful not to leave a trailing `;` character in this setting.
+
+2. Installing the `qbo3.Twilio` plugin normally includes a `Person` user named `TwilioCallback@quandis.com` to act as the user for Twilio's automation. This `Person` also comes tied to a `Role` named `TwilioCallback` with basic permissions to process faxes. Give this user a password by determining the PersonID assigned to `TwilioCallback@quandis.com` and calling `.../Security/Person.ashx/SetPassword?PersonID={PersonID Here}&Password={xyz}`. Save this password for later steps.
+> You may discover the PersonID of `TwilioCallback@quandis.com` by hovering your cursor over the account in the main User Accounts page and looking at what url it points to.  Ensure that your password is URL encoded if it contains any special characters.
+
+3. Your Twilio account must contain a fax number, that is configured to run a TwiML Bin script when `A FAX COMES IN`.  Create a TwiML Bin that redirects incoming faxes as a POST request to the `Message/Twilio.ashx/ReceiveFax` endpoint of your QBO system.  Include the `TwilioCallback@quandis.com` user and the password previously set with `SetPassword` as embedded Basic Authentication credentials in the `action` URL.  Ensure that `mediaType` is set to `application/pdf`.  You may optionally set `storeMedia` to `false` if you don't want to save copies of the fax in your Twilio account.
+> Ensure the embedded Basic Authentication credential contains URL Encoded values, in the format of `https://{Username}:{Password}qbowebsite.quandis.net/Message/Twilio.ashx/ReceiveFax`.
+
+Example TwiML Bin configured correctly to forward faxes to QBO:
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+  <Receive mediaType="application/pdf" storeMedia="false" action="https://TwilioCallback%40Quandis.com:ABC123%24@devqmp.quandis.net/Message/Twilio.ashx/ReceiveFax"/>
+</Response>
+```
+
+With QBO set up correctly, and your Twilio Fax number pointed to the system, you may now begin to receive faxes.
 
 ***
 
 ## Twilio Plugin Settings
 
-qbo3.Twilio's Setup screen contains a tab for different settings that can be customized as needed to change the behavior of the plugin.
+qbo3.Twilio plugins come with Setup screens that contain a tab for different settings that can be customized as needed to change the behavior of each plugin.
 
 ![Twilio Settings](https://github.com/quandis/qbo3-Documentation/blob/master/images/Twilio.Settings.png?raw=true)
 
-### Standard Settings
+### Twilio.Message Settings
+
+There are a number of `qbo3.Twilio.Message` Settings that you may alter in order to adjust the behavior when Creating a call, retrieving the details of a call, or utilizing SMS.
 
 __AccountSID:__
 
 The `Account SID` associated with the Twilio account to use for the plugin, as described in the setup section earlier in this document.  This is always required for the plugin, and must be the account that owns the key for the QBO Credential.
-
-__APIUrl:__
-
-(Advanced) The API Url to use for the plugin, which must correlate to the `URI Prefix` used for the QBO Credential.
-
-### Call Settings
 
 __DefaultFromNumber:__
 
@@ -66,9 +87,17 @@ __DefaultMethod:__
 
 The default HTTP method to use when accessing the final URL used when utilizing `twimlBin` or `twimlUrl`, in place of `method`.
 
-### Fax Receiving Settings
+__APIUrl:__
 
-There are a number of `qbo3.Twilio` Settings that you may alter in order to adjust the behavior when receiving a fax.
+(Advanced) The API Url to use for the plugin, which must correlate to the `URI Prefix` used for the QBO Credential.
+
+__MappedUser__:
+
+(Advanced) The user that Twilio uses to log in to QBO to deliver SMS messages with.
+
+### Twilio.Attachment Settings
+
+There are a number of `qbo3.Twilio.Attachment` Settings that you may alter in order to adjust the behavior when receiving a fax.
 
 __IncomingFaxTemplate:__
 
@@ -86,9 +115,13 @@ __IncomingFaxQueue__:
 
 If `IncomingFaxMethodSignature` is defined, you may specify which queue to use here. If not defined, the default qbo queue will be used instead.  You may specify an administrator queue here, but ensure the `TwilioCallback` role has permissions to push items to this queue.
 
+__MappedUser__:
+
+(Advanced) The user that Twilio uses to log in to QBO to deliver faxes with.
+
 ***
 
-## TwilioCreateCall
+## Twilio.Message - TwilioCreateCall
 >.../Message/Message.ashx/TwilioCreateCall?...
 
 Launch a new Twilio Voice call.
@@ -150,7 +183,7 @@ For `statusCallbackEvent` and `recordingStatusCallbackEvent`, you may pass multi
 ...statusCallbackEvent=initiated,answered
 ```
 
-## TwilioGetCallDetails
+## Twilio.Message - TwilioGetCallDetails
 >.../Message/Message.ashx/TwilioGetCallDetails?...
 
 Retrieves the metadata details of a Call, given a `Call SID`.
@@ -161,7 +194,7 @@ __sid:__
 
 The SID of the Call Resource to retrieve. This will be stored in the `Message.Message` property in QBO if you choose to save Message objects.
 
-## Shared Call Parameters
+## Twilio.Message - Shared Call Parameters
 
 ### Message Saving
 
@@ -189,28 +222,7 @@ The name of the MessageTemplate to bind the Message to.
 
 ***
 
-## Receiving Faxes
+## Twilio.Message - ReceiveFax
 >.../Message/Twilio.ashx/ReceiveFax?...
 
-You may receive faxes and save them as `Attachment` objects by pointing a Twilio fax number to forward incoming faxes to the `ReceiveFax` endpoint after the following setup is completed.
-
-### Setup for Receiving Faxes
-
-In order to receive faxes redirected from your Twilio fax number with `ReceiveFax`, you must configure your QBO environment properly in a few different areas.
-
-1. You must allow Twilio's automation to access the QBO environment using Basic Authentication.  You can do this by adding the `TwilioProxy` user-agent prefix to the `qbo.Security.Properties.Settings.BasicAuthenticationUserAgents` setting, using the bottom most panel on any `Security` module `/Config` page. E.g. `Gecko/ /21.0;Amazon Simple Notification Service Agent;LogicMonitor;LLC;TwilioProxy`
->Be careful not to leave a trailing `;` character in this setting.
-
-2. Installing the `qbo3.Twilio` plugin normally includes a `Person` user named `TwilioCallback@quandis.com` to act as the user for Twilio's automation. This `Person` also comes tied to a `Role` named `TwilioCallback` with basic permissions to process faxes. Give this user a password by determining the PersonID assigned to `TwilioCallback@quandis.com` and calling `.../Security/Person.ashx/SetPassword?PersonID={PersonID Here}&Password={xyz}`. Save this password for later steps.
-> You may discover the PersonID of `TwilioCallback@quandis.com` by hovering your cursor over the account in the main User Accounts page and looking at what url it points to.  Ensure that your password is URL encoded if it contains any special characters.
-
-3. Your Twilio account must contain a fax number, that is configured to run a TwiML Bin script when `A FAX COMES IN`.  Create a TwiML Bin that redirects incoming faxes as a POST request to the `Message/Twilio.ashx/ReceiveFax` endpoint of your QBO system.  Include the `TwilioCallback@quandis.com` user and the password previously set with `SetPassword` as embedded Basic Authentication credentials in the `action` URL.  Ensure that `mediaType` is set to `application/pdf`.  You may optionally set `storeMedia` to `false` if you don't want to save copies of the fax in your Twilio account.
-> Ensure the embedded Basic Authentication credential contains URL Encoded values, in the format of `https://{Username}:{Password}qbowebsite.quandis.net/Message/Twilio.ashx/ReceiveFax`.
-
-Example TwiML Bin configured correctly to forward faxes to QBO:
-```
-<?xml version="1.0" encoding="UTF-8"?>
-<Response>
-  <Receive mediaType="application/pdf" storeMedia="false" action="https://TwilioCallback%40Quandis.com:ABC123%24@devqmp.quandis.net/Message/Twilio.ashx/ReceiveFax"/>
-</Response>
-```
+You may receive faxes and save them as `Attachment` objects by pointing a Twilio fax number to forward incoming faxes to the `ReceiveFax` endpoint after the steps in the "Setting Up Twilio.Attachment" section are completed. This endpoint is designed to be used by Twilio's automation, and will not function properly otherwise.
