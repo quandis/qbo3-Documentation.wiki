@@ -8,6 +8,7 @@ Real-world use cases include:
 
 The accounting module comprises the following classes:
 |Class|Description|
+|||
 |Ledger|A ledger represents an invoice or similar financial statement|
 |LedgerItem|A ledger item represents a line item within a ledger|
 |LedgerTemplate|Template that determines the behavior of a Ledger.|
