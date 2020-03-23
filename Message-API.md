@@ -7,7 +7,7 @@ The Message module provides for:
 * Inheritance-based inboxes
 * Templates (canned messages)
 
-The Message module comprises the following classes:
+## Classes
 
 |Class|Description|
 |--|--|
@@ -15,7 +15,7 @@ The Message module comprises the following classes:
 |MessageTemplate|Template table that determines the behavior of Messages. Implements canned messages.|
 |MessageRecipient|A recipient of a message, such as an email address.|
 
-Interfaces offered by the Message module include:
+## Interfaces
 
 |Interface|Description|
 |--|--|
