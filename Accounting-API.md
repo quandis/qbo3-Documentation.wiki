@@ -6,7 +6,7 @@ Real-world use cases include:
 * Tracking data costs associated with execution of a business process (e.g. ordering credit reports, etc.)
 * Tracking total debt associated with a mortgage
 
-The accounting module comprises the following classes:
+## Classes
 
 |Class|Description|
 |---|---|
