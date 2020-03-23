@@ -5,7 +5,7 @@ Features include:
 * Management of work lists, including load balancing, automated assignment, and performance tracking
 * Auditing work performed
 
-The task module is comprised of the following classes:
+## Classes
 
 |Class|Description|
 |--|--|
