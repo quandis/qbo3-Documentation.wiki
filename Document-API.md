@@ -8,14 +8,14 @@ The Document module is a management suite that includes:
 * **Text extraction**: do your documents contain what you think they contain?
 * **Classification**: automate recognizing document types (based on OCR and text extraction)
 
-The modules comprises the following classes:
+## Classes
 
 |Class|Description|
 |--|--|
 |[Attachment](https://github.com/quandis/qbo3-Documentation/wiki/attachment-class)|Class for managing a single document.|
 |AttachmentTemplate|Template class for dictating the behavior of documents.|
 
-Additionally, the modules includes the following interfaces:
+## Interfaces
 
 |Interface|Description|
 |--|--|
