@@ -1,4 +1,4 @@
-The Contact modules comprises the following classes:
+## Classes
 
 |Class|Description|
 |-----|-----------|
