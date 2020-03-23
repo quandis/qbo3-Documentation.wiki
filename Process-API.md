@@ -24,8 +24,6 @@ Creating a **process** enables binding a workflow to the process, instead of the
 
 As always, managers can review everything from the account level. The Process Dashboard enables managers to quickly see their active processes, including fetching exactly the `bucket` of processes their interested in viewing.
 
-# Process Module
-
 ## Classes
 
 |Class|Description|
