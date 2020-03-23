@@ -7,7 +7,7 @@ Examples of scores include:
 * Analyzing a user's performance across all smart worklists
 * Determining a borrower's propensity to succeed in a loan modification given their credit report trade line detail
 
-The Score module comprises the following classes:
+## Classes
 
 |Class|Description|
 |--|--|
