@@ -4,7 +4,7 @@ The Import module facilitates data transforming and loading into QBO tables. Use
 * Users dragging and dropping spreadsheets, delimited or XML files onto a web page
 * Accepting an inbound web request, transforming the data, and executing method signatures
 
-The Import module comprises the following classes:
+## Classes
 
 |Class|Description|
 |-----|-----------|
