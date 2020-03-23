@@ -1,3 +1,5 @@
+The Contact module provides a place to gather contact information about relevant entities to your business.
+
 ## Classes
 
 |Class|Description|
