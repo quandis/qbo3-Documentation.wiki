@@ -1,3 +1,5 @@
+The Security module provides a necessary and flexible security layer to protect your QBO resources and instances.
+
 ## Classes
 
 |Class|Description|
