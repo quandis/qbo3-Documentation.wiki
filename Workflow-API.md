@@ -28,7 +28,7 @@ Workflow steps are powerful. Examples includes:
 * **Launch a workflow**: one workflow can launch a child workflow, and wait for the child to complete
 * **Advanced step**: catch-all functionality to call any QBO method signature
 
-The workflow modules comprises the following classes:
+## Classes
 
 |Class|Description|
 |--|--|
