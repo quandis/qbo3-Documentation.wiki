@@ -1,4 +1,8 @@
+# Contact
+> ...Contact/Contact.ashx/
+
 The Contact module's Contact table is based on the MISMO data dictionary standard.
+
 ## Contact properties
 | Column | Type | Required | Description |
 | --- | --- | -- | -- |
@@ -90,7 +94,28 @@ The Contact module's Contact table is based on the MISMO data dictionary standar
 | Scores | Score | Child |
 | SearchIndexes | SearchIndex | Child |
 | Worklists | SmartWorklistMember | Child |
+
 ## Method signatures
+
+### `GeocodeXml`
+
+#### Summary
+
+Geocodes an address. This will iterate through specified mapping providers until an address with meeting the minimum confidenceThreshold is found. By default, the Address parameter (which should be a street address) will be parsed to remove Unit/Apartment info, and that will be passed to the IMapping providers. A confidenceThreshold level of 100 is the highest possible, and indicates an exact match on all properties. Any mismatches cause the confidenceThreshold to be decremented by a configurable amount
+#### Input
+
+_Address_: Street address to geocode.
+
+_City_: City to geocode.
+
+_State_: State to geocode.
+
+_PostalCode_: Postal code to geocode.
+
+#### Output : [DbXmlReaderMethod]
+
+A list of contacts matching each returned geocoded address.
+
 ### `Contact/Contact.ashx/Search?{Parameters}`
 The search method will return all records matching the `{Parameters}` criteria. For searches, `{Parameters}` may include any property listed in the table above. The following standard optional parameters also apply:
 * Output: determines the formatting of the returned data. Valid values are `Xml`, `Json`, `JsonP`. If omitted, XHTML is returns based on the `Contact.Search.xslt` template.
