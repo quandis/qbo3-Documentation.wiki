@@ -1,1 +1,1 @@
-The Report module contains classes to generate automated reports about the data stored in qbo3.
+The Report module contains classes to generate automated reports about the data stored in QBO3.
