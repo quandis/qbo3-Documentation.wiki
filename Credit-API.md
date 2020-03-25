@@ -1,1 +1,1 @@
-The Credit module contains classes to help manage Credit Reports and Credit Liability.
+The Credit module contains classes to help manage Credits such as Credit Reports and Credit Liability.
