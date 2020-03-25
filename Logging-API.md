@@ -1,0 +1,1 @@
+The Logging Module contains advanced classes that provide logging functionality to QBO3.
