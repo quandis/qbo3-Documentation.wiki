@@ -71,7 +71,7 @@
 - [Score](https://github.com/quandis/qbo3-Documentation/wiki/scoring-api)
 - [Security](https://github.com/quandis/qbo3-Documentation/wiki/security-api)
 ***
-**Finance Modules**
+**Fintech Modules**
 - [Accounting](https://github.com/quandis/qbo3-Documentation/wiki/accounting-api)
 - [Credit](https://github.com/quandis/qbo3-Documentation/wiki/credit-api)
 - [Debt](https://github.com/quandis/qbo3-Documentation/wiki/debt-api)
