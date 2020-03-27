@@ -59,6 +59,7 @@
 ***
 **Core Modules**
 - [Overview](https://github.com/quandis/qbo3-Documentation/wiki/api-overview)
+- [Accounting](https://github.com/quandis/qbo3-Documentation/wiki/accounting-api)
 - [Application](https://github.com/quandis/qbo3-Documentation/wiki/application-api)
 - [Attachment](https://github.com/quandis/qbo3-Documentation/wiki/document-api)
 - [Contact](https://github.com/quandis/qbo3-Documentation/wiki/contacts-api)
@@ -72,7 +73,6 @@
 - [Security](https://github.com/quandis/qbo3-Documentation/wiki/security-api)
 ***
 **Fintech Modules**
-- [Accounting](https://github.com/quandis/qbo3-Documentation/wiki/accounting-api)
 - [Credit](https://github.com/quandis/qbo3-Documentation/wiki/credit-api)
 - [Debt](https://github.com/quandis/qbo3-Documentation/wiki/debt-api)
 - [Mortgage](https://github.com/quandis/qbo3-Documentation/wiki/mortgage-api-overview)
