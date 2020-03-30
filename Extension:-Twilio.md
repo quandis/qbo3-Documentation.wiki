@@ -50,14 +50,14 @@ In order to receive faxes redirected from your Twilio fax number with `ReceiveFa
 2. Installing the `qbo3.Twilio` plugin normally includes a `Person` user named `TwilioCallback@quandis.com` to act as the user for Twilio's automation. This `Person` also comes tied to a `Role` named `TwilioCallback` with basic permissions to process faxes. Give this user a password by determining the PersonID assigned to `TwilioCallback@quandis.com` and calling `.../Security/Person.ashx/SetPassword?PersonID={PersonID Here}&Password={xyz}`. Save this password for later steps.
 > You may discover the PersonID of `TwilioCallback@quandis.com` by hovering your cursor over the account in the main User Accounts page and looking at what url it points to.  Ensure that your password is URL encoded if it contains any special characters.
 
-3. Your Twilio account must contain a fax number, that is configured to run a TwiML Bin script when `A FAX COMES IN`.  Create a TwiML Bin that redirects incoming faxes as a POST request to the `Message/Twilio.ashx/ReceiveFax` endpoint of your QBO system.  Include the `TwilioCallback@quandis.com` user and the password previously set with `SetPassword` as embedded Basic Authentication credentials in the `action` URL.  Ensure that `mediaType` is set to `application/pdf`.  You may optionally set `storeMedia` to `false` if you don't want to save copies of the fax in your Twilio account.
-> Ensure the embedded Basic Authentication credential contains URL Encoded values, in the format of `https://{Username}:{Password}qbowebsite.quandis.net/Message/Twilio.ashx/ReceiveFax`.
+3. Your Twilio account must contain a fax number, that is configured to run a TwiML Bin script when `A FAX COMES IN`.  Create a TwiML Bin that redirects incoming faxes as a POST request to the `Attachment/Twilio.ashx/ReceiveFax` endpoint of your QBO system.  Include the `TwilioCallback@quandis.com` user and the password previously set with `SetPassword` as embedded Basic Authentication credentials in the `action` URL.  Ensure that `mediaType` is set to `application/pdf`.  You may optionally set `storeMedia` to `false` if you don't want to save copies of the fax in your Twilio account.
+> Ensure the embedded Basic Authentication credential contains URL Encoded values, in the format of `https://{Username}:{Password}@qbowebsite.quandis.net/Attachment/Twilio.ashx/ReceiveFax`.
 
 Example TwiML Bin configured correctly to forward faxes to QBO:
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <Response>
-  <Receive mediaType="application/pdf" storeMedia="false" action="https://TwilioCallback%40Quandis.com:ABC123%24@devqmp.quandis.net/Message/Twilio.ashx/ReceiveFax"/>
+  <Receive mediaType="application/pdf" storeMedia="false" action="https://TwilioCallback%40Quandis.com:ABC123%24@devqmp.quandis.net/Attachment/Twilio.ashx/ReceiveFax"/>
 </Response>
 ```
 
@@ -223,6 +223,6 @@ The name of the MessageTemplate to bind the Message to.
 ***
 
 ## Twilio.Attachment - ReceiveFax
->.../Message/Twilio.ashx/ReceiveFax?...
+>.../Attachment/Twilio.ashx/ReceiveFax?...
 
 You may receive faxes and save them as `Attachment` objects by pointing a Twilio fax number to forward incoming faxes to the `ReceiveFax` endpoint after the steps in the "Setting Up Twilio.Attachment" section are completed. This endpoint is designed to be used by Twilio's automation, and will not function properly otherwise.
