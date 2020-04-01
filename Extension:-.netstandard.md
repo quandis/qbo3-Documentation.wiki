@@ -69,7 +69,7 @@ public override async Task ProcessRequestAsync(HttpContext context)
 }
 ```
 
-One your custom handler is deployed, create a custom route to tell qbo3 to route requests to it:
+One your custom handler is deployed, create a [custom route](https://github.com/quandis/qbo3-Documentation/wiki/Routes) to tell qbo3 to route requests to it:
 
 ```xml
 <ConfigurationEntryCollection>
