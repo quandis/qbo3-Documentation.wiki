@@ -1,38 +1,39 @@
 The QBO Application Programming Interface (API) is implemented as a RESTful interface. QBO is typically used as a service layer over existing systems, injecting functionality in instances where a company's existing systems are lacking.
 
-QBO's data tier comprises over 100 classes (tables), each of which has a matching REST endpoint (.ashx handler). For example:
+QBO's data tier comprises over 100 classes (tables), each of which has a matching REST endpoint. For example:
 
-- `/Contact/Contact.ashx`: handler for all Contact-related API calls
-- `/Message/Message.ashx`: handler for all Message-related API calls
+- `api/contact`: endpoint for all Contact-related API calls
+- `api/message`: handler for all Message-related API calls
 
 Every class support a common set of RESTful operations. For example:
 
 ``` http
 -- Persists contact information to the Contact table
-/Contact/Contact.ashx/Save?FirstName=Abby&LastName=Adams
+/api/contact/save?FirstName=Abby&LastName=Adams
 
 -- Returns a row from the Message table WHERE MessageID=1
-/Message/Message.ashx/Select?ID=1
+/api/message/1
+/api/message/select?ID=1
 
 -- Returns all Process rows WHERE DateOpened >= '1/1/2018'
-/Process/Process.ashx/Search?DateOpened>=1/1/2018
+/api/process/search?DateOpened>=1/1/2018
 
 -- Deletes Attachments WHERE AttachmentID IN (2,3,4)
-/Attachment/Attachment.ashx/Delete?ID=2,3,4
+/api/attachment/delete?ID=2,3,4
 
 -- Renders a cube of the Score table based on the CreatedDate and ScoreTemplateID dimensions.
-/Score/Score.ashx/Dashboard?Dimensions=CreatedDate,ScoreTemplateID
+/api/score/dashboard?Dimensions=CreatedDate,ScoreTemplateID
 ```
 
 > Note: the Document module's primary table name is `Attachment`. `Attachment/Delete` removes `Attachment` row(s) from the `Attachment` table, **and** deletes the corresponding file(s) from the imaging store.
 
 Additionally, each module typically supports custom operations, such as:
 
-* `/Contact/Contact.ashx/Geocode?{Parameters}`: geocodes a contact
-* `/Message/Message.ashx/Send?{Parameters}`: sends an email
-* `/Attachment/Attachment.ashx/Upload?{Parameters}`: uploads a document
-* `/Score/Score.ashx/Calculate?{Parameters}`: executes a calculation
-* `/Decision/Decision.ashx/Process?{Parameters}`: processes a workflow
+* `/api/contact/geocode?{Parameters}`: geocodes a contact
+* `/api/message/send?{Parameters}`: sends an email
+* `/api/attachment/upload?{Parameters}`: uploads a document
+* `/api/score/calculate?{Parameters}`: executes a calculation
+* `/api/decision/process?{Parameters}`: processes a workflow
 
 ## Architecture Diagram
 
@@ -50,21 +51,19 @@ Method signatures can be invoked in several ways, most typically via a web brows
 
 When accessing QBO via a web browser, you must construct a full URL to invoke a method signature, such as:
 
-`https://acme.quandis.net/Contact/Contact.ashx/Search?LastName=Doe`
+`https://acme.quandis.net/api/contact/search?LastName=Doe`
 
 or, more abstractly:
 
-`https://{BaseUrl}/{Module}/{ClassName}.ashx/{Operation}?{Parameters}`
+`https://{BaseUrl}/api/{ClassName}/{Operation}?{Parameters}`
 
-**BaseURL**: the website running a QBO instance. Most clients will have a DEV, UAT and PROD environment, such as `devacme.quandis.net`, `uatacme.quandis.net`, and `acme.quandis.net`.
-
-**Module**: QBO classes that are tightly related to each other share a common folder. For example, the Contact folder includes handler for the Contact, Organization, Collection, State, Court, and Geography classes.
-
-**ClassName**: a QBO class (with a corresponding database table)
-
-**Operation**: a method (C# method call), statement (SQL statement to execute), or service (third party web request) to execute.
-
-**Parameters**: parameters to pass to the operation. For web requests, QBO normally supports passing parameters as [form urlencoded data](https://www.w3.org/TR/html401/interact/forms.html) via either GET or POST parameters.
+|Term|Definition|
+|-|-|
+|**BaseURL**|the website running a QBO instance. Most clients will have a DEV, UAT and PROD environment, such as `devacme.quandis.net`, `uatacme.quandis.net`, and `acme.quandis.net`.|
+|**Module**|QBO classes that are tightly related to each other share a common folder. For example, the Contact folder includes handler for the Contact, Organization, Collection, State, Court, and Geography classes.|
+|**ClassName**|a QBO class (with a corresponding database table).|
+|**Operation**|a method (C# method call), statement (SQL statement to execute), or service (third party web request) to execute.|
+|**Parameters**|parameters to pass to the operation. For web requests, QBO normally supports passing parameters as [form urlencoded data](https://www.w3.org/TR/html401/interact/forms.html) via either GET or POST parameters.|
 
 #### Operators
 
@@ -105,8 +104,6 @@ QBO's Import module supports processing QBO method signature via XML:
 </ContactCollection>
 ```
 
-> Note: the `{Module}` need not be specified when using XML to invoke method signatures.
-
 ### Invoke via Spreadsheet ###
 
 The Import module's `BatchEngine` supports executing QBO method signatures by uploading a spreadsheet.
@@ -140,16 +137,16 @@ WHERE DATEDIFF(DAYS, LastPaymentDate, GETDATE()) >= 90
 > If all the method signature is doing is data manipulation, the queuing infrastructure does not add much value. Many QBO method signatures offer functionality that is in part implemented in the application tier, and cannot be replicated in SQL. 
 > In the examples above, `Contact/Geocode` makes API calls to a mapping provider, and `Foreclosure/Save` may invoke a rule matrix to determine what workflow to launch for a given foreclosure.
 
-Throughout the rest of this documentation, method signatures will typically use:
+> For long-time users of QBO, one may still use traditional .ashx handlers in lieu of route-based API calls:
 
 ``` http
-{ClassName}/{Operation}?{Parameters}
+{Module}/{ClassName}.ashx/{Operation}?{Parameters}
 ```
 
 rather than the web-specific: 
 
 ``` http
-{Module}/{ClassName}.ashx/{Operation}?{Parameters}
+/api/{ClassName}/{Operation}?{Parameters}
 ```
 
 Every method signature may be invoked via `HTTP` or via other means, regardless of which method signature format the documentation uses.
@@ -216,7 +213,7 @@ namespace qbo.Sample
 			// Make sure .NET is using TLS 1.2
 			ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
 
-			string url = "https://demo.quandis.net/Contact/Organization.ashx/Save?Organization=Amce Tool Corp.";
+			string url = "https://demo.quandis.net/api/organization.ashx/save?Organization=Amce Tool Corp.";
 			var request = WebRequest.Create(url);
 			var cache = new CredentialCache();
 			cache.Add(new Uri("https://demo.quandis.net"), "Basic", new NetworkCredential("myUser", "myPwd"));
@@ -236,16 +233,16 @@ namespace qbo.Sample
 
 ## Response formats
 
-QBO supports formatting data as XHTML, XML, or JSON. By default, most method signatures invoked via the web tier respond with XHTML format to support the out-of-the-box QBO UI. For example, `/Contact/Organization.ashx/Search?State=CA` will return XHTML to render search results for all Organization records in California.
+QBO supports formatting data as XHTML, XML, or JSON. By default, most method signatures invoked via the web tier respond with XHTML format to support the out-of-the-box QBO UI. For example, `/api/organization/search?State=CA` will return XHTML to render search results for all Organization records in California.
 
 ``` http
-/Contact/Organization.ashx/Search?State=CA&Output=Xml -- get XML output
-/Contact/Organization.ashx/Search?State=CA&Output=Json -- get JSON output
-/Report/Excel.ashx/Organization/Search?State=CA -- get Excel output
+/api/organization/search?State=CA&Output=Xml -- get XML output
+/api/organization/search?State=CA&Output=Json -- get JSON output
+/api/excel/organization/search?State=CA -- get Excel output
 ```
 
 > Note: any method signature that returns a `Dataset` or `DataReader` can be formatted as Excel by calling:
-> `/Report/Excel.ashx/{ClassName}/{Operation}/{Parameters}`
+> `/api/excel/{ClassName}/{Operation}/{Parameters}`
 > Method signatures that return `XmlReaders` cannot be exported to Excel by default, but can be using custom Document or Scoring templates.
 
 ## Summary
@@ -274,11 +271,11 @@ Examples:
 
 ``` http
 -- this will not include Property
-/Mortgage/Loan.ashx/Summary?ID=1&AncestorDepth=0 
+/api/loan/summary?ID=1&AncestorDepth=0 
 -- this will include children but not grand children (e.g. Decision but not DecisionStep)
-/Mortgage/Loan.ashx/Summary?ID=1&DescendantDepth=1 
+/api/loan/summary?ID=1&DescendantDepth=1 
 -- this would exclude Attachments and Messages
-/Mortgage/Loan.ashx/Summary?ID=1&Descendants= Decision DecisionStep Process Ledger LedgerItem 
+/api/loan/summary?ID=1&Descendants= Decision DecisionStep Process Ledger LedgerItem 
 ```
 
 Such parameters can be made default parameters by creating a Summary Statement from **Design > Configuration > Installed Modules > {Module} > Statements**, and adding one or more of the parameters above to the statement.
@@ -290,15 +287,15 @@ When calling Each QBO class implements a `Save` endpoint, as well as `Insert` an
 These method signatures achieve the same result - update ContactID 1 with a LastName of 'Doe Smith':
 
 ``` http
-Contact/Save?ID=1&LastName=Doe Smith
-Contact/Update?ID=1&LastName=Doe Smith
+/api/contact/save?ID=1&LastName=Doe Smith
+/api/contact/update?ID=1&LastName=Doe Smith
 ```
 
 These method signatures achieve the same result - insert a new contact named Jane Doe:
 
 ``` http
-Contact/Save?FirstName=Jane&LastName=Doe
-Contact/Insert?FirstName=Jane&LastName=Doe
+/api/contact/save?FirstName=Jane&LastName=Doe
+/api/contact/insert?FirstName=Jane&LastName=Doe
 ```
 
 ### SubscriberID pattern
@@ -306,7 +303,7 @@ Contact/Insert?FirstName=Jane&LastName=Doe
 Third party data sources may identify unique keys to QBO by using a `SubscriberID` property.
 
 ``` http
-Contact/Save?FirstName=Jane&LastName=Doe Smith&SubscriberID=www.acme.com-Customer-12345
+/api/contact/save?FirstName=Jane&LastName=Doe Smith&SubscriberID=www.acme.com-Customer-12345
 ```
 
 Specifying a globally unique string (in this case, `www.acme.com-Customer-12345`) as a `SubscriberID` will cause QBO to:
@@ -351,8 +348,8 @@ Assume the following row in the Contact table:
 The following method signatures are equivalent: they will change `ContactID` 1's `LastName` to 'Doe Smith'
 
 ``` http
-Contact/Update?ID=1&LastName=Doe Smith
-Contact/Update?USSSN=123456789&LastName=Doe Smith
+/api/contact/update?ID=1&LastName=Doe Smith
+/api/contact/update?USSSN=123456789&LastName=Doe Smith
 ```
 
 #### Example: use `Loan.AgencyID` and `Loan.AgencyLoanID` as a compound key
@@ -380,8 +377,8 @@ and
 The following method signatures are equivalent:
 
 ``` http
-Loan/Save?ID=1&UPBAmount=0
-Loan/Save?Agency=Freddie Mac&AgencyLoanID=001122334455&UPBAmount=0
+/api/loan/save?ID=1&UPBAmount=0
+/api/loan/save?Agency=Freddie Mac&AgencyLoanID=001122334455&UPBAmount=0
 ```
 
 > Note: QBO classes may have multiple `AutoBind` statements; they are evaluated in alphabetic order until an ID property is returned.
@@ -392,20 +389,20 @@ The `Save` method supports saving data in related records. Foreign key records (
 
 ``` http
 -- Save to Loan.PropertyID
-Loan/Save?ID=1&Status=Delinquent&Property_VacancyStatus=Vacant
+/api/loan/save?ID=1&Status=Delinquent&Property_VacancyStatus=Vacant
 
 -- Save to Ledger.PayeeID
-Ledger/Save?Ledger=Invoice&Payee_Company=My Favorite Client&Payee_Phone=800.555.1212
+/api/ledger/save?Ledger=Invoice&Payee_Company=My Favorite Client&Payee_Phone=800.555.1212
 ```
 
 Child records may be saved by passing parameters in the format `{Child}_{Index}_{property}`:
 
 ``` http
 -- Create a new Organization with a child Message
-Organization/Save?Organization=My Favorite Client&Messages_0_Message=Welcome to the jungle!
+/api/organization/save?Organization=My Favorite Client&Messages_0_Message=Welcome to the jungle!
 
 -- Update a property as Listed with a child Contact record representing the realtor
-Property/Save?ID=16&Status=Listed&Contacts_0_Contact=Realtor&Contacts_0_Email=realtor@richierich.com
+/api/property/save?ID=16&Status=Listed&Contacts_0_Contact=Realtor&Contacts_0_Email=realtor@richierich.com
 ```
 
 > Note: if passing more than 1 child record, the {Index} value must be 0-based, and may not skip numbers.
