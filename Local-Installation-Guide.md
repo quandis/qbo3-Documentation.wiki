@@ -1,6 +1,6 @@
 # Installation - Local
 
-In order to quickly get working with qbo3, a solution is available that is designed to publish qbo3 to your local machine, named `qbo3.Fintech.Local`. After the following steps are completed, you will be able to browse to a fresh qbo3 website on your browser at http://localhost which utilizes a locally running SQL Server database. Installation comprises of: IIS, Database, Publishing and a few miscellaneous steps.
+In order to quickly get working with qbo3, a solution is available that is designed to publish qbo3 to your local machine, named `qbo3.Fintech.Local`. After the following steps are completed, you will be able to browse to a fresh qbo3 website on your browser at http://localhost which utilizes a locally running SQL Server database. Installation comprises of: IIS, Database, Solution Publishing and a few miscellaneous steps.
 
 ## IIS
 
@@ -66,7 +66,7 @@ If you need to restart your server during these steps, again the easiest way is 
 
 At this point, your database should be ready to run qbo3.
 
-## Solution
+## Solution Publishing
 
 Now we can publish the `qbo3.Fintech.Local` solution to our local IIS.
 
