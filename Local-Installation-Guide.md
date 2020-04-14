@@ -108,7 +108,9 @@ C:\inetpub\wwwroot\Config\ConnectionStrings.config
 In order to work with QueueService and InstanceService, you will need to register the two programs as Windows Services.
 The following script will allow you to do this. Open Powershell ISE in Administrator mode, run the following script and then run the command `Add-QboServices`.
 
-`qbo3.Fintech.Full` is designed to be run without InstanceService, so you can safely ignore the service.  To use QueueService after this is run, turn on the service from the Windows Services window.
+`qbo3.Fintech.Local` is designed to be run without InstanceService, so you can safely ignore the service.  
+
+To use QueueService after this is run, turn on the service from the Windows Services window.
 
 ```PowerShell
 $Services = @{
@@ -175,7 +177,7 @@ function Remove-QboServices
 
 ### Local Automation
 
-Continuously copying ConnectionStrings after a fresh publish, and turning on/turning off services can get tedious when you are trying to work with qbo3 locally.  You can use the following PowerShell functions to help speed things along. Run these in PowerShell ISE under Administrator mode, after adjusting where your `ConnectionStrings.config` file is located in the `Copy-ConnectionStrings` function. 
+Continuously copying ConnectionStrings after a fresh publish, and turning on/turning off services can get tedious when you are trying to work with qbo3 locally.  You can use the following PowerShell functions to help speed things along. Run this script in PowerShell ISE under Administrator mode, after adjusting where your `ConnectionStrings.config` file is located in the `Copy-ConnectionStrings` function. 
 
 After doing so, you can stop your localhost with `Stop-Localhost`, start with `Start-Localhost`, and even `Start-QueueService` if you choose to use queuing.
 
