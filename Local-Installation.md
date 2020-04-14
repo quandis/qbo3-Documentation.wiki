@@ -212,3 +212,43 @@ Function Start-Localhost
     Start-QBOServices
 }
 ```
+
+### User Injection
+
+Database deploys no longer give a password to the `admin@quandis.com` account. `qbo3.Fintech.Local` is designed to allow the first user to register as an administrator, however if it is necessary to add additional administrator users that you can use to login, you can use the following SQL script to do so, after changing the `@Person` name:
+
+```SQL
+--Seed login - expected that this will be set with new register/login page
+DECLARE @Person nvarchar(50) = 'cwatt@quandis.com', @Password nvarchar(50) = '3E44D93E403A540DBE9F6619B19F77A0CBEE1B2E' -- pwd is PillowClip2004$
+
+DECLARE @PersonID int, @RoleID int, @ContactID int, @BinaryPassword varbinary(256) = CONVERT(varbinary(256), CONVERT(nvarchar(50), @Password))
+
+	SELECT @ContactID = ContactID FROM Contact WHERE Contact = @Person
+IF @ContactID IS NULL BEGIN
+    INSERT INTO Contact (Contact, CreatedDate, UpdatedDate)
+    VALUES (@Person, GETDATE(), GETDATE())
+    SET @ContactID = SCOPE_IDENTITY()
+
+    INSERT INTO ContactMethod (ContactMethod, MethodType, ContactValue, ContactID, CreatedDate, UpdatedDate)
+    VALUES ('Email', 'Email', @Person, @ContactID, GETDATE(), GETDATE())
+END
+
+SELECT @PersonID = PersonID FROM Person WHERE Person = @Person
+IF @PersonID IS NULL BEGIN
+    INSERT INTO Person (ContactID, Person, Active, CreatedDate, UpdatedDate, LicenseAccepted, Password)
+    VALUES (@ContactID, @Person, 1, GETDATE(), GETDATE(), GETDATE(), @BinaryPassword)
+    SET @PersonID = SCOPE_IDENTITY()
+END
+
+SELECT @RoleID = SystemRoleID FROM SystemRole WHERE SystemRole = 'Administrators'
+IF @RoleID IS NULL BEGIN
+    INSERT INTO SystemRole (SystemRole, UniversalAccess, CreatedDate, UpdatedDate) 
+    VALUES ('Administrators', 1, GETDATE(), GETDATE())
+    SELECT @RoleID = SCOPE_IDENTITY()
+END
+
+IF NOT EXISTS (SELECT 1 FROM SystemMember WHERE PersonID = @PersonID AND SystemRoleID = @RoleID) BEGIN
+    INSERT INTO SystemMember (SystemRoleID, PersonID, CreatedDate, UpdatedDate) 
+    VALUES (@RoleID, @PersonID, GETDATE(), GETDATE())
+END
+```
