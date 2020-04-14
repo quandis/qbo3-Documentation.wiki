@@ -101,6 +101,8 @@ When you publish to your Default Web Site, you will have to ensure that you copy
 C:\inetpub\wwwroot\Config\ConnectionStrings.config
 ```
 
+> Note that in Publish Solution, we are removing all extra files from the destination, which means that every time you republish you must recopy this file into the appropriate folder.
+
 ### QueueService and InstanceService
 
 In order to work with QueueService and InstanceService, you will need to register the two programs as Windows Services.
