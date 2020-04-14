@@ -8,7 +8,7 @@
 **Developer Guide**
 - [Installation](https://github.com/quandis/qbo3-Documentation/wiki/installation-guide)
 - [Installation - AWS](https://github.com/quandis/qbo3-Documentation/wiki/AWS-Installation-Guide)
-- [Installation - Local](https://github.com/quandis/qbo3-Documentation/wiki/Installation-Local)
+- [Installation - Local](https://github.com/quandis/qbo3-Documentation/wiki/Installation:-Local)
 - [Patterns](https://github.com/quandis/qbo3-Documentation/wiki/patterns)
 - [Extensions](https://github.com/quandis/qbo3-Documentation/wiki/extensions-api)
 - [Routes](https://github.com/quandis/qbo3-Documentation/wiki/Routes)
