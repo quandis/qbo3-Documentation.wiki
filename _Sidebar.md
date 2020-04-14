@@ -17,6 +17,7 @@
 - [Custom UI](https://github.com/quandis/qbo3-Documentation/wiki/custom-ui)
 - [Module Designer](https://github.com/quandis/qbo3-Documentation/wiki/Module-Designer)
 - [Testing](https://github.com/quandis/qbo3-Documentation/wiki/Testing)
+- [Local Installation](https://github.com/quandis/qbo3-Documentation/wiki/Local-Installation)
 ***
 **Core API**
 - [Overview](https://github.com/quandis/qbo3-Documentation/wiki/api-overview)
