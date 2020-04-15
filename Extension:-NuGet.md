@@ -2,8 +2,6 @@
 
 The `qbo3.NuGet` plugin allows administrators to download and install code components contained in a package from a NuGet feed.
 
-* Plugin is in development and not ready for general use.
-
 ***
 
 ## NuGet Plugin Basic Setup
