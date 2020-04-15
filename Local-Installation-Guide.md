@@ -220,4 +220,5 @@ Function Start-Localhost
 ### qbo3.NuGet
 
 Complete the steps in the qbo3.NuGet wiki page in order to utilize this functionality within your instance:
+
 https://github.com/quandis/qbo3-Documentation/wiki/Extension:-NuGet
