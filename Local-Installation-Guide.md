@@ -80,6 +80,8 @@ On the second tab `Settings`, switch the Configuration drop-down to `Debug`, and
 
 Save everything and use the new profile to publish in the same manner.
 
+> Ensure that you right click on the new `example.pubxml` file under Properties PublishProfiles and exclude from project, as these types of files are not to be committed.
+
 At this point, your Default Web Site will have all the files for a local qbo3 installation.
 
 The only things left at this point are to create a ConnectionStrings.config file to use, and to turn on the `World Wide Web Publishing Service` Windows Service.
