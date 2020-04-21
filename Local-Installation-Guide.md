@@ -93,8 +93,8 @@ The only things left at this point are to create a ConnectionStrings.config file
 Create a file `ConnectionStrings.config` and place it somewhere well known, such as your desktop. Fill in the contents of the file with the below template.  Make sure you change the different values for the two connection strings to match your SQL Server, your database, and your login you created for it.
 ```xml
 <connectionStrings>
-<add name="qbo.Default" connectionString="Data Source=DESKTOP-TD2NUG5;Initial Catalog=local.quandis.net;UserID=localconnection;Password=samplepassword;MultipleActiveResultSets=true" providerName="System.Data.SqlClient" />
-<add name="qbo.AdHoc" connectionString="Data Source=DESKTOP-TD2NUG5;Initial Catalog=local.quandis.net;UserID=localconnection;Password=samplepassword;MultipleActiveResultSets=true" providerName="System.Data.SqlClient" />
+<add name="qbo.Default" connectionString="Data Source=localhost;Initial Catalog=qbo3;UID=qboLogin;Password=samplepassword;MultipleActiveResultSets=true" providerName="System.Data.SqlClient" />
+<add name="qbo.AdHoc" connectionString="Data Source=localhost;Initial Catalog=qbo3;UID=qboLogin;Password=samplepassword;MultipleActiveResultSets=true" providerName="System.Data.SqlClient" />
 </connectionStrings>
 ```
 
