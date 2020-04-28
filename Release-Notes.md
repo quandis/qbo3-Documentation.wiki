@@ -6,49 +6,49 @@ The Design menu has been broken out by section to account for appropriate system
 
 	Menu				Permission
 	----				----------
-				Security			Security
+	Security			Security
 
-					User Accounts		PersonHome
-					Roles			SystemRoleHome
-					Group Access		ObjectAccessHome
-					IP Addresses		SystemAddressHome
+		User Accounts		PersonHome
+		Roles			SystemRoleHome
+		Group Access		ObjectAccessHome
+		IP Addresses		SystemAddressHome
 
-				Templates			Templates
+	Templates			Templates
 
-					{Template}s		{Template}Home
+		{Template}s		{Template}Home
 
-				Rules				Rules
+	Rules				Rules
 
-					Matrices		MatrixHome
-					Linked Objects		ObjectLinkHome
-					Business Rules		BusinessRuleHome
+		Matrices		MatrixHome
+		Linked Objects		ObjectLinkHome
+		Business Rules		BusinessRuleHome
 
-				* Configuration			SystemConfiguration
+	* Configuration			SystemConfiguration
 
-					Calendars		CalendarHome
-					Configuration Entries	ConfigurationEntryHome
-					Data Tuning		DatabaseHome
-					Encryption		EncryptionHome
-					Logging			LoggingHome
-					Modules			ObjectConfigurationHome
-					Module Designer		ImportFileNewObjectHome
-					Packages		ImportFilePackageList
-					Queuing			QueueHome
-					Routes			CustomRouteHome
-					Schedules		ScheduleHome
-					States			StateHome
-					Style Sheets		StyleSheetHome
-					ZIP Codes		ZipCodeHome
+		Calendars		CalendarHome
+		Configuration Entries	ConfigurationEntryHome
+		Data Tuning		DatabaseHome
+		Encryption		EncryptionHome
+		Logging			LoggingHome
+		Modules			ObjectConfigurationHome
+		Module Designer		ImportFileNewObjectHome
+		Packages		ImportFilePackageList
+		Queuing			QueueHome
+		Routes			CustomRouteHome
+		Schedules		ScheduleHome
+		States			StateHome
+		Style Sheets		StyleSheetHome
+		ZIP Codes		ZipCodeHome
 
-				* Menu Designer			SystemConfiguration
+	* Menu Designer			SystemConfiguration
 
-				* Recycle Application		ApplicationRecycle
+	* Recycle Application		ApplicationRecycle
 
-				* Next Item			SmartWorklistMemberNextItem
+	* Next Item			SmartWorklistMemberNextItem
 
-				* Logout
+	* Logout
 
-				* - Icon used in place of text for menu option.
+	* - Icon used in place of text for menu option.
 
 ## 2020 Mar 10
 ### qbo.Application IService Logging - Feature Switch
