@@ -3,9 +3,9 @@
 Register User supports creating a new user and applying roles.
 ### Main Menu
 The Design menu has been broken out by section to account for appropriate system role access.
+
 				Menu				Permission
 				----				----------
-
 				Security			Security
 
 					User Accounts		PersonHome
