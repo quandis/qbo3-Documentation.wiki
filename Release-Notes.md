@@ -1,3 +1,55 @@
+## 2020 Apr 28
+### User Accounts
+Register User supports creating a new user and applying roles.
+### Main Menu
+The Design menu has been broken out by section to account for appropriate system role access.
+				Menu				Permission
+				----				----------
+
+				Security			Security
+
+					User Accounts		PersonHome
+					Roles			SystemRoleHome
+					Group Access		ObjectAccessHome
+					IP Addresses		SystemAddressHome
+
+				Templates			Templates
+
+					{Template}s		{Template}Home
+
+				Rules				Rules
+
+					Matrices		MatrixHome
+					Linked Objects		ObjectLinkHome
+					Business Rules		BusinessRuleHome
+
+				* Configuration			SystemConfiguration
+
+					Calendars		CalendarHome
+					Configuration Entries	ConfigurationEntryHome
+					Data Tuning		DatabaseHome
+					Encryption		EncryptionHome
+					Logging			LoggingHome
+					Modules			ObjectConfigurationHome
+					Module Designer		ImportFileNewObjectHome
+					Packages		ImportFilePackageList
+					Queuing			QueueHome
+					Routes			CustomRouteHome
+					Schedules		ScheduleHome
+					States			StateHome
+					Style Sheets		StyleSheetHome
+					ZIP Codes		ZipCodeHome
+
+				* Menu Designer			SystemConfiguration
+
+				* Recycle Application		ApplicationRecycle
+
+				* Next Item			SmartWorklistMemberNextItem
+
+				* Logout
+
+				* - Icon used in place of text for menu option.
+
 ## 2020 Mar 10
 ### qbo.Application IService Logging - Feature Switch
 `IncludeIServiceOperationAsLoggingCategory` now exists as an Application setting in `qbo.Application` that determines whether or not to add the operation/name of the IService as a category when logging after invoking the service. This is turned off by default, and allows easier control over IService logging as opposed to setting listeners for each of the different IService operations in a system.
