@@ -1,3 +1,13 @@
+## 2020 May 1
+### Login.ashx Home - RenderPassword & RenderRegistration
+
+The login page has been refactored in the following way:
+Introduction of `qbo.Application.Properties.Settings.RenderPassword` defaulting to `True`, and `qbo.Application.Properties.Settings.RenderRegistration`defaulting to `False`.
+
+In `Theme.Core.xslt`, template `MainMenuLogin` which renders the top bar of the login page, as well as template `Login` which renders the login controls have been updated to check for these particular settings.  If `RenderPassword` is set to true, the password reset link "Forgot Your Password?" will render in both places, and `RenderRegistration` in the same vein will render the registration link if its value is true.
+
+Since `RenderRegistration` is defaulted to `False`, if your product requires anonymous registration from this page, you must add a SystemDefault accordingly.
+
 ## 2020 Apr 28
 ### User Accounts
 Register User supports creating a new user and applying roles.
