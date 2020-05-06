@@ -1,3 +1,36 @@
+## 2020 May 5
+### Queuing Updates - Breaking Change
+
+Queuing has been updated to store queues in a dedicated SQL table. This allows for increased agility on creating and managing queues. Queues must be seeded into Queue table from Configuration entry. 
+
+Steps to migrate/seed:
+
+* Run latest DB project. The Pre /Post Deployment scripts in Core will create the necessary data structures AND update any records in ObjectQueue table.
+
+* Navigate to /Application/Queue.ashx/ConvertQueues. This will save and convert the Queues in ConfigurationEntry to the Queue table. It will also perform a second update on ObjectQueue table to bind records to the current Queue Uri values.
+
+New queue functionality supported:
+
+* Queue/Reset - Allows an existing Queue to be "reset" which clears the items and log. This is useful when a queue is erroneously loaded and the items need to be abandoned and not processed. The reset queue can be accessed and previous, valid items can be searched and moved to the active version of the queue. The command can be executed from the UI and will not hang the browser session.
+
+* Queue/ResetLog - Allows an existing QueueLog to be "reset". This will not remove the items in the queue but reset the log so the pending items are cleared
+
+* Queue/AutoCreate - Queues can be created dynamically with {ClassName}/Queue/{Operation}?QueueName={NewQueue}. New queues are defaulted with system settings and have an expiration applied so they can be removed later via automation
+
+* Queue History - QBO standard history pattern is now applicable to Queue table so that users can view history outside of Queue log
+
+* Queue/Delete will delete the queue record but will retain the underlying queue store and queue log for audit purposes. The command can be executed from the UI and will not hang the browser session.
+
+UI Updates 
+
+Queue.ashx has been updated to traditional QBO home page pattern:
+
+* Dashboard pattern implemented which allows filtering and sorting of queues
+* Search panel now supports summary pop out with Reset and History as commands off Edit button
+* Multiple queues can be selected for action. Previously only one queue was supported.
+* Queue Item search menu commands: Process,Delete and Move are only supported if Queue store supports ID searching (eg. ObjectQueue, ServiceBroker)
+
+
 ## 2020 May 1
 ### Login.ashx Home - RenderPassword & RenderRegistration
 
