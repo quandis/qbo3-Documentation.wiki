@@ -3,12 +3,28 @@
 
 Queuing has been updated to store queues in a dedicated SQL table. This allows for increased agility on creating and managing queues. Queues must be seeded into Queue table from Configuration entry. 
 
-Steps to migrate/seed:
+**Steps to migrate/seed Queues:**
 
 * Run latest DB project. The Pre /Post Deployment scripts in Core will create the necessary data structures AND update any records in ObjectQueue table.
 
 * Navigate to /Application/Queue.ashx/ConvertQueues. This will save and convert the Queues in ConfigurationEntry to the Queue table. It will also perform a second update on ObjectQueue table to bind records to the current Queue Uri values.
 
+* Rebuild Entity View: Design > Data Tuning > Entity View > Rebuild.
+
+**Optional Queue Log Reconnect:**
+
+After the update, QueueLog will be disconnected from the respective queues for pending items. This will not impact processing ability, but will disable search ability for these items. Users can optionally reconnect any pending QueueLog records with the following script:
+
+``` sql
+UPDATE QueueLog 
+	SET QueueLog.LoggingUri = Queue.LoggingUri
+FROM Queue,QueueLog
+INNER JOIN QueueLogCurrent
+	ON	QueueLog.QueueLogID = QueueLogCurrent.QueueLogID
+WHERE QueueLog.Queue = Queue.Queue
+	AND	QueueLog.LoggingUri IS NULL
+
+```
 New queue functionality supported:
 
 * Queue/Reset - Allows an existing Queue to be "reset" which clears the items and log. This is useful when a queue is erroneously loaded and the items need to be abandoned and not processed. The reset queue can be accessed and previous, valid items can be searched and moved to the active version of the queue. The command can be executed from the UI and will not hang the browser session.
