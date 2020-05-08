@@ -25,7 +25,7 @@ WHERE QueueLog.Queue = Queue.Queue
 	AND	QueueLog.LoggingUri IS NULL
 
 ```
-New queue functionality supported:
+**New queue functionality supported:**
 
 * Queue/Reset - Allows an existing Queue to be "reset" which clears the items and log. This is useful when a queue is erroneously loaded and the items need to be abandoned and not processed. The reset queue can be accessed and previous, valid items can be searched and moved to the active version of the queue. The command can be executed from the UI and will not hang the browser session.
 
@@ -37,7 +37,7 @@ New queue functionality supported:
 
 * Queue/Delete will delete the queue record but will retain the underlying queue store and queue log for audit purposes. The command can be executed from the UI and will not hang the browser session.
 
-UI Updates 
+**UI Updates**
 
 Queue.ashx has been updated to traditional QBO home page pattern:
 
@@ -46,6 +46,18 @@ Queue.ashx has been updated to traditional QBO home page pattern:
 * Multiple queues can be selected for action. Previously only one queue was supported.
 * Queue Item search menu commands: Process,Delete and Move are only supported if Queue store supports ID searching (eg. ObjectQueue, ServiceBroker)
 
+**Queuing Items From Data Tier**
+
+For any SQL queries that insert items directly into ObjectQueue, the queries must set ObjectQueue.Uri to CurrentQueue.Uri or they will be ignored by Queue Service. For example:
+
+``` sql
+INSERT INTO ObjectQueue({Columns}, Uri)
+	SELECT {Columns}, Queue.Uri
+FROM {Tables}, Queue
+
+WHERE {Tables.WHERE}
+        AND Queue.Queue = 'CurrentQueue'
+```
 
 ## 2020 May 1
 ### Login.ashx Home - RenderPassword & RenderRegistration
