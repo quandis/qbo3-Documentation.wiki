@@ -5,7 +5,7 @@ ConnectionStrings.config now comes with qbo3.Application as content, and is sour
 
 Pipelines are already set to modify this file appropriately per environment during release cycles.
 
-This aligns with the new qbo3.Fintech patterns, which facilitate much ease in developing and working with qbo3 locally, namely utilizing qbo3.Fintech.Local.
+This aligns with the new qbo3.Fintech patterns, which facilitate much ease in developing and working with qbo3 locally.
 
 ## 2020 May 5
 ### Queuing Updates - Breaking Change
