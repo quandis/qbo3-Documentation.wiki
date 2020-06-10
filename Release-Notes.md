@@ -1,3 +1,8 @@
+## 2020 June 10
+### QueueLog MySQL Support
+
+MySQL support is available for QueueLog. This allows instrumentation for Queue processing to occur in a separate DBMS. Please review qbo3.Logging.MySQL [readme](https://dev.azure.com/quandis/qbo3/_git/qbo3.Logging.MySQL?path=%2FREADME.md&version=GBmaster&_a=preview) for implementation details.
+
 ## 2020 May 5
 ### Queuing Updates - Breaking Change
 
