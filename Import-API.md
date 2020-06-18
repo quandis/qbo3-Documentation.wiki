@@ -9,7 +9,7 @@ The Import module facilitates data transforming and loading into QBO tables. Use
 |Class|Description|
 |-----|-----------|
 |ImportFileTemplate|Define how to process a given data source, including what IImportEngine to use.|
-|ImportFileMapping|Define translations between data source columns and QBO columns. This is a child of the ImportFileTemplate class.|
+|ImportFileMap|Define translations between data source columns and QBO columns. This is a child of the ImportFileTemplate class.|
 |ImportFile|Tracks a spreadsheet, XML or JSON file to be imported.|
 |ImportFileQueue|Track an individual record from an ImportFile.|
 |ImportLog|Logging data created during the processing of an ImportFile.|
