@@ -30,6 +30,13 @@ From Powershell:
 ```
 publish-qboSqlDatabase -database '{your-db-name}' -connectionString '{your-connection-string}' -dacpacpath'{path to the fintech.dacpac}'
 ```
+|Parameter|Description|
+|-|-|
+|database|Name of the target database. Any valid SQL Server database name is acceptable.|
+|connectionString|Connection string used to create or update the database and associated structures. DML permissions are required. A connection string typically looks like: `Server=ServerA\InstanceB;Database=myDatabase;UID=myDatabase-login@company.com;PWD=SomeT$ing!;Connection Timeout=30`.|
+|dacPacPath|Physical path to the .dacpac artifacts, such as `c:\downloads\quandis\fintech.dacpac`|
+
+> The `qbo4.Infrastructure` Powershell module includes the components needed to install `.dacpac` files on a SQL database. You should not need to pre-install any other SQL tools for this to work.
 
 ### Install the website
 
