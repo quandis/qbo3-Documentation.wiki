@@ -51,11 +51,20 @@ Using IIS Manager, you may create a new website, or install QBO to an existing w
 
 ![Application properties](https://github.com/quandis/qbo3-Documentation/blob/master/images/IIS.PackageInformation.png?raw=true)
 
-- qbo3 is normally installed in the root of the website; Application Path should be empty
-- SetupSystem should be True if this is the first time the website is being run against a brand-new database, False otherwise.
-- qbo.Default-Web.config connection string: the connection string the qbo3 application will use
-- qbo.AdHoc-Web.config connection string: the connection string used for ad-hoc queries (if you choose to enable them)
+- qbo3 is normally installed in the root of the website; **Application Path should be empty**
+- `SetupSystem` should be True if this is the first time the website is being run against a brand-new database, False otherwise.
+- `qbo.Default-Web.config` connection string: the connection string the qbo3 application will use
+- `qbo.AdHoc-Web.config` connection string: the connection string used for ad-hoc queries (if you choose to enable them)
 
+After clicking the next button, the package will be installed to the target website.
+
+Lastly, ensure permissions are set up correctly on the target website using a `qbo4.Infrastructure` Powershell command:
+
+```
+set-qbowebsite -name {the website name}
+```
+
+This will ensure the qbo3 application can write rolling logs, and modify `web.config` via Configuration Monitoring.
 
 ## Developer Installation
 
