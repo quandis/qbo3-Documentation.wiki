@@ -1,3 +1,44 @@
+## Powershell Installation
+
+To install qbo3 via Powershell:
+
+- Download the `qbo4.Infrastructure` Powershell module
+- Obtain a copy of qbo3 installation artifacts
+- Install the database
+- Install the website
+
+### Download the `qbo4.Infrastructure` Powershell module
+
+Run Powershell or Powershell ISE in Administrator mode:
+
+```
+install-module qbo4.Infrastructure
+import-module qbo4.Infrastructure
+```
+> If you encounter an error with `import-module`, it's likely that your Powershell instance had already loaded older versions of Microsoft dlls used by `qbo4.Infratructure`.  If that's the case, open a new Powershell instance, and ensure that you call `import-module qbo4.Infrastructure` first.
+
+### Obtain a copy of qbo3 installation artifacts
+
+The database artifacts are a series of .dacpac files, and the web artifact is a Microsoft Web Deployment package. These artifacts are built as part of Quandis' CI/CD pipeline. If you do not have access to Quandis' Azure Devops environment, please email your Quandis technical point of contact for copies of these artifacts.
+
+### Install the database
+
+This step assumes you have a SQL Server available to create a database in, and that you have a connection string with sufficient privileges to create a database and a variety of tables, indexes, and other typical artifacts of a database installation.  The `qbo4.Infrastructure` `publish-qbosqldatabase` command will use Microsoft's DAC library to install a new database, or upgrade an existing database.
+
+From Powershell:
+
+```
+publish-qboSqlDatabase -database '{your-db-name}' -connectionString '{your-connection-string}' -dacpacpath'{path to the fintech.dacpac}'
+```
+
+### Install the website
+
+Using IIS Manager, you may create a new website, or install QBO to an existing website (such as `Default Web Site`).
+
+1. Right-click on the website you wish to install qbo3 into, and choose Deploy > Import Application
+
+
+
 ## Developer Installation
 
 ### Prerequisites
