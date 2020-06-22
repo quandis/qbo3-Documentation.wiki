@@ -37,6 +37,24 @@ Using IIS Manager, you may create a new website, or install QBO to an existing w
 
 1. Right-click on the website you wish to install qbo3 into, and choose Deploy > Import Application
 
+![Deploy > Import Application](https://raw.githubusercontent.com/quandis/qbo3-Documentation/master/images/IIS.Deploy.png)
+
+2. Select the web deployment package artifact (.zip file):
+
+![Select deployment package zip file](https://raw.githubusercontent.com/quandis/qbo3-Documentation/master/images/IIS.SelectPackage.png)
+
+3. Select all contents (the default setting):
+
+![All contents](https://raw.githubusercontent.com/quandis/qbo3-Documentation/master/images/IIS.SelectContents.png)
+
+4. Set application properties
+
+![Application properties](https://github.com/quandis/qbo3-Documentation/blob/master/images/IIS.PackageInformation.png?raw=true)
+
+- qbo3 is normally installed in the root of the website; Application Path should be empty
+- SetupSystem should be True if this is the first time the website is being run against a brand-new database, False otherwise.
+- qbo.Default-Web.config connection string: the connection string the qbo3 application will use
+- qbo.AdHoc-Web.config connection string: the connection string used for ad-hoc queries (if you choose to enable them)
 
 
 ## Developer Installation
