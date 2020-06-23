@@ -132,6 +132,37 @@ Auto-scaling of both web and app servers can be configured to handle load that e
   * must include .NET framework 4.71 or later
   * Powershell 4 recommened
   * WebDeploy 3 or later recommended
+  * The following IIS components are commended: 
+    - Web-WebServer 
+    - Web-Common-Http
+    - Web-Default-Doc
+    - Web-Http-Errors
+    - Web-Static-Content
+    - Web-Http-Redirect
+    - Web-Health
+    - Web-Http-Logging
+    - Web-Custom-Logging
+    - Web-Log-Libraries
+    - Web-ODBC-Logging
+    - Web-Stat-Compression
+    - Web-Dyn-Compression
+    - Web-Security
+    - Web-Basic-Auth
+    - Web-CertProvider
+    - Web-Cert-Auth 
+    - Web-Url-Auth
+    - Web-App-Dev
+    - Web-Net-Ext
+    - Web-Net-Ext45
+    - Web-Asp-Net 
+    - Web-Asp-Net45 
+    - Web-ISAPI-Ext 
+    - Web-ISAPI-Filter 
+    - Web-Includes 
+    - Web-WebSockets 
+    - Web-Mgmt-Tools 
+    - Web-Scripting-Tools
+    - Web-Mgmt-Service
 * App Server: Microsoft Windows 2008 or later for installation of the qbo Queue Service
   * same setup as Web Server
 
