@@ -21,13 +21,31 @@ Queuing has been updated to store queues in a dedicated SQL table. This allows f
 After the update, QueueLog will be disconnected from the respective queues for pending items. This will not impact processing ability, but will disable search ability for these items. Users can optionally reconnect any pending QueueLog records with the following script:
 
 ``` sql
-UPDATE QueueLog 
-	SET QueueLog.LoggingUri = Queue.LoggingUri
-FROM Queue,QueueLog
-INNER JOIN QueueLogCurrent
-	ON	QueueLog.QueueLogID = QueueLogCurrent.QueueLogID
-WHERE QueueLog.Queue = Queue.Queue
-	AND	QueueLog.LoggingUri IS NULL
+DECLARE @BaseUrn nvarchar(50) = [insert BaseURN here];
+
+-- update FutureQueue
+
+DECLARE @FutureQueue nvarchar(50) = 'FutureQueue'; 
+
+DECLARE @FutureQueueLoggingUriID bigint = (SELECT QueueLogLookupID FROM QueueLogLookup WHERE uri IN (SELECT Queue.LoggingUri FROM Queue WHERE Queue = @FutureQueue)) 
+
+DECLARE @FutureQueueBaseUrnID bigint = (SELECT QueueLogLookupID FROM QueueLogLookup WHERE uri = @BaseUrn)
+
+UPDATE QueueLog      SET QueueLog.LoggingUriID = @FutureQueueLoggingUriID,     QueueLog.BaseUrnID = @FutureQueueBaseUrnID
+
+FROM Queue,QueueLog INNER JOIN QueueLogCurrent     ON    QueueLog.QueueLogID = QueueLogCurrent.QueueLogID WHERE QueueLog.Queue = Queue.Queue     AND    QueueLog.Queue = @FutureQueue     AND QueueLog.LoggingUriID IS NULL
+
+-- update FailureQueue
+
+DECLARE @FailureQueue nvarchar(50) = 'FailureQueue'; 
+
+DECLARE @FailureQueueLoggingUriID bigint = (SELECT QueueLogLookupID FROM QueueLogLookup WHERE uri IN (SELECT Queue.LoggingUri FROM Queue WHERE Queue = @FailureQueue)) 
+
+DECLARE @FailureQueueBaseUrnID bigint = (SELECT QueueLogLookupID FROM QueueLogLookup WHERE uri = @BaseUrn)
+
+UPDATE QueueLog      SET QueueLog.LoggingUriID = @FailureQueueLoggingUriID,     QueueLog.BaseUrnID = @FailureQueueBaseUrnID
+
+FROM Queue,QueueLog INNER JOIN QueueLogCurrent     ON    QueueLog.QueueLogID = QueueLogCurrent.QueueLogID WHERE QueueLog.Queue = Queue.Queue     AND    QueueLog.Queue = @FailureQueue     AND QueueLog.LoggingUriID IS NULL
 
 ```
 **New queue functionality supported:**
