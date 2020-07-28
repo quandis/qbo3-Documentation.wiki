@@ -1,6 +1,7 @@
 QBO uses several tools to automate testing:
 
-* `Microsoft.VisualStudio.TestTools.UnitTesting` for unit and integration testing of server-side components
+* `xUnit` for any new unit and integration tests of server-side components
+* `Microsoft.VisualStudio.TestTools.UnitTesting` from legacy unit and integration tests of server-side components
 * [`Jasmine`](https://jasmine.github.io/) for integration testing of client configuration and the user experience (UX), and
 * [`loader.io`](https://loader.io/) for load and concurrency testing of server farms
 
