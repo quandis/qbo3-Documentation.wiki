@@ -246,21 +246,20 @@ WHERE Organization.Organization = 'Acme Lawfirm'
 
 QBO data tables include a trigger to populate a corresponding `{Table}History` with any changes made to the table. For example:
 
-|Table|History|
+|Table|History Table|
 |-|-|
-|Attachment|AttachmentHistory|
-|Contact|ContactHistory|
-|Decision|DecisionHistory|
+|`Attachment`|`AttachmentHistory`|
+|`Contact`|`ContactHistory`|
+|`Decision`|`DecisionHistory`|
 |etc...||
 
 This pattern includes:
 
-- A column in the history table matching each table column except for `Created*` and `Updated*`
+- A column in the history table matching each table column **except for** `Created*` and `Updated*`
 - A `RevisionDate` column timestamped by the trigger to indicate the date the change was made
 - A `RevisionPersonID` column stamped by the trigger indicating the user causing the change
   - this requires that the `UserID` be available via `SET CONTEXT`; see standard `UPDATE` statements
 
 History tables provide an audit trail of changes, and are **not intended** for OLTP queries. They are useful for manual review on a case-by-case basis.
 
-History tables should be purged frequently; 3 months of history is generally recommended \
-but may be modified according to a client's data retention requirements.
+History tables should be purged frequently; 3 months of history is generally recommended but may be modified according to a client's data retention requirements.
