@@ -6,6 +6,8 @@ QBO includes patterns across many of our modules, including:
 |[GenericObject](#genericobject)|Class that can be bound to any parent.|
 |[Templates](#templates)|A template describes how an instance should behave.|
 |[User Interface](#user-interface)|Common patterns used when implementing the user interface.|
+|[Data Table Inheritance](#data-table-inheritance)|Normalization of data and functionality across tables.|
+|[History](#history)|Audit trail pattern implemented by the database.|
 
 ## Naming
 
@@ -238,5 +240,27 @@ SELECT *
 FROM Process
   INNER JOIN Organization ON Organization.OrganizationID = Process.AssignedOrganizationID
 WHERE Organization.Organization = 'Acme Lawfirm'
-
 ```
+
+## History
+
+QBO data tables include a trigger to populate a corresponding `{Table}History` with any changes made to the table. For example:
+
+|Table|History|
+|-|-|
+|Attachment|AttachmentHistory|
+|Contact|ContactHistory|
+|Decision|DecisionHistory|
+|etc...||
+
+This pattern includes:
+
+- A column in the history table matching each table column except for `Created*` and `Updated*`
+- A `RevisionDate` column timestamped by the trigger to indicate the date the change was made
+- A `RevisionPersonID` column stamped by the trigger indicating the user causing the change
+  - this requires that the `UserID` be available via `SET CONTEXT`; see standard `UPDATE` statements
+
+History tables provide an audit trail of changes, and are **not intended** for OLTP queries. They are useful for manual review on a case-by-case basis.
+
+History tables should be purged frequently; 3 months of history is generally recommended \
+but may be modified according to a client's data retention requirements.
