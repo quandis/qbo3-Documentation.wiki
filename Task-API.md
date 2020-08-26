@@ -92,6 +92,23 @@ Will result in:
 * Creation of a `SmartWorklist` (current worklist of `My Sample Task` items)
 * Creation of 3 `SmartWorklistMember` rows: 1 for each task created
 
+### Querying Tasks with User-Defined Fields
+
+The `ImportForm/ExecuteFlat` method will transform user-defined fields into traditional columns when generating output. Given as task named 'Quote' with the following user-defined fields:
+
+- QuoteDate
+- QuoteAmount
+
+The following call:
+
+```
+api/importform/executeflat?Operation=Search&ImportForm=Quote
+```
+
+will include `QuoteDate` and `QuoteAmount` as columns.
+
+> The `ImportForm` rows return may have heterogeneous `XmlData`: a new column will be output for each distinct node in the xml.
+
 ## Smart Worklists
 
 Every form you create will automatically have a Smart Worklist created in conjunction with it (though not all Smart Worklists need to be forms-based).
