@@ -1,3 +1,9 @@
+## 2020 September 9
+### Spec.Libraries.js
+
+This Jasmine test verifies that all Javascript and CSS libraries load without errors.
+Available on the Specifications page under Application/Libraries.
+
 ## 2020 June 10
 ### QueueLog MySQL Support
 
