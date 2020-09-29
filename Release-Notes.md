@@ -1,3 +1,44 @@
+## 2020 September 29
+
+### CodeMirror Refactoring
+
+The `qbo.ApplicationWeb` project has included `CodeMirror` as part of the QBO source to assist with browser-based editing for code: SQL, XML, XSLT. To keep this code up to date:
+
+- all UI references in the qbo3 repository have been updated to [reference `CodeMirror` via a CDN](https://cdnjs.com/libraries/codemirror) (content delivery network)
+- the `CodeMirror` folder has been removed from the `qbo.ApplicationWeb` project
+  - the content has not been deleted from GIT, in case we need a ready reference to compare to
+
+To render `CodeMirror`:
+
+```html
+<link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/codemirror/5.58.1/codemirror.min.css" integrity="sha512-xIf9AdJauwKIVtrVRZ0i4nHP61Ogx9fSRAkCLecmE2dL/U8ioWpDvFCAy4dcfecN72HHB9+7FfQj3aiO68aaaw==" crossorigin="anonymous" />
+<script src="//cdnjs.cloudflare.com/ajax/libs/codemirror/5.58.1/codemirror.min.js" integrity="sha512-WWC1A/JchDFZ2ZGaNyMC7CmPFXGLI/6Ih7WN6YG0DX1NGMkW5lqCVFxCmEx3e56Z7iqdQGpO0f+m2t9CJhdb2Q==" crossorigin="anonymous"></script>
+```
+
+To include extensions like xml helpers, include the extensions similar to:
+
+```html
+<link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/codemirror/5.58.1/addon/hint/show-hint.min.css" integrity="sha512-OmcLQEy8iGiD7PSm85s06dnR7G7C9C0VqahIPAj/KHk5RpOCmnC6R2ob1oK4/uwYhWa9BF1GC6tzxsC8TIx7Jg==" crossorigin="anonymous" />
+<script src="//cdnjs.cloudflare.com/ajax/libs/codemirror/5.58.1/addon/hint/show-hint.min.js" integrity="sha512-ge9uKCpgPmuJY2e2zPXhpYCZfyb1/R7KOOfMZ3SzSX3ZayWpINs3sHnI8LGEHUf6UOFX/D03FVHgR36uRL8/Vw==" crossorigin="anonymous"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/codemirror/5.58.1/addon/edit/closetag.min.js" integrity="sha512-8Ai5rTwZGpdbVS8LHO3VegWyY7OauoOBLgz7xnrEbpivphLu2x/TShlyVfN3l4Rjx0+XE3hWWJFyzopv3Lo1yA==" crossorigin="anonymous"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/codemirror/5.58.1/addon/hint/xml-hint.min.js" integrity="sha512-XtLGFClKrm3hNY3bS01LPiIkF64i9CnlxCqj5O+TSQq7UW8kFhFIc3kOR3bJ98h4ThxFaKdJA9PpQC76LvD/oQ==" crossorigin="anonymous"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/codemirror/5.58.1/mode/xml/xml.min.js" integrity="sha512-k1HnoY9EXahEfPz7kq/lD9DltloKH9OrB9XNKYoUQrNz9epe5F4mQP5PfuIfeRfoXHkNrE0gF3Mx4LhC5BVl9Q==" crossorigin="anonymous"></script>
+```
+
+> Use of `href="//[...]"` and `src="//[...]"` instructs modern browsers to load the content using the same protocol (http or https) as the hosting page. This avoids security warnings about mixed content.
+
+
+The current version of `CodeMirror` has slightly different `.css`, which required a small change to `qbo.less`:
+
+```css
+.CodeMirror span {
+    padding-top: 0px !important;
+}
+```
+
+
+There is a small risk that a client's network blocks the CDN we've chosen to reference (cdnjs.cloudflare.com). 
+
 ## 2020 September 9
 ### Spec.Libraries.js
 
