@@ -1,3 +1,19 @@
+## 2020 October 12
+
+### ImportForm/Extranet Filter
+
+Previously extranet access was checked using the following logic:
+
+Not enabled: 	Created Person OR Parent
+Parent enabled:	Created Person OR Parent
+Form enabled:	Created Person OR (Template AND Parent)
+
+Extranet access is now checked as follows:
+
+Not enabled:	Template
+Parent enabled:	Template AND Parent
+Form enabled:	Template AND ImportForm Access
+
 ## 2020 September 29
 
 ### CodeMirror Refactoring
