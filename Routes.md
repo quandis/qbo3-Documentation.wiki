@@ -136,7 +136,7 @@ This is a hook to invoke any QBO operation via a RESTful syntax where all parame
 
 Aliases of QBO classes can be implement with custom routes, and include standard parameters. For example, the `Process` class might be used to manage Projects, using a custom route:
 
-```
+```xml
 <CustomRoute Name="Projects" Url="projects/{operation}" MethodSignature="Process/{operation}"/>
 ```
 
@@ -187,7 +187,7 @@ QBO was created in part with code generators, for which abstracting the correct 
 
 If you prefer plural, you can easily use custom routes to enable them. For example, if you wish to access the `Attachment` module via a `documents` endpoint:
 
-```
+```xml
 <CustomRoute Name="Documents" Url="documents/{operation}" MethodSignature="Attachment/{operation}"/>
 ```
 
@@ -227,7 +227,7 @@ HTTP Verb Update
 
 The following snippet should be added to `web.config` to enable all verbs, and to ensure that `WebDAV` does not intercept and reject `PUT` and `DELETE`. If the default `WebDAV` is configured, `WebDAV` will intercept `PUT` and `DELETE` verbs, returning 405 errors (method not allowed).
 
-```
+```xml
 <system.webServer>
     <handlers>
       <remove name="ExtensionlessUrlHandler-Integrated-4.0" />
