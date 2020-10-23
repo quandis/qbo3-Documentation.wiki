@@ -89,6 +89,14 @@ The `Attachment` class supports dynamic compression of files to help manage spac
 |`DeleteAsync(string path)`|Deletes a file from `path` in a repository.|
 |`Rename(string oldPath, string newPath)`|Renames an existing file.|
 
+These methods can be invoked from the `FileObject.ashx` endpoint directly:
+
+```http
+FileObject.ashx/ReadFile?FileObject=AmazonS3&Path=/Loan/12345/MyLoanDoc.pdf
+FileObject.ashx/ListFiles?FileObject=AmazonS3&Path=/Loan/12345/&Pattern=*&Depth=0
+FileObject.ashx/DeleteFile?FileObject=AmazonS3&Path=/Loan/12345/MyLoanDoc.pdf
+```
+
 ### Upload a small file
 
 ```
@@ -495,3 +503,5 @@ Configuration Entry example:
 ​      </ConfigurationXml>
 ​    </ConfigurationEntryItem>
 ```
+
+## 
