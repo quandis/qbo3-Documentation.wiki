@@ -25,7 +25,7 @@ From Design > Configuration > Modules, choose a module to extend with a Service 
 - Plugin Type: qbo.Application.Services.SqlService, qbo.Application
 - Endpoint: DataWarehouse:pMyFancyStoredProcedure
 
-Once configured, you may call `Message/MyNewService`, a receive the results of the `pMyFancyStoredProcedure`. Of course, the new method signature can be used from other QBO components, including workflow steps, batching, document generation and more.
+Once configured, you may call `Message/MyNewService`, and receive the results of the `pMyFancyStoredProcedure`. Of course, the new method signature can be used from other QBO components, including workflow steps, batching, document generation and more.
 
 If `pMyFancyStoredProcedure` contains parameters, you can simply pass those parameter to the method signature. Assuming `pMyFancyStoredProcedure` includes the parameters `@State` and `@Age`, invoke the method signature like this:
 
@@ -33,7 +33,15 @@ If `pMyFancyStoredProcedure` contains parameters, you can simply pass those para
 Message/MyNewService?State=TX&Age=21
 ```
 
-### Sample Configuration XML:
+will ultimately call:
+
+```sql
+EXEC pMyFancyStoredProcedure @State='Tx', @Age=21
+```
+
+### Sample Configuration XML
+
+Rather than configure the `MyNewService` manually, one may do so programmatically by importing the following:
 
 ``` xml
 <ConfigurationEntryCollection>
@@ -51,7 +59,7 @@ Message/MyNewService?State=TX&Age=21
 
 ## Service configuration for a custom statement
 
-Instead of targeting a stored procedure, you can have QBO generate a full SQL statement to be passed to the DataWarehouse. For this example, let's extend the `Contact` module. From Design > Configuration > Modules > Contact, select the Statements tab and add statement:
+Instead of targeting a stored procedure, you can have QBO generate a full SQL statement to be passed to the `DataWarehouse`. For this example, let's extend the `Contact` module. From Design > Configuration > Modules > Contact, select the Statements tab and add statement:
 
 - Name: MyCoolStatement
 - Return Type: DataSet
