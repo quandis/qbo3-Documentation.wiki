@@ -79,7 +79,7 @@ Bulk Import Engines operate by using SQL Bulk Import to read text or Excel based
 Please peform the follwong in a lower enviornment:
 
 * Update respective one-click NuGets. All Core/Web NuGets, DacPacs and plug-ins should update. 
-* Generate a DB Script based on new DacPacs. Examine script and look for `DateTimeOffsetConversion`. This ensures Pre and Post scripts are correctly referneced
+* Generate a DB Script based on new DacPacs. Examine script and look for `DateTimeOffsetConversion`. This ensures Pre and Post scripts are correctly referenced
 * Execute database script to convert database schema
 * Target statement conversion using pStatementDateTimeOffsetDetect
 
