@@ -85,7 +85,7 @@ Please peform the follwong in a lower enviornment:
 
 Please note:
 * If the production environment is significnatly larger than lower environments please perform a dry run database conversion on backup of production.
-* NuGet dates should relfect 10/28/2020 or later. If a NuGet does not update it should be rebuilt with latest references and republished
+* NuGet dates should relfect 10/28/2020 or later. If a NuGet does not update it should be rebuilt with latest references and republished.
 
 ## 2020 October 12
 
