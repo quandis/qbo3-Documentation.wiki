@@ -92,7 +92,7 @@ ImportFile/Watch?Template=My Custom Contact Import&FileObject=SomeClientFtpSite&
 
 Some Excel spreadsheets can result in duplicate rows being processed, or even fail to process at all.
 
-Quandis uses Microsoft's ACE drivers to read Excel spreadsheets. If Excel has been 'configured' with anything 'extra' such as **filters** or **regions**, the ACE drivers could error, such as sometimes list a row twice. For example, in the image below, note the filters that have been added to the header row. This is an example of a spreadsheet that the ACE driver's 'get confused' with, resulting in duplicate rows.
+Quandis uses Microsoft's [ACE drivers](https://www.microsoft.com/en-us/download/details.aspx?id=13255) to read Excel spreadsheets. If Excel has been 'configured' with anything 'extra' such as **filters** or **regions**, the ACE drivers could error, such as sometimes list a row twice. For example, in the image below, note the filters that have been added to the header row. This is an example of a spreadsheet that the ACE driver's 'get confused' with, resulting in duplicate rows.
 
 ![Excel duplicates](http://blog.quandis.com/_/rsrc/1495727195216/troubleshooting/importingexceldataduplicates/Excel.Filters.png?height=400)
 
@@ -112,6 +112,8 @@ Excel features that seem to cause errors are:
 * Functions
 
 Tip: If working with 'labels' that only contain numbers such as postal codes or loan numbers, include a single quote at the beginning of the values to retain leading zeros, such as '02171 or '0000001.
+
+> To run the 64 bit [ACE drivers](https://www.microsoft.com/en-us/download/details.aspx?id=13255) on IIS, ensure the IIS Application Pool `Enable32BitApplications` setting is set to false
 
 ### XmlEngine
 
