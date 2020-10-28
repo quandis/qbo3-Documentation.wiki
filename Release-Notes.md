@@ -2,7 +2,7 @@
 
 ### DateTimeOffset Update - Breaking Change
 
-QBO core has been extended to support DateTimeOffset (DTO) datatypes in app, data and web tiers. Supporting DTO provides additional date precision that allows the application to function in disparate time zones. Note DBMS in newer installs is targeted to UTC. For more information on choosing the correct date types withing QBO, please refer to QBO.wiki -> [Defining Data Types](https://dev.azure.com/quandis/qbo3/_wiki/wikis/QBO.wiki/218/Defining-Date-Types).
+QBO core has been extended to support DateTimeOffset (DTO) datatypes in app, data and web tiers. Supporting DTO provides additional date precision that allows the application to function in disparate time zones. Note DBMS in newer installs is targeted to UTC. For more information on choosing the correct date types when defining QBO objects, please refer to QBO.wiki -> [Defining Data Types](https://dev.azure.com/quandis/qbo3/_wiki/wikis/QBO.wiki/218/Defining-Date-Types).
 
 
 Each respective application _**requires conversion**_ to support this update. Please read this entire post and then focus on the **Steps To Update** section.
