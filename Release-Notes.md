@@ -1,3 +1,16 @@
+## 2020 October 30
+### qbo.Attachment.Amazon - Breaking Change
+
+S3FileObject has been updated to address an AWS pathing limitation. This results in a breaking change for **existing S3 File Objects in use**. For new file objects that have not yet saved any files to S3 there are no breaking changes.
+
+The fix for existing file objects is to append the Settings attribute with `Settings="S3RootFolder=qboRoot"`. Eg. 
+
+`<FileObject Name="AmazonS3" Type="qbo.Attachment.Amazon.S3FileObject, qbo.Attachment.Amazon" Compression="false" Uri="https://site.s3.amazonaws.com/" Settings="S3RootFolder=qboRoot">
+          ...
+        </FileObject>`
+
+This update will append `qboRoot` to the root path of Amazon Key / PathURL to allow existing pathing to function. For newer installs, `qboRoot` is excluded from root path.
+
 ## 2020 October 29
 
 ### DateTimeOffset Update - Breaking Change
