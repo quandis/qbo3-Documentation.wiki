@@ -1,4 +1,4 @@
-## 2020 October 28 (Release Note In Progress)
+## 2020 October 29
 
 ### DateTimeOffset Update - Breaking Change
 
@@ -49,13 +49,15 @@ The practical risk is date values will be converted to a time zone off by one ho
 
 **Custom statement conversion to DTO**
 
-Custom statements may require an update to conform to DTO data types. For example, if there is a custom statement that queries Decision.ActualCompletion based on a date range, the Db parameter types should change from DateTime to DateTimeOffset. The stored procedure `pStatementDateTimeOffsetDetect` can be used as a tool to identify custom statements that contain DateTime patterns. This stored procedure works in conjuntion with `pStatementDateTimeOffsetConvert.sql` which converts statements. Usage:
+Custom statements may require an update to conform to DTO data types. For example, if there is a custom statement that queries Decision.ActualCompletion based on a date range, the Db parameter types should change from DateTime to DateTimeOffset. `ConfigurationEntry/EntryDateTimeDetect` can be used as a tool to identify custom statements that contain DateTime patterns. This statement works in conjunction with `ConfigurationEntry/EntryDateTimeConvert` which converts statements. 
 
-* Invoke pStatementDateTimeOffsetDetect @Catelog = {ConfigurationEntry.Catelog} - This will return any statements that contain DateTime patterns. Note it will exclude any statements that have already been converted
-* Examime each statement it detects and modify any DateTime references. You can optionally invoke pStatementDateTimeOffsetConvert
-* pStatementDateTimeOffsetConvert will string replece DateTime with DateTimeOffset and backup original statement with a datetime stamp
+Usage:
 
-Statement conversion should be performed in a lower environment and tested.
+* Execute `/Report/Excel.ashx/ConfigurationEntry/EntryDateTimeDetect`- This will identify any statements that contain DateTime patterns. 
+* Examine each statement and modify any DateTime references OR optionally invoke `ConfigurationEntry/EntryDateTimeConvert`. The report will provide a link for each convert statement. 
+* EntryDateTimeConvert will string replace DateTime with DateTimeOffset and create a backup of original statement with a datetime stamp that can be accessed from the application
+
+Statement conversion should be performed in a lower environment and tested. EntryDateTimeDetect will exclude any statements that have already been converted
 
 **Web / App Tier conversion to DTO**
 
@@ -76,7 +78,7 @@ Bulk Import Engines operate by using SQL Bulk Import to read text or Excel based
 
 ### Steps to Update
 
-Please peform the follwong in a lower enviornment:
+Please perform the following in a lower environment:
 
 * Update respective one-click NuGets. All Core/Web NuGets, DacPacs and plug-ins should update. 
 * Generate a DB Script based on new DacPacs. Examine script and look for `DateTimeOffsetConversion`. This ensures Pre and Post scripts are correctly referenced
@@ -84,8 +86,8 @@ Please peform the follwong in a lower enviornment:
 * Target statement conversion using pStatementDateTimeOffsetDetect
 
 Please note:
-* If the production environment is significnatly larger than lower environments please perform a dry run database conversion on backup of production.
-* NuGet dates should relfect 10/28/2020 or later. If a NuGet does not update it should be rebuilt with latest references and republished.
+* If the production environment is significantly larger than lower environments please perform a dry run database conversion on backup of production.
+* NuGet plug-in dates **should reflect 10/29/2020** or later. If a NuGet does not update, in most cases it should be rebuilt with latest references and republished.
 
 ## 2020 October 12
 
