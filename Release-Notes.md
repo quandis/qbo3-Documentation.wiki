@@ -94,9 +94,11 @@ Bulk Import Engines operate by using SQL Bulk Import to read text or Excel based
 Please perform the following in a lower environment:
 
 * Update respective one-click NuGets. All Core/Web NuGets, DacPacs and plug-ins should update. 
-* Generate a DB Script based on new DacPacs. Examine script and look for `DateTimeOffsetConversion`. This ensures Pre and Post scripts are correctly referenced
+* Script Entity/Entity Parent in target database
+* Generate a DB Script based on new DacPacs. Examine script and look for `DateTimeOffsetConversion`. This ensures Pre and Post scripts are correctly referenced. In some cases script will not generate due warning `Changes to [dbo].[Table] might introduce run-time errors in [dbo].[Entity]`. At this point you'll need to drop Entity and EntityParent but you can rely on backups
 * Execute database script to convert database schema
 * Target statement conversion using pStatementDateTimeOffsetDetect
+* Rebuild / Deploy Entity/EnityParent
 
 Please note:
 * If the production environment is significantly larger than lower environments please perform a dry run database conversion on backup of production.
