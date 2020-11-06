@@ -97,7 +97,7 @@ Please perform the following in a lower environment:
 * Backup Entity/Entity Parent in target database by scripting from SSMS
 * Generate a DB Script based on new DacPacs. Examine script and look for `DateTimeOffsetConversion`. This ensures Pre and Post scripts are correctly referenced. In some cases script will not generate due warnings on `Changes to [dbo].[Table] might introduce run-time errors in [dbo].[Entity]`. At this point you'll need to drop Entity and EntityParent and regenerate
 * Execute database script to convert database schema
-* Target statement conversion using pStatementDateTimeOffsetDetect
+* Target custom DateTime statement conversion using `ConfigurationEntry/EntryDateTimeDetect`
 * Restore Entity/EntityParent by backup or rebuild
 
 Please note:
