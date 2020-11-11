@@ -81,6 +81,20 @@ Each workflow step includes six dates:
 
 > Note: reference date calculations do not occur until `DecisionStep/Start` is called. Thus, if you have asynchronous steps, they will initially have an estimated completion date based on the step's start date.  Once the step's `Start` method has been called, the `EstimatedCompletion` date will be recalculated in relation to the reference date. This is because step completion dates are initially calculated in bulk in the data tier, but the reference date calculations rely on `XPath` expression evaluation done in the application tier.
 
+## Polling Delays
+
+A `Polling` step can be used to cause the workflow to wait. Add a polling step, and in the if/then definition area, use:
+
+```
+Formatting:dateDiff(//ActualStart, today, d) >= 3
+```
+
+This XPath expression leverages QBO's `Formatting` extension's `dateDiff` function, where:
+
+- `ActualStart` is the start date of the polling step, 
+- `today` is a string that QBO interprets to DateTime.Now, and
+- `d` specifies that we want the number of days difference between the two dates
+
 ## Step Repeatability
 
 Typically, a step in a workflow occurs once per workflow. This can be overridden, however, to handle different use cases:
