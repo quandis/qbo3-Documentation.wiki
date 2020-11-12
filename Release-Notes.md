@@ -54,9 +54,9 @@ Script.PostDeployment.sql
 * SystemDefault: `DateTimeOffset.TimeZone`, Value `Pacific Standard Time` - used with SQL Server 2016 or later
 * SystemDefault: `DateTimeOffset.TimeZoneOffset`, Value `-07:00` - used with pre SQL Server 2016
 
-It's preferred for the conversion to occur on SQL Server **2016** or later as `AT TIME ZONE` will be utilized. This ensures any dates which fall into Daylight Savings Time are correctly converted. SQL Server will automatically toggle the time zone based on date value relying on the OS for date lookup. For pre 2016, an older TSQL pattern `TODATETIMEOFFSET {TimeZone}` is static and does not correctly convert dates that fall into daylight savings. 
+It's preferred for the conversion to occur on SQL Server **2016** or later as `AT TIME ZONE` will be utilized to set the time zone. This ensures any dates which fall into Daylight Savings Time are converted using the operating system. SQL Server will automatically toggle the time zone based on date value. For pre 2016, date conversion is routed through SQL QBO UDF dbo.SQL2012DTOConvert which checks a lookup table `DSTMapV2` to convert the value. `DSTMapV2` is automatatically seeded with latest database updates.
 
-The practical risk is date values will be converted to a time zone off by one hour causing the day to roll to a previous day. 
+The practical risk (although very low) is date values will be converted to a time zone off by one hour causing the day to roll to a previous day. 
 * Eg. ImportForm.ActualCompletion is set to `12/1/2019 00:00 -07:00` when it should be `12/1/2019 00:00 -08:00` if the application is set to run in PDT. * `12/1/2019 00:00 -07:00` is actually `11/30/2019 23:00 -08:00`
 
 
@@ -80,9 +80,11 @@ All statements part of embedded resources in Core objects have been converted to
 
 Bulk Import Engines operate by using SQL Bulk Import to read text or Excel based files into a transient table and then invoking a custom statement to update QBO from the transient table. Text and Excel bulk engines have been updated to import all fields detected as DateTimeOffset. This allows date precision to be captured on import and optionally carried into respective QBO tables. For example:
 
-* Text File may contain birthdate and QBO statement targets updating Contact.BirthDate. transient.birthdate will be type DTO and existing statement will implicity convert DateTimeOffset to DateTime
+* Text File may contain birthdate and QBO statement targets updating Contact.BirthDate. transient.birthdate will be type DTO and existing statement will implicitly convert DateTimeOffset to DateTime
 
 * Text File may contain ScheduledSaleDate and QBO statement targets updating ImportForm.ActualCompletion. transient.ScheduledSaleDate will be type DTO and existing statement will correctly ImportForm.ActualCompletion timezone
+
+* SqlBulkEngine related imports may require an update to their ImportFileMap entries. For any mapping that previously targeted a DateTime column which has been converted to DateTimeOffset, set ImportFileMap.DataType = `DateTimeOffset`. For example, any mapping that targets Process.OpendedDate should have ImportFileMap.DataType = `DateTimeOffset`.
 
 **Assembly Guidelines**
 
