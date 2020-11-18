@@ -4,7 +4,7 @@ The Import module facilitates data transforming and loading into QBO tables. Use
 * Users dragging and dropping spreadsheets, delimited or XML files onto a web page
 * Accepting an inbound web request, transforming the data, and executing method signatures
 
-## Classes
+# Classes
 
 |Class|Description|
 |-----|-----------|
@@ -15,7 +15,7 @@ The Import module facilitates data transforming and loading into QBO tables. Use
 |ImportLog|Logging data created during the processing of an ImportFile.|
 |ServiceRequest|Logs the processing of inbound or outbound third-party API calls.|
 
-## Import different data types
+# Import different data types
 
 The Import module includes several classes to manage the importing of data, including:
 
@@ -24,7 +24,7 @@ The Import module includes several classes to manage the importing of data, incl
 - **SqlBulkEngine**: bulk copies spreadsheet data into SQL server, and (optionally) executes a post-import statement to transform and load the data into QBO tables.
 - **TaskEngine**: creates a task template based on a spreadsheet's columns, and creates a task for each row in the spreadsheet.
 
-### Batch Engine
+# Batch Engine
 
 The `BatchEngine` handles everyone's favorite method of data exchange: the spreadsheet. Any QBO method signature can be invoked using a spreadsheet, simply by defining the appropriate column names.
 If you name the first two columns as `ClassName` and `Operation`, the remaining columns simply need to match the QBO class properties (column names).
@@ -87,8 +87,41 @@ Once created, the following method signature will start watching an FTP site, an
 ```
 ImportFile/Watch?Template=My Custom Contact Import&FileObject=SomeClientFtpSite&Path=/outbound/*.xslx
 ```
+## Exposing Ad-Hoc Data throughout QBO
 
-#### Errors using Excel files, such as processing duplicate records.
+Both the `BatchApply` and `Workflow Advanced Step` features store ad-hoc data (e.g. user-defined fields) in the `ImportFileQueue` module. By default, this data is associated with the `ImportFile` module, which is the parent of `ImportFileQueue`. However, it is frequently useful to expose this data as a child of the objects created by the `ImportFileQueue`. This is configured by:
+
+- Navigating to `Configuration > Data Tuning`
+- Select the `Entity View` from the `Data Tuning Menu`
+- In the row for `Import File Queue`, click on the `Entity Parent` column's `Included' link, and enter the following custom SQL:
+
+```sql
+SELECT 'ImportFileQueue' AS Object,
+ ImportFileQueueID AS ObjectID,
+ ImportFileQueue AS Label,
+ Object AS Parent,
+ ObjectID AS ParentID
+FROM ImportFileQueue WITH (NOLOCK)
+
+UNION ALL
+
+SELECT 'ImportFileQueue' AS Object,
+ ImportFileQueueID AS ObjectID,
+ ImportFileQueue AS Label,
+ DecisionStep.Object AS Parent,
+ DecisionStep.ObjectID AS ParentID
+FROM
+ImportFileQueue WITH (NOLOCK)
+  INNER JOIN DecisionStep WITH (NOLOCK)
+    ON DecisionStep.DecisionID = ImportFileQueue.ObjectID
+WHERE
+  ImportFileQueue.Object = 'Decision'
+  AND ImportFileQueue.ObjectID IS NOT NULL
+```
+
+> If the `Import File Queue` `Entity Parent` column link says `Custom` instead of `Included`, this change has already been made.
+
+## Errors using Excel files, such as processing duplicate records.
 
 Some Excel spreadsheets can result in duplicate rows being processed, or even fail to process at all.
 
@@ -115,7 +148,7 @@ Tip: If working with 'labels' that only contain numbers such as postal codes or 
 
 > To run the 64 bit [ACE drivers](https://www.microsoft.com/en-us/download/details.aspx?id=13255) on IIS, ensure the IIS Application Pool `Enable32BitApplications` setting is set to false
 
-### XmlEngine
+# XmlEngine
 
 The XmlEngine processes heterogeneous method signatures. 
 
@@ -175,7 +208,7 @@ In this example:
 * `ServicerID` is a foreign key; QBO recognizes `<Servicer>` element as representing `Organization.Organization`
 * `Messages` is a child class to all QBO classes; QBO will import 2 `Message` rows from this example, bound to the `Loan`
 
-### SQL Bulk Engine
+# SQL Bulk Engine
 
 The `SqlBulkEngine` allows a power user to easily map text file data into multiple tables. It works as follows:
 
@@ -197,7 +230,7 @@ There a several options (placed in `ImportFileTemplate.Parameters`) one can use 
 * `Always`: Import File Map rows are always created (if not present)
 * `Never`: Import File Map rows are never created automatically
 
-#### Statement Processing
+## Statement Processing
 
 When configuring a statement, several SQL substitution patterns are available:
 
