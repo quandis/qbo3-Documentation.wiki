@@ -387,13 +387,13 @@ For example, given the prompt:
 
 the following results would be obtained:
 
-* "I promise to pay U.S. 50,500.25 (this amount is called 'Principle')" => 350000.25
-* "I promise to pay U.S. 50500.25 (this amount is called 'Principle')" => 350000.25
-* "I promise to pay U.S. 505,00.25 (this amount is called 'Principle')" => no match because 505,00.25 is not a valid monetary amount
+* "I promise to pay U.S. $350,500.25 (this amount is called 'Principle')" => 350000.25
+* "I promise to pay U.S. $350500.25 (this amount is called 'Principle')" => 350000.25
+* "I promise to pay U.S. $3505,00.25 (this amount is called 'Principle')" => no match because 3505,00.25 is not a valid monetary amount
 * "I promise to pay U.S. 2/25/2017 (this amount is called 'Principle')" => no match
 * "I promise to pay U.S. $abc123 (this amount is called 'Principle')" => no match
 * "I promise to pay U.S. 350,500.25 (this amount is called 'Principle')" => no match
-  * note the `Prompt` expects a $ before `{Value}`, and this string does not contain the $
+  * note the `Prompt` expects a $ before `{Value}`, and this *string does not contain the $*
   * you can omit $ from money expressions; the engine is smart enough to equate 350,500.25 with $350,500.25
   * a better prompt would be "I promise to pay U.S. {Value} (this amount is called 'Principle')"
 
