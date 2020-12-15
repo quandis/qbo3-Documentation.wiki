@@ -381,10 +381,9 @@ Conversion Considerations
 
 If a system has queues configured to run under `AdminUser` and the intent is to refactor permissions, consider the following:
 
-* Update the queue to run under `SpecificUser`. Ensure the user specified only has permissions to process items designated for the queue
+* Update the queue to run under `SpecificUser`. Ensure the user specified only has permissions to process items designated for the queue. Also ensure the user is part of `QueueAdministrators` role which allows items to retry with correct permissions
 * Identify what users and roles are submitting to the queue
 * For each role grant access to `Queue{QueueName}ElevatedAccess`
-* Ensure user is also part of `QueueAdministrators` role which allows items to retry with correct permissions
 
 Applications with queues specified as `AdminUser` must engage the security configuration. There is a helper method that locates all elevated security queues and grants access to specific roles. 
 
