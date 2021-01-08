@@ -120,6 +120,7 @@ As with every QBO module, users, roles and permissions can be managed via API ca
 |`GET api/person/search`|Retrieve the first page of users.|
 |`PUT api/person`|Create a new user.|
 |`POST api/person/{id}`|Update user matching {id}.|
+|`POST api/person/{id}/setpassword`|Change the password for the user matching {id}.|
 |`GET api/person/{id}`|Get account details for user matching {id}.|
 |`PUT api/systemrole`|Create a new role.|
 |`POST api/systemrole/{id}`|Update role matching {id.}.|
