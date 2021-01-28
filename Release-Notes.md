@@ -5,9 +5,8 @@ The qbo3 Amazon Library has been retrofitted to utilize qbo4.Configuration.Bridg
 
 The following steps must be taken to adopt the latest version:
 
-- one click updates
-	 - must target net48
-         - ensure appsettings.json exists at root of one-click (with Build Action: Content) containing json:
+- one click must target net48
+- ensure appsettings.json exists at root of one-click (with Build Action: Content) containing json:
 
 ```{
     "ApplicationStartup": {
