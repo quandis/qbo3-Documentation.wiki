@@ -8,7 +8,8 @@ The following steps must be taken to adopt the latest version:
 - one click must target net48
 - ensure appsettings.json exists at root of one-click (with Build Action: Content) containing json:
 
-```{
+```
+{
     "ApplicationStartup": {
         "Options": {
             "Project": "qbo3"
