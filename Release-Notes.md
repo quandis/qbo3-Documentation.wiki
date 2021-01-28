@@ -1,3 +1,29 @@
+## 2021 January 27
+### qbo3 Amazon Libary - Breaking Change
+
+The qbo3 Amazon Library has been retrofitted to utilize qbo4.Configuration.Bridge and qbo4.Amazon.Security for credentials. This update addresses the current deficiency of developers unable to connect to AWS resources locally and continues qbo3/qbo4 settings evolution. This change impacts ALL AWS plug-ins. 
+
+The following steps must be taken to adopt the latest version:
+
+- one click updates
+	 - must target net48
+         - ensure appsettings.json exists at root of one-click (with Build Action: Content) containing json:
+
+```{
+    "ApplicationStartup": {
+        "Options": {
+            "Project": "qbo3"
+        }
+    },
+    "qbo3": {
+        "ConfigurationEntry": {
+            "ConnectionString": "{ConnectionStrings:qbo.Default}"
+        }
+    }
+}
+```
+Please refer to the [qbo3 Amazon ReadMe](https://dev.azure.com/quandis/qbo3/_git/qbo3.Amazon) for additional details.
+
 ## 2020 October 30
 ### qbo.Attachment.Amazon - Breaking Change
 
