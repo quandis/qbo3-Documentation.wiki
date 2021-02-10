@@ -17,6 +17,7 @@ The following steps must be taken to adopt the latest version:
     },
     "qbo3": {
         "ConfigurationEntry": {
+            "ConfigFile": "default",
             "ConnectionString": "{qbo3:ConnectionStrings:qbo.Default}"
         }
     }
