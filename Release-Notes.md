@@ -23,6 +23,8 @@ The following steps must be taken to adopt the latest version:
     }
 }
 ```
+- Ensure IIS Application Pool Setting: Advanced Settings -> Process Model -> Load User Profile is set to **True**
+
 Please refer to the [qbo3 Amazon ReadMe](https://dev.azure.com/quandis/qbo3/_git/qbo3.Amazon) for additional details.
 
 ## 2020 October 30
