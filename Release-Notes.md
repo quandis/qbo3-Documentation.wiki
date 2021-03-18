@@ -1,3 +1,13 @@
+## 2021 March 17
+### qbo3 Security Updates - Breaking Change
+
+qbo3.Security has been extended to utilize templates for SecurityAccess. SecurityAccessTemplates have been created for the user functions: Register, ConfirmAccount and PasswordReset.
+
+The following steps must be taken to adopt the latest version:
+
+- Seed SecurityAccess [Setup Data](https://dev.azure.com/quandis/_git/qbo3?path=%2Fsrc%2Fweb%20tier%2Fsecurity%2FConfig%2FSetup.Security.xml&version=GBmaster&line=120&lineEnd=203&lineStartColumn=3&lineEndColumn=25&lineStyle=plain&_a=contents)
+
+
 ## 2021 January 27
 ### qbo3 Amazon Libary - Breaking Change
 
