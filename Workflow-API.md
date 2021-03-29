@@ -55,7 +55,7 @@ Attachment/CopyFile?ID={//AttachmentID[1]}&FileObject=MailingVendorFTPSite
 Contact/SCRASearch?SSN={//USSSN[1]}
 ```
 
-The `XPath` expressions in the curly braces are evaluated against the Decision's parent `[Summary](https://github.com/quandis/qbo3-Documentation/wiki/api-overview#summary)` statement, which essentially returns all data associated with an object.
+The `XPath` expressions in the curly braces are evaluated against the `Decision.Parent` [Summary](https://github.com/quandis/qbo3-Documentation/wiki/api-overview#summary) statement, which essentially returns all data associated with an object.
 
 If the data containing in the parent object's Summary method is insufficient, a custom query may be used to feed parameters instead. By checking the 'data from a query' checkbox, the UI changes, and you may specify a method signature to run prior to evaluating the `Action` to take.
 
