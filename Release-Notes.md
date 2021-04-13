@@ -1,7 +1,7 @@
 ## 2021 April 6
 ### qbo3 Behaviors upgraded from MooTools 1.4 to MooTools 1.6
 
-qbo3 Behaviors now use MooTools version 1.6 which is included in mootools.core.js, mootools.more.js and mootools.behavior.js.  The MooTools 1.4 files must be manually removed and include mootools.js, mootools.min.js and mootools.overrides.js.
+qbo3 Behaviors now use MooTools version 1.6 which is included in mootools.core.js, mootools.more.js and mootools.behavior.js.  The following MooTools 1.4 files must be manually removed: mootools.js, mootools.min.js and mootools.overrides.js.
 
 ## 2021 March 17
 ### qbo3 Security Updates - Breaking Change
