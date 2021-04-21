@@ -23,7 +23,7 @@ The following steps must be taken to adopt the latest version:
 - one click must target net48
 - ensure appsettings.json exists at root of one-click (with Build Action: Content) containing json:
 
-```
+```json
 {
     "ApplicationStartup": {
         "Options": {
@@ -43,7 +43,7 @@ The following steps must be taken to adopt the latest version:
 
 > The `AWSCredentialServiceOptions` triggers loading the `AWSCredentialService` on application startup. If this is being run from an AWS container, no further configuration should be necessary. If this is being run from outside AWS, one can set an `AccessKey` or `SecretKey`:
 
-```
+```json
 "AWSCredentialServiceOptions": {
     "AccessKey": "aaa",
     "SecretKey": "sss"
