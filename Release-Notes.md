@@ -35,10 +35,20 @@ The following steps must be taken to adopt the latest version:
         "ConfigurationEntry": {
             "ConnectionString": "{qbo3:ConnectionStrings:qbo.Default}"
         }
-    }
+    },
+    "AWSCredentialServiceOptions": true
 }
 ```
 - Ensure IIS Application Pool Setting: Advanced Settings -> Process Model -> Load User Profile is set to **True**
+
+> The `AWSCredentialServiceOptions` triggers loading the `AWSCredentialService` on application startup. If this is being run from an AWS container, no further configuration should be necessary. If this is being run from outside AWS, one can set an `AccessKey` or `SecretKey`:
+
+```
+"AWSCredentialServiceOptions": {
+    "AccessKey": "aaa",
+    "SecretKey": "sss"
+}
+```
 
 Please refer to the [qbo3 Amazon ReadMe](https://dev.azure.com/quandis/qbo3/_git/qbo3.Amazon) for additional details.
 
