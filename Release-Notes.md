@@ -1,3 +1,35 @@
+## 2021 July 20
+
+### qbo3.Score CalculateAsync
+
+The `qbo3.Score` module has been updated to implement `CalculateAsync`:
+
+- `IScoreEngine` now required a `CalculateAsync` method
+- `AbstractEngine` now implements a variety of `CalculateAsync` methods, which by default call `Calculate`
+
+No action is required; this is not a breaking change. However, if you are upgrading an existing `IScoreEngine` implementation or creating a new one, ensure you implement `CalculateAsync`:
+
+```csharp
+public override Task CalculateAsync(...) 
+{
+  // do the work here
+}
+```
+
+### qbo3.Application and qbo3.Score updated to SDK-style projects
+
+In another step toward `net50` migration, `qbo.Application.csproj` and `qbo.Score.csproj` have been updated to use SDK-style project files.
+This vastly simplifies the project structure, including flagging embedded resources by folder:
+
+```xml
+<ItemGroup>
+  <EmbeddedResource Include="Config\*.config" />
+  <EmbeddedResource Include="Templates\Score\*.xslt" />
+</ItemGroup>
+```
+
+If you are porting a `csproj` to a SDK style projects, please review [code migration notes](https://dev.azure.com/quandis/qbo4/_wiki/wikis/qbo4.wiki/236/Migration-from-qbo3-to-qbo4?anchor=sdk-style-projects).
+
 ## 2021 April 6
 ### qbo3 Behaviors upgraded from MooTools 1.4 to MooTools 1.6
 
