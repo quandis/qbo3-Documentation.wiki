@@ -121,14 +121,14 @@ QBO's queuing infrastructure provides a special queue, implemented as a SQL tabl
 
 ``` sql
 -- Geocode contacts that are missing a latitude or longitude
-INSERT INTO ObjectQueue (ClassName, Operation, Attributes, ObjectQueue, Queue, QueuedDate)
-SELECT 'Contact', 'Geocode', 'ID=' + ContactID, 'Geocoding ' + Contact, 'DefaultQueue', GETDATE()
+INSERT INTO ObjectQueue (ClassName, Operation, Attributes, ObjectQueue, Queue, QueuedDate, Uri)
+SELECT 'Contact', 'Geocode', 'ID=' + ContactID, 'Geocoding ' + Contact, 'DefaultQueue', GETDATE(), dbo.CurrentQueueUri()
 FROM Contact
 WHERE Latitude IS NULL OR Longitude IS NULL
 
 -- Launch a foreclosure process for all loans that are 90 days delinquent
-INSERT INTO ObjectQueue (ClassName, Operation, Attributes, ObjectQueue, Queue, QueuedDate)
-SELECT 'Foreclosure', 'Save', 'LoanID=' + LoanID, 'Foreclosure for ' + Loan, 'DefaultQueue', GETDATE()
+INSERT INTO ObjectQueue (ClassName, Operation, Attributes, ObjectQueue, Queue, QueuedDate, Uri)
+SELECT 'Foreclosure', 'Save', 'LoanID=' + LoanID, 'Foreclosure for ' + Loan, 'DefaultQueue', GETDATE(), dbo.CurrentQueueUri()
 FROM Loan 
 WHERE DATEDIFF(DAYS, LastPaymentDate, GETDATE()) >= 90
 ```
