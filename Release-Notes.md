@@ -1,10 +1,11 @@
 ## 2021 September 14
 
-### Custom Dimensions and Child Classes
+### Custom Dimensions, Child Classes and Data Listeners
 
-Custom Dimensions and Child Classes moved from config files to setup packages.
+Custom Dimensions, Child Classes and Data Listeners moved from config files to setup packages.
 
 - Run packages with a pattern of `Setup.*Child.xml` to add all child classes.
+- Run packages with a pattern of `Setup.*DataListener.xml` to add all custom dimensions.
 - Run packages with a pattern of `Setup.*Dimension.xml` to add all custom dimensions.
 
 ## 2021 July 20
