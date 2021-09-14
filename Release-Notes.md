@@ -5,7 +5,7 @@
 Custom Dimensions, Child Classes and Data Listeners moved from config files to setup packages.
 
 - Run packages with a pattern of `Setup.*Child.xml` to add all child classes.
-- Run packages with a pattern of `Setup.*DataListener.xml` to add all custom dimensions.
+- Run packages with a pattern of `Setup.*DataListener.xml` to add all data listeners.
 - Run packages with a pattern of `Setup.*Dimension.xml` to add all custom dimensions.
 
 ## 2021 July 20
