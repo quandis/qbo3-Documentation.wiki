@@ -1,3 +1,7 @@
+## 2021 September 14
+
+Child classes moved from config files to setup packages.  Run all packages with the pattern of `Setup.*Child.xml` to add all child classes.
+
 ## 2021 July 20
 
 ### qbo3.Score CalculateAsync
