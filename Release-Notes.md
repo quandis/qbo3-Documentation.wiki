@@ -1,6 +1,11 @@
 ## 2021 September 14
 
-Child classes moved from config files to setup packages.  Run all packages with the pattern of `Setup.*Child.xml` to add all child classes.
+### Custom Dimensions and Child Classes
+
+Custom Dimensions and Child Classes moved from config files to setup packages.
+
+- Run packages with a pattern of `Setup.*Child.xml` to add all child classes.
+- Run packages with a pattern of `Setup.*Dimension.xml` to add all custom dimensions.
 
 ## 2021 July 20
 
