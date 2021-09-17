@@ -1,3 +1,15 @@
+## 2021 September 17
+
+### Filters and Search Terms
+
+Filters and Search Terms moved from config files to setup packages.
+
+- Run packages with a pattern of `Setup.*Filter.xml` to add all filters
+- Run packages with a pattern of `Setup.*SearchTerm.xml` to add all search terms
+
+> Filters for Entity, EntityParent and Extranet remain in the config files and support overwriting.
+> Search Terms for {Table} and {Table}ID remain in the config files and support overwriting.
+
 ## 2021 September 14
 
 ### Child Classes, Dimensions, Listeners and Services
