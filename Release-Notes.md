@@ -10,6 +10,8 @@ Filters and Search Terms moved from config files to setup packages.
 > Filters for Entity, EntityParent and Extranet remain in the config files and support overwriting.
 > Search Terms for {Table} and {Table}ID remain in the config files and support overwriting.
 
+A sample seed script to load all core packages that have been abstracted can be found [here](https://dev.azure.com/quandis/_git/QBS?path=/qbo3.QBS/Config/Deploy/Setup.ChildObjects.xml).
+
 ## 2021 September 14
 
 ### Child Classes, Dimensions, Listeners and Services
