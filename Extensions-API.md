@@ -3,6 +3,7 @@ The QBO API can be extended by power users or developers via:
 * [Statements](#statements): custom SQL queries,
 * [Services](#services): method signatures mapped to plugins that implement the `IService` interface,
 * [Classes](#classes): create new, customized QBO classes (developer only, requires Visual Studio)
+* [Extension Methods](#extensions): extend existing QBO classes with C# extension methods.
 
 The QBO framework evaluates a method signature via a waterfall evaluation. Given a method signature call in the form:
 
@@ -980,6 +981,65 @@ Once the javascript file has been created, the `Application/Config/Javascript.co
   </Scripts>
 </Javascript>
 ```
+
+## Extension Methods
+
+QBO will automatically detect C# extension methods that extend `AbstractObject`. For example to extend the `OrganizationObject` class to invoke a third-party API along these lines:
+
+```csharp
+using qbo.Contact;
+
+private static string _apiUrl = "https://www.alphavantage.co/query?apikey={0}&function={1}&symbol={2}";
+private static NetworkCredential _credential = ApplicationStartup.Instance.Services.GetRequiredService<CredentialCache>()?.GetCredential(new Uri(ApiUrl), "Basic");
+
+[DbDataReaderMethod]
+public static async Task<JsonReader> StockQuoteAsync(this OrganizationObject company, IDictionary<string, object> parameters)
+{
+	if (_credential == null)
+		throw new ArgumentNullException(nameof(_credential), "No credentials have been set up for www.alphavantage.co");
+	var symbol = parameters.GetEntry<string>("Symbol");
+	if (symbol == null)
+		throw new ArgumentNullException(nameof(symbol), "You must pass a Symbol parameter, such as Symbol=IBM");
+
+	var request = WebRequest.Create($""https://www.alphavantage.co/query?apikey={_credential?.Password}&function=GLOBAL_QUOTE&symbol={symbol}"));
+	using (var response = await request.GetResponseAsync())
+	using (var stream = response.GetResponseStream())
+	using (var reader = new StreamReader(stream))
+	{
+		return new JsonTextReader(reader);
+	}
+}
+```
+Once deployed, user may invoke:
+
+```http
+api/organization/stockquote?Symbol=MSFT
+```
+
+Notes:
+- Any `AbstractObject`-derived class may be extended, including `AbstractObject` or `GenericObject`.
+- `ApplicationStartup.Instance.Services` is a `.netcore IServiceProvider`. `CredentialCache` is automatically registered for you.
+  - custom services may be registered via qbo4.Configuration.ServiceCollectionExtensionMethod attributes.
+- The extension method signature must have 2 parameters: an `AbstractObject`-derived class, and a dictionary of parameters:
+```csharp
+public static async Task<T> {Method}Async(this {AbstractObject}, IDictionary<string, object> parameters)
+{ ... }
+```
+- The method must be marked with a qbo3 `DbMethodAttribute`, which must match the `Task<T>` return type as follows:
+
+|DbMethodAttribute|Return Type|
+|-|-|
+|DbVoidMethod|Task|
+|DbScalarMethod|Task<int|long|double>|
+|DbDataReaderMethod|Task<IDataReader>|
+|DbXmlReaderMethod|Task<XmlReader>|
+|DbJsonReaderMethod|Task<JsonReader>|
+|DbDataSetMethod|Task<DataSet>|
+|DbObjectMethod|Task<AbstractObject|GenericObject|...>|
+|DbCollectionMethod|Task<AbstractCollection>|
+
+
+
 
 ## Interfaces
 
