@@ -3,7 +3,7 @@ The QBO API can be extended by power users or developers via:
 * [Statements](#statements): custom SQL queries,
 * [Services](#services): method signatures mapped to plugins that implement the `IService` interface,
 * [Classes](#classes): create new, customized QBO classes (developer only, requires Visual Studio)
-* [Extension Methods](#extensions): extend existing QBO classes with C# extension methods.
+* [Extension Methods](#extension-methods): extend existing QBO classes with C# extension methods.
 
 The QBO framework evaluates a method signature via a waterfall evaluation. Given a method signature call in the form:
 
