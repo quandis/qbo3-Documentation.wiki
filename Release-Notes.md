@@ -1,3 +1,24 @@
+## 2022 April 24
+
+The following qbo3 packages now include a build targeting `.netstandard2.0`:
+
+- qbo3.Application
+- qbo3.Attachment
+- qbo3.Contact
+- qbo3.Exception
+- qbo3.Message
+- qbo3.Security
+
+This allows projects target `.netcore`, including `.net6.0` and `.net7.0 pre-release` to leverage qbo3 data and API tier code, _**but not web-tier code**_.
+
+The `.netstandard` builds omit functionality based on the `System.Web` namespace, including the qbo3 `HttpAsyncHandler`. 
+
+If you wish to build `netcore`-based UI, use `qbo4.UI`.
+
+> Developer note: the `qbo3` repo now includes a `qbo.Core.Netstandard` solution as the host solution for these projects. The "project-specific" solutions (`qbo.Application.sln`, `qbo.Attachment.sln`, etc.) are now deprecated, as are their corresponding pipelines.  Pipeline builds for these projects are now handled by the `qbo3.Core.NetStandard` pipeline.
+
+
+
 ## 2021 September 17
 
 ### Filters and Search Terms
