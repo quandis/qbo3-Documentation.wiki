@@ -1,3 +1,7 @@
+## 2022 April 29
+
+The `qbo4.Configuration.HttpApplication` project now directly references `qbo4.Configuration.AssemblyBinding`, calling `AssemblyBinding.Redirect.Start` prior to loading configuration and dependency injection. This ensures that assembly binding issues are resolved even if the IIS pipeline invokes `HttpApplication.Startup` prior to `AssemblyBinding.Redirect.Start`.
+
 ## 2022 April 24
 
 The following qbo3 packages now include a build targeting `.netstandard2.0`:
