@@ -8,8 +8,12 @@ The following qbo3 packages now include a build targeting `.netstandard2.0`:
 - qbo3.Contact
 - qbo3.Decision
 - qbo3.Exception
+- qbo3.Import
+- qbo3.Logging (targets `.net48` only - see below)
 - qbo3.Message
 - qbo3.Process
+- qbo3.Report
+- qbo3.Score
 - qbo3.Security
 
 This allows projects target `.netcore`, including `.net6.0` and `.net7.0 pre-release` to leverage qbo3 data and API tier code, _**but not web-tier code**_.
@@ -19,6 +23,10 @@ The `.netstandard` builds omit functionality based on the `System.Web` namespace
 If you wish to build `netcore`-based UI, use `qbo4.UI`.
 
 > Developer note: the `qbo3` repo now includes a `qbo.Core.Netstandard` solution as the host solution for these projects. The "project-specific" solutions (`qbo.Application.sln`, `qbo.Attachment.sln`, etc.) are now deprecated, as are their corresponding pipelines.  Pipeline builds for these projects are now handled by the `qbo3.Core.NetStandard` pipeline.
+
+> qbo3.Logging note: the underlying `Microsoft.Enterprise.Library.Logging v 5.0.5` classes are not compatible with `.netstandard`. Thus, future `.netcore` projects should implement `ILogger` / `qbo4.Logging` equivalents to the functionality found in `qbo3.Logging`. This includes a handful of custom references in `qbo3.Import` to read from the `ImportLog` table.
+
+
 
 ## 2021 September 17
 
