@@ -1,3 +1,17 @@
+## 2022 June 06
+qbo HealthCheck has been updated to allow checks to execute asynchronously and centrally cache the result data. This allows resource intensive HealthChecks to process off thread and source cached results across servers. The asynchronous checks are executed using a background service which is native to the qbo HealthCheck plug-in. Queue Service _does not_ execute the asynchronous checks. The caching of the healthcheck results now supports IDistributedCache. The first implementation of IDistributedCache is SqlServer. 
+
+
+In order to update, please reference the latest NuGets:
+
+- [qbo3.HealthCheck](https://dev.azure.com/quandis/qbo3/_git/qbo3.HealthCheck)
+- [qbo4.Caching.SqlServer](https://dev.azure.com/quandis/qbo4/_git/qbo4.Caching)
+- [qbo4.Caching](https://dev.azure.com/quandis/qbo4/_git/qbo4.Caching)
+- qbo.Fintech.Dacpacs (installs Sql caching store)
+
+Please see respective readme files for configuration.
+
+
 ## 2022 April 29
 
 The `qbo4.Configuration.HttpApplication` project now directly references `qbo4.Configuration.AssemblyBinding`, calling `AssemblyBinding.Redirect.Start` prior to loading configuration and dependency injection. This ensures that assembly binding issues are resolved even if the IIS pipeline invokes `HttpApplication.Startup` prior to `AssemblyBinding.Redirect.Start`.
