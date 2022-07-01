@@ -1,3 +1,12 @@
+## 2022 July 01
+qbo HealthCheck has been updated to support locking a check when the check is actually performed. This is an "opt-in" setting which ensures that when multiple application servers are performing the same check, the check is performed only once by the application servers that is rewareded the lock.
+
+HealthCheck has also been refactored to store HealthCheck entries in a dedicated table vs ConfigurationEntry. For existing or custom checks, there is a built in conversion method that will automatically convert existing checks to table storage.
+
+The UI has been refactored to conform to qbo3 dashboard patterns and by default healthchecks are not processed when the UI draws. This has to be explicitly performed by the user.
+
+Information can be found in the [readme](https://dev.azure.com/quandis/qbo3/_git/qbo3.HealthCheck).
+
 ## 2022 June 06
 qbo HealthCheck has been updated to allow checks to execute asynchronously and centrally cache the result data. This allows resource intensive HealthChecks to process off thread and source cached results across servers. The asynchronous checks are executed using a background service which is native to the qbo HealthCheck plug-in. Queue Service _does not_ execute the asynchronous checks. The caching of the healthcheck results now supports IDistributedCache. The first implementation of IDistributedCache is SqlServer. 
 
