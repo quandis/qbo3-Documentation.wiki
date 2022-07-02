@@ -1,5 +1,5 @@
 ## 2022 July 01
-qbo HealthCheck has been updated to support locking a check when the check is actually performed. This is an "opt-in" setting which ensures that when multiple application servers are performing the same check, the check is performed only once by the application server that acquires the lock.
+qbo HealthCheck has been updated to support locking a check when the check is executed. This is an "opt-in" setting which ensures that when multiple application servers are performing the same check, the check is performed only once by the application server that acquires the lock.
 
 HealthCheck has also been refactored to store HealthCheck entries in a dedicated table vs ConfigurationEntry. For existing or custom checks, there is a built in conversion method that will automatically convert existing checks to table storage.
 
