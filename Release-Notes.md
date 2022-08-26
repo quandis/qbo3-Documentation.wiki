@@ -1,3 +1,8 @@
+## 2022 August 26
+qbo HealthCheck Service has been updated to utilize an IPerson provider ([`LocalUserManager`](https://dev.azure.com/quandis/qbo4/_git/qbo4.Configuration?path=/src/qbo4.Configuration.Bridge&anchor=localusermanager) and [`SecurityMap`](https://dev.azure.com/quandis/qbo4/_git/qbo4.Security?path=/src/qbo4.Security.Provider)) that do not require System.Web.SecurityMembership. This **requires** additional setup in appSettings.json
+
+Setup instructions can be found in the [readme](https://dev.azure.com/quandis/qbo3/_git/qbo3.HealthCheck).
+
 ## 2022 July 01
 qbo HealthCheck has been updated to support locking a check when the check is executed. This is an "opt-in" setting which ensures that when multiple application servers are performing the same check, the check is performed only once by the application server that acquires the lock.
 
