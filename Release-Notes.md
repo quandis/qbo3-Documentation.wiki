@@ -1,3 +1,22 @@
+## 2022 September 29
+The `qbo.Excel.Extension.js` has been updated in qbo3.OpenXml to use a custom route handled by `qbo4.Document.Bridge.AsposeCells.CellsHandler`. This enables creating custom Excel overrides to method signature output. However, the setup package is an embedded resource, so it may need to be installed manually.  To wit:
+
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<ConfigurationEntryCollection>
+	<!-- CustomRoute -->
+	<ConfigurationEntryItem>
+		<ConfigurationEntry>CustomRoutes/Excel</ConfigurationEntry>
+		<Source>CustomRoutes.config</Source>
+		<ConfigurationType>qbo.Application.Configuration.CustomRouteCollection</ConfigurationType>
+		<ConfigurationKey>Excel</ConfigurationKey>
+		<ConfigurationXml>
+			<CustomRoute Name="Excel" Url="excel/{class}/{operation}" Version="1" Handler="qbo4.Document.Aspose.Bridge.CellsHandler, qbo4.Document.Aspose.Bridge, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" />
+		</ConfigurationXml>
+	</ConfigurationEntryItem>
+</ConfigurationEntryCollection>
+```
+
 ## 2022 August 26
 qbo HealthCheck Service has been updated to utilize an IPerson provider ([`LocalUserManager`](https://dev.azure.com/quandis/qbo4/_git/qbo4.Configuration?path=/src/qbo4.Configuration.Bridge&anchor=localusermanager) and [`SecurityMap`](https://dev.azure.com/quandis/qbo4/_git/qbo4.Security?path=/src/qbo4.Security.Provider)) that do not require System.Web.SecurityMembership. This **requires** additional setup in appSettings.json
 
