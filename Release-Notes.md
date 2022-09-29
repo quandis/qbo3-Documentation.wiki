@@ -1,5 +1,7 @@
 ## 2022 September 29
-The `qbo.Excel.Extension.js` has been updated in qbo3.OpenXml to use a custom route handled by `qbo4.Document.Bridge.AsposeCells.CellsHandler`. This enables creating custom Excel overrides to method signature output. However, the setup package is an embedded resource, so it may need to be installed manually.  To wit:
+The `qbo.Excel.Extension.js` has been updated in `qbo3.OpenXml` to use a custom route handled by `qbo4.Document.Bridge.AsposeCells.CellsHandler`. This enables creating custom Excel overrides to method signature output. However, the setup package is an embedded resource, so it may need to be installed manually. If this is not installed, the `Options > Export to Excel` will **raise a 404 (Not Found) error**.
+
+To install:
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
