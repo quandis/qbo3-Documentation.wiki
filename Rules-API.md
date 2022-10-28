@@ -34,14 +34,14 @@ Part of the challenge is determining which row wins if there are 'ties'.  For ex
 * Investor: 3
 * Balance: 1
 
-|Row|State|Client|Investor|Balance|Cost|Price|
-|--|--|--|--|--|--|--|
-|1|  |  |  |  |50|100|
-|2|CA|  |  |  |60|120|
-|3|  |Wells Fargo|  |  |50|90|
-|4|  |Wells Fargo|Goldman|  |55|95|
-|5|  |  |  |>500K|50|110|
-|6|TX|  |  |<100K|45|100|
+|Row|State|Client|Investor|Balance|Cost|Price|Weight|
+|--|--|--|--|--|--|--|--|
+|1|  |  |  |  |50|100|0|
+|2|CA|  |  |  |60|120|5|
+|3|  |Wells Fargo|  |  |50|90|10|
+|4|  |Wells Fargo|Goldman|  |55|95|13|
+|5|  |  |  |>500K|50|110|1|
+|6|TX|  |  |<100K|45|100|6|
 
 > Note that row 3 has a weight of 10, beating row 2 with a weight of 5, and row 2 beats row 1 with a weight of 0.   Rows 4 and 5 are not eligible, since they require criteria that the subject BPO does not contain.
 
