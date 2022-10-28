@@ -21,8 +21,8 @@ The cost of a BPO is:
 
 Pricing is more complicated:
 
-* 5 for Wells Fargo loans with Goldman as the investor, else
-* 0 for Wells Fargo loans, else
+* 95 for Wells Fargo loans with Goldman as the investor, else
+* 90 for Wells Fargo loans, else
 * 110 for balances over 500K, else
 * 120 for CA, else
 * 100 in all other cases
