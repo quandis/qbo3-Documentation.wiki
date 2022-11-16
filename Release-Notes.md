@@ -1,3 +1,7 @@
+## 2022 November 16
+
+Search Terms for {Module} and {Module}ID have been moved from the embedded config files to setup packages.  This will require running all setup packages that end with "Search Term" to populate these missing search terms.
+
 ## 2022 September 29
 The `qbo.Excel.Extension.js` has been updated in `qbo3.OpenXml` to use a custom route handled by `qbo4.Document.Bridge.AsposeCells.CellsHandler`. This enables creating custom Excel overrides to method signature output. However, the setup package is an embedded resource, so it may need to be installed manually. If this is not installed, the `Options > Export to Excel` will **raise a 404 (Not Found) error**.
 
