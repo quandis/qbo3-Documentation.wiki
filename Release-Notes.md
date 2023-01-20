@@ -5,7 +5,6 @@ SQS Queue Plug-In now creates FIFO queues by default. When updating to the lates
 ```
 Queue/SQSMigrateNonFifo (migrates all items for all SQS queues - suggested if queue counts < 1000)
 Queue/SQSMigrateNonFifo?Queue={QueueName} (filters on a queue)
-
 ```
 
 More information can be found in the qbo3.Amazon [README](https://dev.azure.com/quandis/qbo3/_git/qbo3.Amazon?anchor=fifo-queue-update)
