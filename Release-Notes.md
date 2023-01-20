@@ -1,3 +1,15 @@
+## 2023 January 20
+
+SQS Queue Plug-In now creates FIFO queues by default. When updating to the latest plug-in there is risk of data loss if SQS queues contains items during the update. To locate and migrate previous queue items:
+
+```
+Queue/SQSMigrateNonFifo (migrates all items for all SQS queues - suggested if queue counts < 1000)
+Queue/SQSMigrateNonFifo?Queue={QueueName} (filters on a queue)
+
+```
+
+More information can be found in the qbo3.Amazon [README](https://dev.azure.com/quandis/qbo3/_git/qbo3.Amazon?anchor=fifo-queue-update)
+
 ## 2022 November 16
 
 Search Terms for {Module} and {Module}ID have been moved from the embedded config files to setup packages.  This will require running all setup packages that end with "Search Term" to populate these missing search terms.
