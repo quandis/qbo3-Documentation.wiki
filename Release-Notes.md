@@ -43,7 +43,7 @@ To call `AddOnlyIfInAppsettings`, include it's `Section` in `appsettings.json`:
 }
 ```
 
-To ignore `AddOnlyIfInAppsettings`, include it's `Section` in `appsettings.json`:
+To ignore `AddOnlyIfInAppsettings`, omit it's `Section` from `appsettings.json`:
 
 ```json
 {
