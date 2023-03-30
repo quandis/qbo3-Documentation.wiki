@@ -1,3 +1,56 @@
+## 2023 March 30
+
+The `IConfigurationBuilder.AddConfigurtionMethods` will now ignore configuration methods that:
+
+- have a `Section` defined, and
+- do not have the `Section` present in `appsettings.config`
+
+This allows a developers to control whether to load configuration by bootstrapping section names in `appsettings.json`.
+
+If you wish to consitionally execute a `ConfigurationMethod`, specify a `Section` 
+and include the section in `appsettings.json`:
+
+``` csharp
+[ConfigurationMethod(Section="OnlyLoadIfInAppsettings")]
+public static IConfigurationBuilder AddOnlyIfInAppsettings(IConfigurationBuilder builder)
+{ ... }
+```
+
+To call `AddOnlyIfInAppsettings`, include it's `Section` in `appsettings.json`:
+
+```json
+{
+    "OnlyLoadIfInAppsettings": true
+}
+```
+
+> The value of the setting can be anything, including child nodes:
+
+```json
+{
+    "OnlyLoadIfInAppsettings": {
+        "Thing1": "Foo",
+        "Thing2": "Bar"
+    }
+}
+```
+
+> The value can even be false (which is non-intuitive):
+
+```json
+{
+    "OnlyLoadIfInAppsettings": false
+}
+```
+
+To ignore `AddOnlyIfInAppsettings`, include it's `Section` in `appsettings.json`:
+
+```json
+{
+}
+```
+
+
 ## 2023 January 20
 
 SQS Queue Plug-In now creates FIFO queues by default. When updating to the latest plug-in there is risk of data loss if SQS queues contains items during the update. To locate and migrate previous queue items:
