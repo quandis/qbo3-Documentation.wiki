@@ -1,3 +1,10 @@
+## 2024 Feb 16
+
+The `qbo4.Data.Parquet` plugin has been extended to support serializing `IDataReader.GetSchemaTable` to the `ParquetWriter.CustomMetadata` property.
+This enables downstream code to recreated the native RDBMS (SQL) types, avoiding (among other things) the loss of `nvarchar` precision (`nvarchar(50) => System.String => nvarchar(max)`.
+
+If the downstream consumer of the `Parquet` file does not handle the `CustomMetadata` appropriately, this feature can be disabled by setting the `ParquetWriterOptions.IncludeColumnMetadata` to false.
+
 ## 2023 March 30
 
 The `IConfigurationBuilder.AddConfigurtionMethods` will now ignore configuration methods that:
