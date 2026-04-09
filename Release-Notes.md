@@ -1,3 +1,214 @@
+# QBO3 Release Notes — February 2024 through April 2026
+
+---
+
+### 2026 April
+**PathURL — Extended**
+`PathURL` has been extended to support additional path construction scenarios across the attachment and file object tiers.
+
+---
+
+### 2026 March
+**.NET Runtime 10.0**
+QBO3 projects have been updated to target .NET Runtime 10.0.
+
+---
+
+### 2026 March
+**AiAgent / AiAgentFunction — New Feature**
+`AiAgent` and `AiAgentFunction` entities have been added to the application tier, establishing first-class support for AI agent orchestration within QBO workflows. `ImportFileTemplate.Description` has been extended to feed the `AiImportEngine` for agent-assisted import processing.
+
+---
+
+### 2026 January–April
+**Module Designer — New Feature**
+A new Module Designer allows developers and administrators to create, compile, and deploy custom QBO modules directly from the browser without file uploads or server restarts.
+
+Key capabilities:
+- **In-memory compilation** using Roslyn (replacing CodeDom), supporting dynamic assembly references and custom extension methods.
+- **Queue processing** to avoid web tier timeouts on large compilations.
+- **ConfigurationMonitoring integration** — modules load at startup and support Extranet triggers for foreign keys.
+- **Edit existing modules** without re-uploading a file.
+- **Static properties and XmlData field support.**
+- Bundled with the Modules configuration page; accessible based on appropriate system role permissions.
+
+---
+
+### 2026 February
+**Document Hashing — Shifted to SHA256**
+The standard algorithm for document content hashing has been updated from the legacy algorithm to SHA256. Existing hash values will be regenerated on next access.
+
+---
+
+### 2026 February
+**DecisionTemplate.toFlowChart**
+`DecisionTemplate` now exposes a `toFlowChart` method that generates a Mermaid Markdown diagram of the decision workflow, suitable for embedding in documentation or rendering in compatible viewers.
+
+---
+
+### 2026 January
+**Client-Side Caching**
+A new `Security/ClientCaching` application setting controls HTTP client caching: `0` = None (default), `1` = Site-wide, `2` = Per-user. Client caching headers have been moved to `Application_PreSendRequestHeaders` for correct placement in the response lifecycle.
+
+---
+
+### 2025 December
+**XmlData — IXmlMetadata Interface**
+Any table can now leverage `XmlData` by implementing the `IXmlMetadata` interface (#17116). `SqlPattern/FieldClause` has been updated to handle `XmlData` for the primary or base table. `SetXmlData` correctly checks for `{Configuration.Table}ID` vs. `ImportFormID`. This enables schema-less extensibility on any domain entity without additional columns.
+
+---
+
+### 2025 October
+**Main Menu Editing via ConfigurationEntry**
+The Configuration Entry search page now supports editing Main Menu entries directly from the UI. Main Menu items are sorted by `Sequence` to support multiple `ConfigurationEntry` rows with controlled ordering. A `MainMenuBrandSpace` template has been added for branding overrides in theme variants.
+
+---
+
+### 2025 October
+**Asset Module — New Feature**
+`Asset` and `AssetTemplate` classes have been added as `GenericObject`-based entities, following the same patterns as `Debt` and `DebtTemplate`. Object/ObjectID indexes and Group Access options for Asset and Debt templates have been added. `ObjectTree` overrides handle `SecuredObject` and sibling table relationships.
+
+---
+
+### 2025 September
+**FixedMainMenu Application Setting**
+A new `FixedMainMenu` application setting (default `false`) pins the main navigation menu so it does not wrap on smaller screens.
+
+---
+
+### 2025 September
+**SplitPDF — New Feature**
+`Attachment/SplitPdfAsync` now supports a `SplitPDF` popup that queues `Attachment/PdfSplitAsync` for each selected attachment. The popup includes help icons and an `Options_DestinationPath` parameter.
+
+---
+
+### 2025 September
+**LoginTimer — Session Expiration Warning**
+A new `LoginTimer` application setting (default `false`) monitors session expiration and prompts the user to stay logged in or log out, with a 60-second countdown before automatic logout if not acknowledged.
+
+---
+
+### 2025 August–September
+**Two-Factor Authentication (2FA)**
+A new `Security Setting EnableAuthenticator` (default `true`) enables the 2FA Authenticator app integration in `qbo-login`. Enable/Disable 2FA options have been added to `Person.Search.xslt`, `Person.ByGroup.xslt`, and `Person.Select.xslt`. A `Resend Invitation` action has been added to re-send lost or expired user invitations.
+
+---
+
+### 2025 July–August
+**qbo4 Security Integration — Breaking Change**
+QBO3 now supports sourcing `IPerson` from qbo4 (`Global.asax` switch #13704). A new application setting `SystemWebMembershipProvider` eliminates the need to update `web.config` when opting in to `qbo4.Security`. `Person/Insert` now sets `UserContext` to align with qbo4 identity. After upgrading, run the post-deployment script to propagate existing emails to `AspNetUsers`.
+
+---
+
+### 2025 June
+**Intercom — Renamed from Notifications**
+The Notifications module has been renamed to Intercom throughout the web tier. `Message.IntercomHome.xslt` replaces the previous Notifications home page. `Message/SaveIntercomSettings` has been added to allow per-user override of Intercom application settings.
+
+---
+
+### 2025 June
+**Message — GenerativeAI Reply Support**
+A new `Message/GenerativeAI` application setting (default `false`) enables AI-generated replies within the Message module. When enabled and set to `true`, users can trigger an AI-assisted reply composition from the message interface.
+
+---
+
+### 2025 June
+**Filter Behavior — New Feature**
+A new Filter Behavior has been added to support UI-level filtering of search results. An application setting is available to exclude specific filters from the Filter Behavior. `Entity`/`EntityParent` filters are excluded by default. Search Terms are now automatically created from Dimensions.
+
+---
+
+### 2025 May–June
+**AspNetIdentity — Merged with Core — Breaking Change**
+`AspNetIdentity` tables (`AspNetUsers`, `AspNetRoles`, `AspNetUserRoles`, etc.) have been merged into the `Core` database project (dacpac). A `PersonTrigger` synchronizes Person rows with `AspNetUsers`. A post-deployment script propagates `Person.ContactMethod.Email` to `AspNetUsers.Email`. A conversion script is available for existing installations.
+
+A `DisableQbo3Authentication` application setting (default `false`) has been added to allow gradual opt-in to qbo4 authentication while keeping qbo3 authentication active. Set to `true` once fully migrated to qbo4 Security.
+
+Run the updated dacpac and conversion script as part of this upgrade.
+
+---
+
+### 2025 April
+**Package Install — Environment Packages**
+`ImportFile/PackageInstall` now supports Environment Packages and installer-based embedded resources. The `PackageSearch` operation avoids adding duplicate resources to the file list.
+
+---
+
+### 2025 April
+**DecisionStepTemplate — Flowchart View**
+`DecisionStepTemplate.Search.xslt` now includes a Flowchart view, rendering workflow step dependencies visually. Each step row shows Insert/Update/Delete dependency actions inline.
+
+---
+
+### 2025 March
+**SSO Redirect and Hot Key Login**
+Login flow has been updated to support SSO redirect patterns and keyboard shortcut (hot key) login triggers.
+
+---
+
+### 2025 March
+**Breadcrumb Refactor**
+The breadcrumb system has been refactored across the web tier. A new `BreadcrumbStaticOverride` template allows theme-level overrides for custom breadcrumbs that do not follow the standard pattern.
+
+---
+
+### 2025 January–February
+**Score Module — Textract and ScoreItemTemplate Enhancements**
+The Score module has been extended with AWS Textract support for document-based scoring. `ScoreTemplate` and `ScoreItemTemplate` have received new fields (`Prompt`, `Validation`, `EngineParameters`) along with front-end XSLT rendering. `ScoreEngine` is now flagged as a `Dimension` for use with `IN` clauses in `List/Where` statements.
+
+---
+
+### 2024 October
+**ImportForm/RenderInsert — Render Without Saving**
+`ImportForm/RenderInsert` has been updated to render a full insert form from `RenderEdit` without requiring an existing `ImportFormID`. This allows presenting a new form to the user before any record is persisted, enabling cancellation without leaving orphaned rows.
+
+---
+
+### 2024 August
+**Performance Refactor — ObjectConfiguration and ConfigurationEntry Caching**
+`ObjectConfiguration` now tracks instances as they are initialized. `ConfigurationEntry` caches its entire `DataSet` locally; this can be disabled via `Properties.Settings.ConfigurationEntryCache = false`. `SystemPermission` now leverages `qbo4.Security.Provider.SecurityMapProviderService` for improved throughput. `Generic/ListDeep` has been refactored to split the `ObjectTree` CTE from the sort query via a table variable, producing more efficient query plans.
+
+---
+
+### 2024 July–October
+**Large File Upload — Chunked Stitching**
+`UploadAsync`, `UploadChunkAsync`, and `StitchFileAsync` have been updated to support chunked file uploads with asynchronous stitching. Large files can now be uploaded in parts and assembled server-side, with the final `RelativePath` set from `PathURL`. The `StitchFolder` parameter can specify the relative folder path for chunked files.
+
+---
+
+### 2024 April
+**FileObject — Keyring Support**
+`AbstractFile` and `FileObject` have been extended with a `Keyring` property to support credential-based file object access. This allows file operations to use named credentials rather than inline connection strings.
+
+---
+
+### 2024 April
+**AI Document Classification — New Feature**
+A Document Classify Popup has been added to support AI-driven attachment classification, allowing queue assignment and cache control. `ListDescriptionWhere` has been added to support qbo4 AI document classification workflows.
+
+---
+
+### 2024 April
+**ConfigurationEntry — Script Support**
+Additional JavaScript and StyleSheet files can now be maintained using the Configuration Entries page. A new `Scripts` configuration page and `ConfigurationEntry` support for `Script` type entries enables custom front-end resources to be managed without deployment.
+
+---
+
+### 2024 March–April
+**Report Chart Prompts — Enhanced Date Fields**
+Chart prompts on `Report.AdHoc.xslt` have been extended to support date-based fields with expand/collapse behavior, form validation, and sequence-aware editing. Home page charts are now editable directly from `Report/Summary`.
+
+---
+
+### 2024 March
+**Credential Edit — sFTP MFA Support**
+The Credential Edit page now supports sFTP multi-factor authentication (MFA), enabling secure connections to sFTP hosts that require a second authentication factor in addition to username/password.
+
+---
+
+*Items marked **Breaking Change** require migration steps before deploying to existing installations.*
+
+
 ## 2024 Feb 16
 
 The `qbo4.Data.Parquet` plugin has been extended to support serializing `IDataReader.GetSchemaTable` to the `ParquetWriter.CustomMetadata` property.
