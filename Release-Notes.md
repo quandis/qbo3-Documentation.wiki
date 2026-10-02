@@ -50,7 +50,7 @@ Most Web.config files don't include this section. Add any part of the structure 
 * If ```<security>``` or ```<requestFiltering>``` already exists, add only the missing child elements inside it. Don't add a second copy of either element.
 * If ```<requestLimits>``` already exists, add the maxAllowedContentLength attribute, or update its value if it's lower than 50000000.
 
-Important Notes
+### ## Important Notes
 
 * The units are different: maxRequestLength is in kilobytes (50000 ≈ 48.8 MB) and maxAllowedContentLength is in bytes (50000000 ≈ 47.7 MB).
 * If you use Web.config transforms or environment-specific overrides, make sure they don't set lower values.
