@@ -22,7 +22,7 @@ Your &lt;httpRuntime> element should already exist. Add this attribute to it:
 Example:
 
 <system.web>
-  <httpRuntime requestValidationMode="2.0" enableVersionHeader="false" targetFramework="4.7.2" maxRequestLength="50000" />
+  &lt;httpRuntime requestValidationMode="2.0" enableVersionHeader="false" targetFramework="4.7.2" maxRequestLength="50000" />
 </system.web>
 
 • Leave your existing attributes as they are. Just add maxRequestLength.
