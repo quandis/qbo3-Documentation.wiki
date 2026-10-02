@@ -33,10 +33,11 @@ Example:
 ------------------------------------------------------------
 2) maxAllowedContentLength (IIS limit, in BYTES)
 ------------------------------------------------------------
-Location: <configuration> → <system.webServer> → <security> → <requestFiltering> → <requestLimits>
+Location: &lt;configuration> → &lt;system.webServer> → &lt;security> → &lt;requestFiltering> → &lt;requestLimits>
 
-Most Web.config files don't include this section. Add any part of the structure below that is missing inside <system.webServer>:
+Most Web.config files don't include this section. Add any part of the structure below that is missing inside &lt;system.webServer>:
 
+```xml
 <system.webServer>
   <security>
 	<requestFiltering>
@@ -44,6 +45,7 @@ Most Web.config files don't include this section. Add any part of the structure 
 	</requestFiltering>
   </security>
 </system.webServer>
+```
 
 • If <security> or <requestFiltering> already exists, add only the missing child elements inside it. Don't add a second copy of either element.
 • If <requestLimits> already exists, add the maxAllowedContentLength attribute, or update its value if it's lower than 50000000.
