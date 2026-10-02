@@ -50,14 +50,14 @@ Most Web.config files don't include this section. Add any part of the structure 
 * If ```<security>``` or ```<requestFiltering>``` already exists, add only the missing child elements inside it. Don't add a second copy of either element.
 * If ```<requestLimits>``` already exists, add the maxAllowedContentLength attribute, or update its value if it's lower than 50000000.
 
-### ## Important Notes
+### Important Notes
 
 * The units are different: maxRequestLength is in kilobytes (50000 ≈ 48.8 MB) and maxAllowedContentLength is in bytes (50000000 ≈ 47.7 MB).
 * If you use Web.config transforms or environment-specific overrides, make sure they don't set lower values.
 * Load balancers, proxies, CloudFront and WAF rules must allow request bodies of at least 5 MB.
 * Saving Web.config restarts the application pool, so please make this change during a maintenance window.
 
-Verifying the Change
+### Verifying the Change
 
 1. Upload a file larger than 10 MB through the drag-and-drop upload control.
 1. Confirm that the upload finishes without errors and that the file opens correctly.
