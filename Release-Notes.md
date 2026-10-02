@@ -3,8 +3,7 @@
 ---
 
 ### 2026 October
-The next release changes how files are uploaded through the drag-and-drop upload control. Files will now be sent in 5 MB chunks, up from roughly 490 KB. This lets the chunks be stitched together directly
-into cloud storage providers, and large uploads become faster and more reliable.
+Changes how files are uploaded through the drag-and-drop upload control. Files will now be sent in 5 MB chunks, up from roughly 490 KB. This lets the chunks be stitched together directly into cloud storage providers, and large uploads become faster and more reliable.
 
 By default, ASP.NET and IIS reject requests larger than about 4 MB. Before you deploy this release, please update the Web.config for each of your sites as described below. If you don't, uploads will fail
 with "HTTP 500 – Maximum request length exceeded" or "HTTP 404.13".
