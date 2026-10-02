@@ -15,7 +15,7 @@ Your current Web.config may not include these settings yet. Below is where each 
 ------------------------------------------------------------
 Location: ```<configuration> → <system.web> → <httpRuntime>```
 
-Your &lt;httpRuntime> element should already exist. Add this attribute to it:
+Your ```<httpRuntime>``` element should already exist. Add this attribute to it:
 
   maxRequestLength="50000"
 
@@ -28,14 +28,14 @@ Example:
 ```
 
 * Leave your existing attributes as they are. Just add maxRequestLength.
-* If <httpRuntime> doesn't exist, add the element inside &lt;system.web>.
+* If <httpRuntime> doesn't exist, add the element inside ```<system.web>```.
 
 ------------------------------------------------------------
 2) maxAllowedContentLength (IIS limit, in BYTES)
 ------------------------------------------------------------
-Location: &lt;configuration> → &lt;system.webServer> → &lt;security> → &lt;requestFiltering> → &lt;requestLimits>
+Location: ```<configuration> → <system.webServer> → <security> → <requestFiltering> → <requestLimits>```
 
-Most Web.config files don't include this section. Add any part of the structure below that is missing inside &lt;system.webServer>:
+Most Web.config files don't include this section. Add any part of the structure below that is missing inside ```<system.webServer>```:
 
 ```xml
 <system.webServer>
@@ -47,8 +47,8 @@ Most Web.config files don't include this section. Add any part of the structure 
 </system.webServer>
 ```
 
-* If &lt;security> or &lt;requestFiltering> already exists, add only the missing child elements inside it. Don't add a second copy of either element.
-* If &lt;requestLimits> already exists, add the maxAllowedContentLength attribute, or update its value if it's lower than 50000000.
+* If ```<security>``` or ```<requestFiltering>``` already exists, add only the missing child elements inside it. Don't add a second copy of either element.
+* If ```<requestLimits>``` already exists, add the maxAllowedContentLength attribute, or update its value if it's lower than 50000000.
 
 ------------------------------------------------------------
 Important Notes
