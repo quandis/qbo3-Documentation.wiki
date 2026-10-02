@@ -15,7 +15,7 @@ Your current Web.config may not include these settings yet. Below is where each 
 ------------------------------------------------------------
 Location: &lt;configuration> -> &lt;system.web> -> &lt;httpRuntime>
 
-Your <httpRuntime> element should already exist. Add this attribute to it:
+Your &lt;httpRuntime> element should already exist. Add this attribute to it:
 
   maxRequestLength="50000"
 
