@@ -13,7 +13,7 @@ Your current Web.config may not include these settings yet. Below is where each 
 ------------------------------------------------------------
 1) maxRequestLength (ASP.NET limit, in KILOBYTES)
 ------------------------------------------------------------
-Location: ```xml<configuration>``` → &lt;system.web> → &lt;httpRuntime>
+Location: ```<configuration>``` → &lt;system.web> → &lt;httpRuntime>
 
 Your &lt;httpRuntime> element should already exist. Add this attribute to it:
 
