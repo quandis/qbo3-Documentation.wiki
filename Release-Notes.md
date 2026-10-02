@@ -2,6 +2,68 @@
 
 ---
 
+### 2026 October
+The next release changes how files are uploaded through the drag-and-drop upload control. Files will now be sent in 5 MB chunks, up from roughly 490 KB. This lets the chunks be stitched together directly
+into cloud storage providers, and large uploads become faster and more reliable.
+
+By default, ASP.NET and IIS reject requests larger than about 4 MB. Before you deploy this release, please update the Web.config for each of your sites as described below. If you don't, uploads will fail
+with "HTTP 500 – Maximum request length exceeded" or "HTTP 404.13".
+
+Your current Web.config may not include these settings yet. Below is where each one goes and what to do if the attribute or element is missing.
+
+------------------------------------------------------------
+1) maxRequestLength (ASP.NET limit, in KILOBYTES)
+------------------------------------------------------------
+Location: <configuration> → <system.web> → <httpRuntime>
+
+Your <httpRuntime> element should already exist. Add this attribute to it:
+
+  maxRequestLength="50000"
+
+Example:
+
+<system.web>
+  <httpRuntime requestValidationMode="2.0" enableVersionHeader="false" targetFramework="4.7.2" maxRequestLength="50000" />
+</system.web>
+
+• Leave your existing attributes as they are. Just add maxRequestLength.
+• If <httpRuntime> doesn't exist, add the element inside <system.web>.
+
+------------------------------------------------------------
+2) maxAllowedContentLength (IIS limit, in BYTES)
+------------------------------------------------------------
+Location: <configuration> → <system.webServer> → <security> → <requestFiltering> → <requestLimits>
+
+Most Web.config files don't include this section. Add any part of the structure below that is missing inside <system.webServer>:
+
+<system.webServer>
+  <security>
+	<requestFiltering>
+	  <requestLimits maxAllowedContentLength="50000000" />
+	</requestFiltering>
+  </security>
+</system.webServer>
+
+• If <security> or <requestFiltering> already exists, add only the missing child elements inside it. Don't add a second copy of either element.
+• If <requestLimits> already exists, add the maxAllowedContentLength attribute, or update its value if it's lower than 50000000.
+
+------------------------------------------------------------
+Important Notes
+------------------------------------------------------------
+• The units are different: maxRequestLength is in kilobytes (50000 ≈ 48.8 MB) and maxAllowedContentLength is in bytes (50000000 ≈ 47.7 MB).
+• If you use Web.config transforms or environment-specific overrides, make sure they don't set lower values.
+• Load balancers, proxies, CloudFront and WAF rules must allow request bodies of at least 5 MB.
+• Saving Web.config restarts the application pool, so please make this change during a maintenance window.
+
+------------------------------------------------------------
+Verifying the Change
+------------------------------------------------------------
+1. Upload a file larger than 10 MB through the drag-and-drop upload control.
+2. Confirm that the upload finishes without errors and that the file opens correctly.
+3. Upload a small file (under 5 MB) and confirm it still uploads normally.
+
+---
+
 ### 2026 April
 **PathURL — Extended**
 `PathURL` has been extended to support additional path construction scenarios across the attachment and file object tiers.
