@@ -27,8 +27,8 @@ Example:
 </system.web>
 ```
 
-• Leave your existing attributes as they are. Just add maxRequestLength.
-• If <httpRuntime> doesn't exist, add the element inside <system.web>.
+* Leave your existing attributes as they are. Just add maxRequestLength.
+* If <httpRuntime> doesn't exist, add the element inside &lt;system.web>.
 
 ------------------------------------------------------------
 2) maxAllowedContentLength (IIS limit, in BYTES)
