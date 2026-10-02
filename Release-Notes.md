@@ -1,4 +1,4 @@
-# QBO3 Release Notes — February 2024 through April 2026
+# QBO3 Release Notes — February 2024 through September 2026
 
 ---
 
