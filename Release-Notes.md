@@ -111,6 +111,8 @@ Location: `appsettings.json → UI:Bridge:Theme` on the QBO4 `core` site
 
 Set `UseQbo4Javascript` and/or `UseQbo4Css` back to `False`. Pages go back to `Theme.ashx/Javascript` and `Theme.ashx/Css` right away, and nothing else needs to change.
 
+---
+
 **UseQbo4Upload / Qbo4Folder — New Application Settings**
 A new application setting lets the drag-and-drop upload control send files to the QBO4 `core` site instead of `Attachment.ashx`, and lets attachment download links use QBO4 too. A second setting, `Qbo4Folder`, replaces the hard-coded `core` folder that QBO3 templates used to build QBO4 URLs.
 
