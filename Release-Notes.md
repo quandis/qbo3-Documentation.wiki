@@ -196,6 +196,64 @@ Set `UseQbo4Upload` back to `False`. Uploads and downloads go back to `Attachmen
 
 ---
 
+**AI Document Drafting — New Document Generator**
+Attachment templates can now produce documents drafted by an AI model. You supply the business data (as XML) and, optionally, an existing document to work from, including a scanned one, and the model returns a finished PDF, Word or Excel file that is saved as an attachment like any other generated document.
+
+- Select it on an `AttachmentTemplate` the same way you select any other generator. It is registered by the installer, so `Generator.config` does not need to be edited by hand.
+- Extra context, such as a parent record, query results or a related document, can be passed with the merge and is given to the model for every document produced. Templates that only fill in placeholders ignore it.
+- Verified with OpenAI, Google Gemini (through Vertex AI) and Anthropic Claude models.
+
+---
+
+**PDF Clean — Repair, Flatten and Fix Orientation**
+`Attachment/PdfClean` repairs a PDF, flattens it and corrects page orientation. If you already know the correct rotation, pass it to skip the automatic orientation detection, which is faster.
+
+The same cleanup is also available from the QBO4 site at `{ApplicationRoot}/{Qbo4Folder}/files/clean/{provider}/{path}`, for files that aren't QBO3 attachments.
+
+| Parameter | Default | Description |
+|---|---|---|
+| `overwrite` | `false` | When `false`, the cleaned file is returned and the stored file is left unchanged. When `true`, the cleaned file replaces the stored one. |
+| `Sanitize` | `false` | Repairs a rare defect (seen on about 20 documents in 10 million) where a PDF opens but cannot be saved. Turn it on only for a document that has already failed with `InvalidValueFormatException`, because it adds processing time to every file. |
+
+- If the QBO4 site has no PDF engine installed, `files/clean` returns `501 Not Implemented` instead of failing.
+
+---
+
+**Large Document Splitting and Conversion**
+Large and unusual documents are now split and converted more reliably.
+
+- **Very large PDFs and TIFFs** that exceed Google Vision's size limit are split automatically, converted in pieces and reassembled.
+- **Page and size limits are always honored.** `MaxPages` and `MaxBytes` now apply to every splitter, including the semantic (AI) splitter, which previously ignored them and could produce, for example, a 2,064-page piece under a 100-page limit.
+- **Page overlap for semantic splits (new, optional):** `PageOverlap` repeats a few pages from either side of each cut, so a model reading one piece can see a sentence or table that runs across the cut. It is off by default, and the overlap counts toward `MaxPages`.
+- **Splitter names** can be given either way, for example `Size` or `SizeSplitter`. Previously, the wrong form was silently ignored.
+- Documents with no bookmarks/outline are now split when a size limit is requested, instead of producing no pieces.
+- Split pieces are always written to the expected location, even when unrecognized options are passed.
+
+---
+
+**Archive (Zip and 7z) Improvements**
+
+- Damaged zip files that are missing their directory record are now recovered instead of failing.
+- Password-protected 7z archives are supported, including archives with encrypted file names. A wrong password is now reported as a decryption failure rather than a "corrupt file" error.
+- Extracting archives stored in cloud storage is faster, and reading large 7z archives is much faster.
+
+---
+
+**Other Fixes**
+
+- **OCR:** OCR no longer returns text for only part of a document when a file read is cut short; long documents no longer open an unlimited number of simultaneous OCR requests; and non-English characters are no longer garbled in OCR output.
+- **Document licensing on startup:** Fixed a timing issue that could occasionally leave a server's document engine (Aspose) running in evaluation mode after an application restart.
+- **Document conversion** no longer fails on sites that don't have AI services configured.
+- **Damaged PDFs:** PDFs whose internal page data is compressed (common in PDF 1.5 and later) can now be repaired. One affected document previously could not be cleaned, split or converted at all.
+- **Background tasks** stop promptly when the application shuts down, instead of running until their timeout.
+- **Turkish-locale servers:** Date keywords such as `{today}` now work on servers set to a Turkish locale.
+
+### Important Notes
+
+- **Log queries:** Structured log property names now use PascalCase, for example `{TypeName}` instead of `{typeName}`. The log messages themselves read the same, but saved searches, dashboards or alerts that filter on the old property names need to be updated.
+- **Sanitize is now off by default** on every PDF entry point. If you were relying on it during an earlier test of PDF Clean, pass `Sanitize=true` explicitly.
+
+
 ### 2026 September
 Changes how files are uploaded through the drag-and-drop upload control. Files will now be sent in 5 MB chunks, up from roughly 490 KB. This lets the chunks be stitched together directly into cloud storage providers, and large uploads become faster and more reliable.
 
