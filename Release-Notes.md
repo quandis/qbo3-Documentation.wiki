@@ -1,4 +1,117 @@
-# QBO3 Release Notes — February 2024 through September 2026
+# QBO3 Release Notes
+
+---
+
+### 2026 October
+**UseQbo4Javascript / UseQbo4Css — New Application Settings**
+Two new application settings let QBO3 sites load their JavaScript and CSS bundles from the QBO4 `core` site instead of `Theme.ashx`. QBO4 builds the bundles from the same `qbo/Javascript` (`Javascript.config`) and `qbo/Css` (`StyleSheet.config`) configuration, so the files you have registered today keep working.
+
+| Setting | Default | When `True` | When `False` |
+|---|---|---|---|
+| `UseQbo4Javascript` | `False` | `{ApplicationRoot}/core/bridge/theme/javascript` | `Theme.ashx/Javascript?Version={Version}` |
+| `UseQbo4Css` | `False` | `{ApplicationRoot}/core/bridge/theme/css` | `Theme.ashx/Css?Version={Version}` |
+
+The settings are independent, so you can switch JavaScript and CSS over one at a time. Both default to `False`, so nothing changes until you turn them on.
+
+------------------------------------------------------------
+1) Enabling the settings
+------------------------------------------------------------
+Location: ```<configuration> → <applicationSettings> → <qbo.Application.Properties.Settings>```
+
+Add, or update, the following settings in each site's Web.config (or in the file its `configSource` points to):
+
+```xml
+<applicationSettings>
+  <qbo.Application.Properties.Settings>
+    <setting name="UseQbo4Javascript" serializeAs="String">
+      <value>True</value>
+    </setting>
+    <setting name="UseQbo4Css" serializeAs="String">
+      <value>True</value>
+    </setting>
+  </qbo.Application.Properties.Settings>
+</applicationSettings>
+```
+
+* The `core` URLs are built from the `ApplicationRoot` setting. A trailing `/` is optional, because `Theme.Core.xslt` adds one if it is missing.
+* When the settings are on, the **Clear Style Sheet Cache** and **Clear Script Cache** items on the Configuration Entry search page call the QBO4 endpoints with `?nocache` instead of `Theme.ashx/CssClearCache` and `Theme.ashx/JsClearCache`.
+* `qbo3.reload()` now finds both the `Theme.ashx` and the `core/bridge/theme` `<link>`/`<script>` elements, so a full reload works in either mode.
+
+------------------------------------------------------------
+2) QBO4 core site prerequisites
+------------------------------------------------------------
+The endpoints are served by `ThemeController` in `qbo4.UI.Bridge.Web`. Before you turn the settings on, make sure:
+
+* The QBO4 `core` application is deployed under the QBO3 site at `{ApplicationRoot}/core`, and it calls `AddUIWeb` (configuration section `UI:Bridge`).
+* `dotless.Core.dll` is deployed with the `core` site if any registered style sheet is a `.less` file. If it's missing, each `.less` sheet renders as `/*** Error parsing css/less '{name}' ***/` and a warning is logged.
+* Any document provider used in a script or style sheet path (for example `Template://qbo.Custom.js`) is registered in the `core` site's `IDocumentManager`.
+
+Both endpoints allow anonymous access, the same as `Theme.ashx`, so the login page can load its styles and scripts.
+
+------------------------------------------------------------
+3) Optional settings (QBO4 `Theme` options)
+------------------------------------------------------------
+Location: `appsettings.json → UI:Bridge:Theme` on the QBO4 `core` site
+
+```json
+{
+  "UI": {
+    "Bridge": {
+      "Theme": {
+        "JavascriptCacheHours": 24,
+        "CssCacheHours": 24,
+        "CssBaseUrl": "https://qbo.example.com/",
+        "VariablesFileExtension": "qbo3Variables",
+        "IncludeSettingVariables": true
+      }
+    }
+  }
+}
+```
+
+| Option | Default | Description |
+|---|---|---|
+| `JavascriptCacheHours` | `24` | How long the JavaScript bundle is cached, both on the server and in the browser (`Cache-Control: public, max-age`). |
+| `CssCacheHours` | `24` | How long the CSS bundle is cached, both on the server and in the browser. |
+| `CssBaseUrl` | QBO3 `BaseUrl` setting, or `/` | URL of the QBO3 site that hosts files referenced by relative CSS `url(...)` values. See *CSS url() rebasing* below. |
+| `VariablesFileExtension` | `qbo3Variables` | Files in the script `BasePath` with this extension are emitted at the top of the bundle. |
+| `IncludeSettingVariables` | `true` | Emits each `JSVar*` application setting as `qbo3Variables.*`, for example `JSVarFoo` → `qbo3Variables.Foo = ...;`. |
+
+### What's the Same as Theme.ashx
+
+* Scripts and style sheets are bundled in the order they are registered.
+* `UseMinified` picks the `Minified` path when one is set. Without it, each file is preceded by a `// Script: {name}` or `/* Css: {name} */` comment.
+* `LoadUnregistered` appends `.js`, `.css` and `.less` files found in the `BasePath` that are not registered. When `UseMinified` is set, it picks `foo.min.js` over `foo.js`, and the reverse when it isn't. `.less` files whose names start with `qbo3.` are skipped.
+* `.less` files are compiled with dotless, and `@import` paths resolve relative to the `.less` file.
+* Scripts marked `Module="true"` are left out of the bundle. Load them with `<script type="module">` as before.
+* Paths can be local (`Scripts/foo.js`), remote (`https://cdn.example.com/foo.js`) or document-provider paths (`Template://foo.js`).
+* A missing file doesn't break the bundle. It's replaced with `console.log('Missing file ...')` (JS) or `/* Missing file ... */` (CSS), and a warning is logged.
+
+### What's New
+
+* **HTTP caching with ETags:** Each bundle gets a strong `ETag` (from a SHA-256 hash of its content) and a `Last-Modified` header. A browser revalidating with `If-None-Match` or `If-Modified-Since` gets `304 Not Modified` until the bundle actually changes. Because the ETag comes from the content, identical bundles get the same ETag on every server in a farm.
+* **`?nocache`:** Add `?nocache` to either endpoint to reload the `qbo/Javascript` or `qbo/Css` configuration and rebuild the bundle. The new bundle replaces the server-side cache, and that response is sent with `Cache-Control: no-store, no-cache`.
+* **CSS url() rebasing:** Relative `url(...)` values (for example `url(../images/logo.png)`) are rewritten as if the style sheet were still served from its configured path on the QBO3 site (`CssBaseUrl` + path). Images and fonts therefore still resolve even though the bundle is now served from `/core/bridge/theme/css`. Root-relative (`/...`), absolute (`https://...`), `data:` and fragment (`#...`) URLs are left unchanged.
+* **UTF-8 without BOM:** Bundles are sent as `text/javascript; charset=utf-8` and `text/css; charset=utf-8`.
+
+### Important Notes
+
+* **No `?Version=` cache busting:** Unlike `Theme.ashx`, the QBO4 URLs don't include `{Version}`. After you deploy script or style changes, browsers can keep the old bundle for up to `JavascriptCacheHours` / `CssCacheHours`. To pick up changes sooner, use **Clear Script Cache** / **Clear Style Sheet Cache**, or lower the cache hours.
+* **Each server has its own cache:** `?nocache` only rebuilds the bundle on the server that receives the request. In a web farm, either clear the cache on each server or wait for the cache to expire.
+* **`Theme.ashx/ClearCache` doesn't clear QBO4 bundles:** The QBO4 `core` site runs in its own process, so clearing the QBO3 cache has no effect on it. Use the `?nocache` endpoints instead.
+* **Saving Web.config restarts the application pool**, so please make this change during a maintenance window.
+
+### Verifying the Change
+
+1. Browse to any QBO3 page and view the page source. Confirm that the `<link>` and `<script>` in the `<head>` point to `core/bridge/theme/css` and `core/bridge/theme/javascript`.
+1. Open the browser developer tools (Network tab) and reload the page. Confirm that both requests return `200` (or `304`) with the correct `Content-Type`, and that the Console shows no `Missing file` messages.
+1. Confirm that images and fonts referenced from your style sheets (logos, icons, glyphicons) load without `404` errors.
+1. Browse to `{ApplicationRoot}/core/bridge/theme/javascript?nocache` and confirm that the response begins with `// Javascript` followed by your `qbo3Variables` declarations.
+1. From the Configuration Entry search page, choose **Clear Script Cache** and **Clear Style Sheet Cache**, and confirm that the page reloads without errors.
+
+### Rolling Back
+
+Set `UseQbo4Javascript` and/or `UseQbo4Css` back to `False`. Pages go back to `Theme.ashx/Javascript` and `Theme.ashx/Css` right away, and nothing else needs to change.
 
 ---
 
