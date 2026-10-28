@@ -111,6 +111,87 @@ Location: `appsettings.json → UI:Bridge:Theme` on the QBO4 `core` site
 
 Set `UseQbo4Javascript` and/or `UseQbo4Css` back to `False`. Pages go back to `Theme.ashx/Javascript` and `Theme.ashx/Css` right away, and nothing else needs to change.
 
+**UseQbo4Upload / Qbo4Folder — New Application Settings**
+A new application setting lets the drag-and-drop upload control send files to the QBO4 `core` site instead of `Attachment.ashx`, and lets attachment download links use QBO4 too. A second setting, `Qbo4Folder`, replaces the hard-coded `core` folder that QBO3 templates used to build QBO4 URLs.
+
+| Setting | Section | Default | Description |
+|---|---|---|---|
+| `UseQbo4Upload` | `qbo.Attachment.Properties.Settings` | `False` | When `True`, uploads and downloads go through `{ApplicationRoot}/{Qbo4Folder}/documents/document/...` instead of `Attachment.ashx`. |
+| `Qbo4Folder` | `qbo.Application.Properties.Settings` | `core` | Folder under `ApplicationRoot` where the QBO4 site is deployed. |
+
+`UseQbo4Upload` defaults to `False`, so uploads don't change until you turn it on. `Qbo4Folder` defaults to `core`, which matches the URLs QBO3 used before, so most sites don't need to set it.
+
+------------------------------------------------------------
+1) Enabling the settings
+------------------------------------------------------------
+Location: ```<configuration> → <applicationSettings>```
+
+Add, or update, the following settings in each site's Web.config (or in the file its `configSource` points to):
+
+```xml
+<applicationSettings>
+  <qbo.Attachment.Properties.Settings>
+    <setting name="UseQbo4Upload" serializeAs="String">
+      <value>True</value>
+    </setting>
+  </qbo.Attachment.Properties.Settings>
+  <qbo.Application.Properties.Settings>
+    <!-- Only needed if the QBO4 site is not deployed at {ApplicationRoot}/core -->
+    <setting name="Qbo4Folder" serializeAs="String">
+      <value>core</value>
+    </setting>
+  </qbo.Application.Properties.Settings>
+</applicationSettings>
+```
+
+* Leading and trailing `/` characters on `Qbo4Folder` are optional, because `Theme.Core.xslt` adds any that are missing.
+* `Theme.Core.xslt` now writes a `coreFolder` JavaScript variable (for example `/core/`) next to `root`, so custom scripts can build QBO4 URLs the same way.
+
+------------------------------------------------------------
+2) What changes when UseQbo4Upload is on
+------------------------------------------------------------
+| Action | When `True` | When `False` |
+|---|---|---|
+| Upload a file (drag-and-drop control) | `{Qbo4Folder}/documents/document/uploadchunk` | `Attachment.ashx/UploadChunk` |
+| Download link shown after an upload | `{Qbo4Folder}/documents/document/download/{AttachmentID}` | `Attachment.ashx/Download?ID={AttachmentID}` |
+| **Download** icon on the attachment list (`Attachment.Search.xslt`) | `{Qbo4Folder}/documents/document/download/{AttachmentID}` | `Attachment.ashx/Download?ID={AttachmentID}` |
+| File name link on the attachment summary (`Attachment.Select.xslt`) | `{Qbo4Folder}/documents/document/download/{AttachmentID}` | `Attachment.ashx/Download?ID={AttachmentID}` |
+
+* The query string on the upload URL (`Object`, `ObjectID`, `PathURL`, `AttachmentID` and so on) is kept, so attachments are bound to the same records as before.
+* QBO4 stitches the chunks together before it responds. The upload control therefore doesn't poll `Attachment.ashx/FileCount` while it waits for the stitch to finish.
+* Files are still sent in 5 MB chunks, so the Web.config request limits from the **2026 September** release notes still apply.
+
+------------------------------------------------------------
+3) Other changes in this release
+------------------------------------------------------------
+These changes apply whether or not `UseQbo4Upload` is on:
+
+* **`Qbo4Folder` in templates:** QBO4 icons (`ui/images/qbo-icons.svg`), Word/Excel **Edit** links (`office/wopi/host`), and the document viewer (`documents/document/view`) on `Attachment.Search.xslt` and `Attachment.Select.xslt` now use `Qbo4Folder` instead of a hard-coded `core/` or `/core/`.
+* **Default `PathURL`:** The default upload `PathURL` in `Attachment.Edit.xslt` and `Attachment.Search.xslt` no longer starts with `/`. For example, `/{Object}/{ObjectID}/{Guid}.{FileName}` is now `{Object}/{ObjectID}/{Guid}.{FileName}`. Paths set on an `AttachmentTemplate` are unchanged.
+* **New Upload behavior options:** `data-upload-options` now accepts:
+  * `downloadUrl`: the link shown after an upload, substituted with `{AttachmentID}`. Defaults to `Attachment/Attachment.ashx/Download?ID={AttachmentID}`.
+  * `deleteUrl`: the URL posted when an uploaded file is deleted, substituted with `{AttachmentID}`. If it isn't set, `Attachment.ashx/Delete` is used as before.
+* **New `responseHtml` window event:** After `qbo3.js` loads content into a panel and applies behaviors, it now dispatches a `responseHtml` event on `window`. The new content is in `event.detail.target`. The event also fires when a panel is shown from the local storage cache. Custom scripts can listen for this event to adjust controls after they are loaded, and `UseQbo4Upload` uses it to point upload controls at QBO4.
+
+### Important Notes
+
+* **The QBO4 site must be deployed** at `{ApplicationRoot}/{Qbo4Folder}`, and it must serve the `documents/document/uploadchunk` and `documents/document/download` endpoints.
+* **Custom templates:** If you copied `Attachment.Search.xslt` or `Attachment.Select.xslt` into a custom template, your copy still has hard-coded `core/` URLs and `Attachment.ashx/Download` links. Merge in these changes to pick up `Qbo4Folder` and `UseQbo4Upload`.
+* **Custom `PathURL` handling:** If custom code or a file object relied on the default `PathURL` starting with `/`, test it before you deploy.
+* **Saving Web.config restarts the application pool**, so please make this change during a maintenance window.
+
+### Verifying the Change
+
+1. Open a record with an attachment list, open the browser developer tools (Network tab), and drag a file larger than 10 MB onto the upload control.
+1. Confirm that the chunk requests go to `{Qbo4Folder}/documents/document/uploadchunk` and return `200`, and that no `FileCount` requests are made.
+1. Confirm that the new attachment appears in the list, and that its **Download** icon points to `{Qbo4Folder}/documents/document/download/{AttachmentID}` and downloads the correct file.
+1. Open the attachment summary and confirm that the file name link downloads the file.
+1. On an edit form with a single-file upload, upload a file and confirm that the file name becomes a link to the QBO4 download URL.
+
+### Rolling Back
+
+Set `UseQbo4Upload` back to `False`. Uploads and downloads go back to `Attachment.ashx` right away. The `Qbo4Folder`, `PathURL` and `responseHtml` changes stay in place, because they don't depend on the setting.
+
 ---
 
 ### 2026 September
