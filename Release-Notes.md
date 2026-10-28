@@ -1,7 +1,5 @@
 # QBO3 Release Notes
 
----
-
 ### 2026 October
 **UseQbo4Javascript / UseQbo4Css — New Application Settings**
 Two new application settings let QBO3 sites load their JavaScript and CSS bundles from the QBO4 `core` site instead of `Theme.ashx`. QBO4 builds the bundles from the same `qbo/Javascript` (`Javascript.config`) and `qbo/Css` (`StyleSheet.config`) configuration, so the files you have registered today keep working.
